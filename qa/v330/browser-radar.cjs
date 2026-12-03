@@ -398,6 +398,7 @@ async function economy(page,{reference='6,000',quantity='20',consumption='10',di
   for(const width of [320,390,1280]){
    await page.setViewportSize({width,height:width>500?960:844});
    const size=await page.evaluate(()=>({actual:document.documentElement.scrollWidth,viewport:innerWidth}));assert.ok(size.actual<=size.viewport+1,JSON.stringify(size));
+   await page.evaluate(()=>document.querySelector('#radar').scrollIntoView({block:'start',behavior:'instant'}));
    if(width===390)await page.screenshot({path:path.join(__dirname,'radar-mobile.png'),animations:'disabled'});
    if(width===1280)await page.screenshot({path:path.join(__dirname,'radar-desktop.png'),animations:'disabled'});
   }
