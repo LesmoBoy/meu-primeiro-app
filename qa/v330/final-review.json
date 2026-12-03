@@ -7,7 +7,7 @@
   "baseCommit": "acaa49dbf5577b5555bfd51cf63306dcdb075b18",
   "validatedReferenceCommit": "bd8f927eede3f03df396d8d23f541fb8cd309692",
   "referenceCI": "45930835327",
-  "freeze": "Runtime and SQL sources frozen by root after the reviewed fixes; this report does not attest to a later CI result.",
+  "freeze": "Original source review snapshot plus the explicitly authorized footer insertion correction; the current fuel-ui.js hash is captured below. Final real-browser CI for this correction is recorded separately and is not presumed approved here.",
   "scope": [
     "Exact-price micros and rational savings; quantity and final rounding; no automatic expense creation",
     "Existing financial/profile/company/GPS boundaries and personal 5 MiB snapshots",
@@ -59,6 +59,18 @@
       "status": "implemented-and-source-reviewed-final-runtime-evidence-pending-CI",
       "evidence": "qa/v330/fuel-security-races-test.py",
       "preparedRegressionGroups": 14
+    },
+    {
+      "id": "REVIEW-05",
+      "severity": "low",
+      "file": "fuel-ui.js",
+      "location": "mount panel insertion into main#conteudo",
+      "identifiedBy": "root visual inspection of actual CI screenshots",
+      "reproduction": "The panel was appended after the existing direct footer.app-footer, so the page displayed the application footer before the Radar heading.",
+      "resolution": "Insert the panel immediately before the direct application footer, with append fallback when the footer is absent.",
+      "status": "fixed-and-local-simulated-DOM-regression-passed-final-browser-CI-pending",
+      "evidence": "qa/v330/ui-report.json",
+      "browserRegression": "An order assertion was added to the existing manual Radar scenario; the browser suite remains 39 scenarios."
     }
   ],
   "executedForThisReview": [
@@ -73,10 +85,10 @@
     {
       "command": "node qa/v330/ui-test.mjs",
       "classification": "local-simulated-DOM-and-client-device-boundaries",
-      "passedGroups": 31,
-      "addedRegressions": 3,
+      "passedGroups": 32,
+      "addedRegressions": 4,
       "report": "qa/v330/ui-report.json",
-      "reportSha256": "79492ade61280716b04b4db1c51afc94ae22bab6a6a9d413be590ff5c7676f07"
+      "reportSha256": "5cc3e297f58784ed63c90e7b5914bba685ecff3af95dc567095f13f6f833e3bb"
     },
     {
       "command": "node qa/v330/handoff-community-test.mjs",
@@ -181,16 +193,17 @@
     "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
     "fuel-location.js": "5e039e7b7850240a9dca76a46e8527e6d444fdce97141e34d20cdcbdd5e0bf26",
     "fuel-refuel.js": "7ef496cca214602e9e4e73e974fd785f36a69ca79a4bad7091ea430902112325",
-    "fuel-ui.js": "e594d3f4d8a42dc3ec39a2bae3364e24cf64cf3ffdaa9ff3f8cfdea43d4cfed4",
+    "fuel-ui.js": "6aa1e02bb7445d62d6e2bb8b5e25a1c1dfd70e976ad582e45618d48bbda76956",
     "index.html": "c19aefb1bc60ced4330db6d5c3039f2cd857bffd447d3703bf5dc7c920aa64c9",
     "privacidade.html": "3950b9279ae19482a1c3d496c3729c0540cc9067ffc87ce60352eedd72038c66",
     "qa/v330/handoff-community-test.mjs": "706d6c44ff4698ce22e4151879a0755c5bd9985a5ca529c4dfb96512bc4fd147",
     "qa/v330/location-test.mjs": "9359f92a1ee09f39317c73cccbb838dc55d5473064429a3523a0d7927e1b458b",
-    "qa/v330/ui-test.mjs": "d508b24799e78197f489f2f343f2bc0ec975337d25af19e5daa494332b0c8d90",
+    "qa/v330/ui-test.mjs": "baeb2fb8adc2d7f17ff4ac7eda33bc6c95e23e96fa586a7d2eed81e8a934ddd0",
     "supabase/fuel.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
     "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
     "sw.js": "16d5a281420797caa145541c8cfc4d2bf401612c765db291fa36d4748a4f1a5d",
-    "tools/fuel_import.py": "811f69bd52f3d7d7fc9b23ae3f917fcd1c500d64ef1d9fe783b492fa3501f750"
+    "tools/fuel_import.py": "811f69bd52f3d7d7fc9b23ae3f917fcd1c500d64ef1d9fe783b492fa3501f750",
+    "qa/v330/browser-radar.cjs": "2b96c2bc95c23173ddb3d77fbbc05e2eefe3f9c32f814eb0bd7faaf4f3e0b15b"
   },
   "productionOperations": 0,
   "productionMigrations": 0,
@@ -201,5 +214,18 @@
   "externalOIDCExecuted": false,
   "commercialReadinessDeclared": false,
   "vulnerabilityFreeClaim": false,
-  "overallConclusion": "The four concrete review findings have local implementations and documented evidence boundaries. Three frontend fixes passed their affected synthetic suites; the final SQL fix requires its own final-hash CI runtime evidence. This review is not commercial homologation or a production approval."
+  "overallConclusion": "The five concrete review findings have local implementations and documented evidence boundaries. Four frontend fixes passed their affected synthetic suites, including the 32-group UI suite after the footer correction. This local review does not presume a later real-browser CI result or declare commercial homologation or production approval; PostgreSQL/HTTP final-hash CI evidence is recorded separately by the release owner.",
+  "latestReviewAddendum": {
+    "classification": "local-simulated-DOM-and-static-browser-runner-check",
+    "runtimeChange": "Only fuel-ui.js panel insertion before the direct application footer; append remains the fallback.",
+    "uiPassedGroups": 32,
+    "browserPreparedScenarios": 39,
+    "browserExecutedLocally": false,
+    "checks": [
+      "node qa/v330/ui-test.mjs",
+      "node --check qa/v330/browser-radar.cjs",
+      "git diff --check"
+    ],
+    "productionOperations": 0
+  }
 }

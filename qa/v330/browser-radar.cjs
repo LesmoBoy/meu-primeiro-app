@@ -182,6 +182,7 @@ async function economy(page,{reference='6,000',quantity='20',consumption='10',di
  });
  await check('manual Radar search is synthetic-labelled and never starts a journey or GPS',async()=>{
   const {page}=await pageFixture();await open(page);await search(page,{city:'CURITIBA',state:'PR',fuel:'gasolina-comum'});
+  assert.deepEqual(await page.evaluate(()=>{const main=document.querySelector('main#conteudo'),radar=document.querySelector('#radar'),footer=main?.querySelector(':scope > footer.app-footer');return{radarDirectChild:Boolean(main&&radar?.parentElement===main),footerDirectChild:Boolean(main&&footer?.parentElement===main),radarBeforeFooter:Boolean(radar&&footer&&(radar.compareDocumentPosition(footer)&Node.DOCUMENT_POSITION_FOLLOWING))};}),{radarDirectChild:true,footerDirectChild:true,radarBeforeFooter:true});
   assert.ok(await currentRows(page).count());assert.match(await text(page.locator('#radar')),/sintétic/i);
   assert.equal(await page.evaluate(()=>__radarGeo.calls),0);assert.equal(await page.evaluate(()=>localStorage.getItem('minha-rodagem-jornada-v2')),null);assert.equal(await records(page),seed[recordKey]);
  });

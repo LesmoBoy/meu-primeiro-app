@@ -3,6 +3,7 @@
   "passed": [
     "disabled flag creates no UI calls storage or device location",
     "mount is inert and opening performs a bounded manual-city search only",
+    "Radar mounts before the direct application footer and appends safely when no footer exists",
     "source dates synthetic badge and missing price/coordinates are explicit literal text",
     "details show date and community alternatives without relabeling them as official",
     "manual search works after denied location and never starts journey or track APIs",
@@ -43,6 +44,6 @@
     "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
     "fuel-economy.js": "664d5aff09168bfd6704b58e11c2bcd4cfa5025bf84375a3fcd7d531b0c95c73",
     "fuel-location.js": "5e039e7b7850240a9dca76a46e8527e6d444fdce97141e34d20cdcbdd5e0bf26",
-    "fuel-ui.js": "e594d3f4d8a42dc3ec39a2bae3364e24cf64cf3ffdaa9ff3f8cfdea43d4cfed4"
+    "fuel-ui.js": "6aa1e02bb7445d62d6e2bb8b5e25a1c1dfd70e976ad582e45618d48bbda76956"
   }
 }
