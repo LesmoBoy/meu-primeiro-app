@@ -118,6 +118,8 @@ jobs:
         run: python qa/v330/fuel-postgres-test.py
       - name: Provar o SQL preparado pelo importador e corridas de autorização do Radar
         run: python qa/v330/import-sql-test.py && python qa/v330/fuel-security-races-test.py
+      - name: Diagnosticar privilégios privados SEC-01 em banco descartável
+        run: python qa/v331/sec01-preflight.py
       - name: Guardar evidências PostgreSQL
         if: always()
         uses: actions/upload-artifact@v4
@@ -127,6 +129,7 @@ jobs:
             qa/postgres-*-ci.log
             qa/migrations-chain-report.json
             qa/v330/fuel-postgres-report.json
+            qa/v331/sec01-preflight-report.json
             qa/v330/*-report.json
             qa/v330/backend/*.log
           retention-days: 3

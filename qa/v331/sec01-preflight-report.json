@@ -1,0 +1,9 @@
+{
+  "classification": "real-local-PostgreSQL-pre-hardening-diagnostic",
+  "productionChanged": false,
+  "securityFindingClosed": false,
+  "image": "postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
+  "observations": {},
+  "executionCompleted": false,
+  "error": "docker: Error response from daemon: mkdir /home/dockerd/.local/share/docker/vfs/dir/1b2ab5ab11b76a40f5433b8937e2cf8eca92711eb99ea86e4b6885f50cc9199b/usr/lib/llvm21: no space left on device\n\nRun 'docker run --help' for more information\n"
+}
