@@ -325,11 +325,11 @@ async function economy(page,{reference='6,000',quantity='20',consumption='10',di
  });
  await check('the UI estimates direct and operational savings from explicit actual road detour',async()=>{
   const {page}=await pageFixture();await open(page);await select(page,1);const result=await economy(page);
-  assert.match(result,/0,30/);assert.match(result,/estimad|operacional/i);assert.equal(await records(page),seed[recordKey]);
+  assert.match(result,/0,22/);assert.match(result,/0,62/);assert.match(result,/estimad|operacional/i);assert.equal(await records(page),seed[recordKey]);
  });
  await check('the cheapest per litre is not declared best when extra travel consumes the savings',async()=>{
   const {page}=await pageFixture();await open(page);await select(page,2);const result=await economy(page,{distance:'10'});
-  assert.match(result,/-|não compensa|negativ/i);assert.match(result,/1,68/);assert.equal(await records(page),seed[recordKey]);
+  assert.match(result,/-|não compensa|negativ/i);assert.match(result,/1,98/);assert.equal(await records(page),seed[recordKey]);
  });
  await check('exact zero savings are distinguished from positive savings without financial writes',async()=>{
   const {page}=await pageFixture();await open(page);await select(page,1);const result=await economy(page,{reference:'5,799',distance:'0',maintenance:'0',other:'0'});
