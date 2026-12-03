@@ -1,0 +1,267 @@
+{
+  "run": {
+    "id": 47071307384,
+    "name": "Testes reais do Minha Rodagem",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "cd3db6be1ca4221055aba03853fb8b090836ba93",
+    "head_branch": "codex/radar-combustivel-v3.3.0",
+    "html_url": "https://github.com/LesmoBoy/meu-primeiro-app/actions/runs/47071307384",
+    "created_at": "2026-12-03T08:57:33Z",
+    "updated_at": "2026-12-03T09:01:47Z"
+  },
+  "jobs": [
+    {
+      "id": 144131142131,
+      "name": "Chromium · celular, desktop e offline",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Obter os arquivos do teste",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preparar Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Instalar ferramenta de teste",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Instalar Chromium e bibliotecas",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar todas as suítes locais e regressões com dados fictícios",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Ensaiar rollback local e cache sem publicar",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar os fluxos principais com dados fictícios",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar mapa, GPS e proteção do percurso",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar criação e troca de perfis locais",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar veículos, atividades e estado da entrada Google",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar botão Google, cancelamento e acessibilidade",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar empresa, equipe, frota, custos e alertas",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar regressões da candidata 3.2.3 no Chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar Radar isolado no Chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Registrar capturas disponíveis",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Guardar relatório e capturas",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Preparar Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Obter os arquivos do teste",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 144131142520,
+      "name": "PostgreSQL 17 · sincronização, empresas e cobrança isolada",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Obter os arquivos do teste",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar sincronização pessoal em banco descartável",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar empresas, concorrência e cobrança desativada",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Conferir migrações e definições finais do banco",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Regressões de concorrência e tamanho JSONB",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Testar schema, importação e moderação isolados do Radar",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Provar o SQL preparado pelo importador e corridas de autorização do Radar",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Guardar evidências PostgreSQL",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Obter os arquivos do teste",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 144131142595,
+      "name": "Auth e PostgREST reais · contas sintéticas e rede isolada",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Obter arquivos",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preparar Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Instalar dependências fixas",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Homologar HTTP autenticado local sem provedores externos",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Homologar consulta e contribuições do Radar em HTTP local real",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Guardar evidência sanitizada",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Preparar Node.js",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Obter arquivos",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15702126434,
+      "name": "minha-rodagem-chromium",
+      "size_in_bytes": 8608312,
+      "digest": "sha256:ddbc21b07d514b396ea8757c2da82c7d8a9c03e5f78f798c9f68ee1c45c368e2",
+      "sha256VerifiedOnDownload": true
+    },
+    {
+      "id": 15701674970,
+      "name": "minha-rodagem-postgres",
+      "size_in_bytes": 28085,
+      "digest": "sha256:a55ccfba0107ae327fb644df9186f2164e97303771bd6aa4ef9975895aa7f748",
+      "sha256VerifiedOnDownload": true
+    },
+    {
+      "id": 15700184165,
+      "name": "minha-rodagem-auth-http",
+      "size_in_bytes": 4166,
+      "digest": "sha256:003911b915c417acc712d3bb81073eed63d775f2eb66c658c59661313a7903d4",
+      "sha256VerifiedOnDownload": true
+    }
+  ]
+}

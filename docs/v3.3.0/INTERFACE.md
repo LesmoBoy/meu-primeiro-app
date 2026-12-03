@@ -52,8 +52,8 @@ Os controles têm labels, regiões de status, botões de cancelamento e estados 
 
 ## Evidências e limites
 
-- `node qa/v330/ui-test.mjs`: 28 grupos aprovados em DOM simulado, incluindo preservação financeira e as bordas descritas.
-- `node qa/v330/location-test.mjs`: 13 grupos aprovados com APIs de aparelho simuladas.
-- `node --check qa/v330/browser-radar.cjs`: sintaxe aprovada; os 39 cenários de renderização/interação só poderão ser aprovados por execução no CI.
+- `node qa/v330/ui-test.mjs`: 32 grupos aprovados em DOM simulado, incluindo preservação financeira e as bordas descritas.
+- `node qa/v330/location-test.mjs`: 15 grupos aprovados com APIs de aparelho simuladas.
+- `node qa/v330/browser-radar.cjs`: 39 cenários de renderização/interação aprovados no Chromium do CI47071307384; execução e capturas finais identificadas em RESULTADOS.md.
 
-Os relatórios são `qa/v330/ui-report.json`, `location-report.json` e o futuro `browser-report.json` gerado pela execução real. Não há declaração de validação física do GPS, consumo de bateria, Google OIDC externo, fonte comercial liberada ou prontidão comercial.
+Os relatórios são `qa/v330/ui-report.json`, `location-report.json` e `browser-report.json`, gerado pela execução Chromium real. Não há declaração de validação física do GPS, consumo de bateria, Google OIDC externo, fonte comercial liberada ou prontidão comercial.

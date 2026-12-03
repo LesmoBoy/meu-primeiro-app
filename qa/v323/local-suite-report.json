@@ -1,6 +1,6 @@
 {
   "classification": "automated-local-node-and-simulated-DOM",
-  "timestamp": "2026-12-03T08:28:37.757Z",
+  "timestamp": "2026-12-03T08:57:37.349Z",
   "productionMutated": false,
   "realFinancialData": false,
   "physicalGPS": false,
@@ -21,7 +21,7 @@
       "suite": "qa/profiles-core-test.cjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 56,
+      "durationMs": 95,
       "passLines": 13,
       "evidence": "qa/v323/evidence/local-02.log"
     },
@@ -29,7 +29,7 @@
       "suite": "qa/vehicle-catalog-test.cjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 30,
+      "durationMs": 32,
       "passLines": 9,
       "evidence": "qa/v323/evidence/local-03.log"
     },
@@ -37,7 +37,7 @@
       "suite": "qa/vehicle-integration.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 310,
+      "durationMs": 294,
       "passLines": 7,
       "evidence": "qa/v323/evidence/local-04.log"
     },
@@ -53,7 +53,7 @@
       "suite": "qa/cloud-sync-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 513,
+      "durationMs": 673,
       "passLines": 19,
       "evidence": "qa/v323/evidence/local-06.log"
     },
@@ -61,7 +61,7 @@
       "suite": "qa/google-identity-dom.cjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 155,
+      "durationMs": 157,
       "passLines": 10,
       "evidence": "qa/v323/evidence/local-07.log"
     },
@@ -69,7 +69,7 @@
       "suite": "qa/dom-smoke.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 493,
+      "durationMs": 547,
       "passLines": 15,
       "evidence": "qa/v323/evidence/local-08.log"
     },
@@ -77,7 +77,7 @@
       "suite": "qa/connection-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 205,
+      "durationMs": 194,
       "passLines": 7,
       "evidence": "qa/v323/evidence/local-09.log"
     },
@@ -85,7 +85,7 @@
       "suite": "qa/sw-test.cjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 124,
+      "durationMs": 86,
       "passLines": 11,
       "evidence": "qa/v323/evidence/local-10.log"
     },
@@ -93,7 +93,7 @@
       "suite": "qa/business-core-test.cjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 93,
+      "durationMs": 77,
       "passLines": 16,
       "evidence": "qa/v323/evidence/local-11.log"
     },
@@ -101,7 +101,7 @@
       "suite": "qa/business-client-test.cjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 84,
+      "durationMs": 63,
       "passLines": 16,
       "evidence": "qa/v323/evidence/local-12.log"
     },
@@ -109,7 +109,7 @@
       "suite": "qa/billing-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 132,
+      "durationMs": 110,
       "passLines": 24,
       "evidence": "qa/v323/evidence/local-13.log"
     },
@@ -117,7 +117,7 @@
       "suite": "qa/tracking-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 248,
+      "durationMs": 265,
       "passLines": 9,
       "evidence": "qa/v323/evidence/local-14.log"
     },
@@ -125,7 +125,7 @@
       "suite": "qa/math-audit.cjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 286,
+      "durationMs": 281,
       "passLines": 7,
       "evidence": "qa/v323/evidence/local-15.log"
     },
@@ -133,7 +133,7 @@
       "suite": "qa/deep-audit-data-gps-consent-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 222,
+      "durationMs": 190,
       "passLines": 4,
       "evidence": "qa/v323/evidence/local-16.log"
     },
@@ -141,7 +141,7 @@
       "suite": "qa/deep-audit-ui-probes.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 363,
+      "durationMs": 454,
       "passLines": 13,
       "evidence": "qa/v323/evidence/local-17.log"
     },
@@ -149,7 +149,7 @@
       "suite": "qa/deep-audit-integrations-auth.cjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 41,
+      "durationMs": 50,
       "passLines": 6,
       "evidence": "qa/v323/evidence/local-18.log"
     },
@@ -157,7 +157,7 @@
       "suite": "qa/deep-audit-integrations-ui.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 302,
+      "durationMs": 333,
       "passLines": 7,
       "evidence": "qa/v323/evidence/local-19.log"
     },
@@ -165,7 +165,7 @@
       "suite": "qa/deep-audit-integrations-invite-context.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 227,
+      "durationMs": 207,
       "passLines": 3,
       "evidence": "qa/v323/evidence/local-20.log"
     },
@@ -173,7 +173,7 @@
       "suite": "qa/deep-audit-payments-boundaries.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 63,
+      "durationMs": 67,
       "passLines": 5,
       "evidence": "qa/v323/evidence/local-21.log"
     },
@@ -181,7 +181,7 @@
       "suite": "qa/deep-audit-payments-checkout-race.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 59,
+      "durationMs": 64,
       "passLines": 0,
       "evidence": "qa/v323/evidence/local-22.log"
     },
@@ -189,7 +189,7 @@
       "suite": "qa/v323/legacy-hours-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 522,
+      "durationMs": 516,
       "passLines": 12,
       "evidence": "qa/v323/evidence/local-23.log"
     },
@@ -197,7 +197,7 @@
       "suite": "qa/v323/backup-budget-test.cjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 1182,
+      "durationMs": 1256,
       "passLines": 10,
       "evidence": "qa/v323/evidence/local-24.log"
     },
@@ -205,7 +205,7 @@
       "suite": "qa/v323/session-client-test.cjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 96,
+      "durationMs": 106,
       "passLines": 26,
       "evidence": "qa/v323/evidence/local-25.log"
     },
@@ -213,7 +213,7 @@
       "suite": "qa/v323/session-diagnostics-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 153,
+      "durationMs": 165,
       "passLines": 12,
       "evidence": "qa/v323/evidence/local-26.log"
     },
@@ -221,7 +221,7 @@
       "suite": "qa/v323/gps-lifecycle-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 204,
+      "durationMs": 231,
       "passLines": 7,
       "evidence": "qa/v323/evidence/local-27.log"
     },
@@ -229,7 +229,7 @@
       "suite": "qa/v323/gps-review-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 182,
+      "durationMs": 213,
       "passLines": 4,
       "evidence": "qa/v323/evidence/local-28.log"
     },
@@ -237,7 +237,7 @@
       "suite": "qa/v323/sync-integration-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 2750,
+      "durationMs": 2665,
       "passLines": 23,
       "evidence": "qa/v323/evidence/local-29.log"
     },
@@ -245,7 +245,7 @@
       "suite": "qa/v323/device-data-test.mjs",
       "status": "passed",
       "exitCode": 0,
-      "durationMs": 854,
+      "durationMs": 892,
       "passLines": 28,
       "evidence": "qa/v323/evidence/local-30.log"
     }
@@ -277,7 +277,7 @@
     "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
     "fuel-location.js": "5e039e7b7850240a9dca76a46e8527e6d444fdce97141e34d20cdcbdd5e0bf26",
     "fuel-refuel.js": "7ef496cca214602e9e4e73e974fd785f36a69ca79a4bad7091ea430902112325",
-    "fuel-ui.js": "e594d3f4d8a42dc3ec39a2bae3364e24cf64cf3ffdaa9ff3f8cfdea43d4cfed4",
+    "fuel-ui.js": "6aa1e02bb7445d62d6e2bb8b5e25a1c1dfd70e976ad582e45618d48bbda76956",
     "fuel.css": "cafe0d26627b1a5cb7455f47951a7911ea63af339136f84afc3b98a08d6fd4e2",
     "google-identity.js": "3509c36284b184bc06fd792685ee5877b52c19030816fbf04c2f88f85b6979e7",
     "gps-core.js": "e2651907be91a409f438e46a893345ad228bf68bf523b5d5d8b847c8a13015a6",

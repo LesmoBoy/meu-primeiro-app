@@ -16,11 +16,11 @@ Antes da integração dos módulos do Radar, a validação local repetiu:
 | Corridas PostgreSQL e comparação de tamanho JSONB | Dois comandos concluídos com saída zero | `qa/v330/baseline/races-report.json`, `budget-postgres-report.json` |
 | Auth/REST HTTP local real da v3.2.3 | Saída zero, contas sintéticas | `qa/v330/baseline/auth-http-report.json` |
 
-O resumo `qa/v330/baseline/backend-summary.json` contém os comandos, duração, hashes dos logs e limites da execução. Contagens de marcadores de saída não devem ser tratadas como número de cenários únicos. Os 96 fluxos Chromium da referência têm a evidência histórica do CI acima; uma execução atual no Radar só pode ser declarada aprovada após seu próprio CI.
+O resumo `qa/v330/baseline/backend-summary.json` contém os comandos, duração, hashes dos logs e limites da execução. Contagens de marcadores de saída não devem ser tratadas como número de cenários únicos. Os 96 fluxos Chromium anteriores foram repetidos e aprovados no CI da candidata, conforme RESULTADOS.md; a evidência histórica da referência permanece independente.
 
 ## UI e localização executadas localmente
 
-`node qa/v330/ui-test.mjs`: **31/31 grupos aprovados** usando os módulos reais e DOM, consulta e aparelho simulados. A cobertura inclui fonte/data, preço ausente ou ambíguo, compatibilidade de unidades, cancelamento por contexto, resultados antigos, invalidação de recomendações após editar parâmetros, manutenção informada explicitamente, cache expirado versus falha de atualização, cache não gravado, subset offline, horário comunitário local, retorno por deep link e proibição de navegação para dados sintéticos. O relatório contém os hashes das fontes executadas. A revisão final acrescentou regressões do comparador gasolina/etanol: troca de posto, edição de ambos os consumos e mudança de consulta, filtros ou perfil invalidam a conclusão anterior.
+`node qa/v330/ui-test.mjs`: **31/32 grupos aprovados** usando os módulos reais e DOM, consulta e aparelho simulados. A cobertura inclui fonte/data, preço ausente ou ambíguo, compatibilidade de unidades, cancelamento por contexto, resultados antigos, invalidação de recomendações após editar parâmetros, manutenção informada explicitamente, cache expirado versus falha de atualização, cache não gravado, subset offline, horário comunitário local, retorno por deep link e proibição de navegação para dados sintéticos. O relatório contém os hashes das fontes executadas. A revisão final acrescentou regressões do comparador gasolina/etanol: troca de posto, edição de ambos os consumos e mudança de consulta, filtros ou perfil invalidam a conclusão anterior.
 
 `node qa/v330/location-test.mjs`: **15/15 grupos aprovados**, com geolocalização e permissões simuladas. Nenhum teste mediu GPS, bateria, precisão real ou segundo plano no Android. A origem desses resultados é distinta da renderização Chromium descrita abaixo. As duas regressões finais garantem que um erro tardio de uma solicitação cancelada não revoga uma posição posterior válida e que um callback após descarte não produz esse efeito.
 
@@ -28,19 +28,19 @@ O resumo `qa/v330/baseline/backend-summary.json` contém os comandos, duração,
 
 ## Novo runner de navegador
 
-Comando preparado para o CI:
+Comando executado no CI:
 
 ```sh
 node qa/v330/browser-radar.cjs
 ```
 
-**Estado nesta preparação:** sintaxe verificada por `node --check`; execução Chromium **pendente** até o CI da candidata. Nenhum relatório de aprovação é criado pela checagem de sintaxe. O script exige o ambiente CI e recusa `APP_URL`, para operar somente no checkout e em armazenamento isolado.
+**Execução comprovada:** 39/39 cenários aprovados no CI47071307384, commit `cd3db6be1ca4221055aba03853fb8b090836ba93`. As capturas desse mesmo ciclo foram inspecionadas visualmente; RESULTADOS.md registra o fechamento. A sintaxe isoladamente nunca foi considerada aprovação. O script exige o ambiente CI e recusa `APP_URL`, para operar somente no checkout e em armazenamento isolado.
 
 O runner usa Chromium, Leaflet, cliente, cache, normalizadores, geografia e motor de economia reais do repositório. O catálogo é servido por um HTTP local próprio, permitindo respostas válidas, vazias, inválidas, HTTP500, HTTP429 e respostas retidas para testes de cancelamento. Somente a API do aparelho de localização/permissões e a fronteira pública de sessão são simuladas; nenhuma autorização Google externa é iniciada.
 
 As solicitações de tiles são interceptadas e recebem uma imagem sintética. Não há download de mapas reais, teste de SLA cartográfico ou declaração de mapa offline. As saídas externas inesperadas são bloqueadas e registradas como falha.
 
-### Trinta e nove cenários preparados
+### Trinta e nove cenários executados
 
 | Grupo | Comportamentos verificados |
 |---|---|
@@ -58,7 +58,7 @@ As solicitações de tiles são interceptadas e recebem uma imagem sintética. N
 | Comunidade | Compartilhamento continua desativado e nenhuma RPC autenticada/financeira é iniciada automaticamente. Autorização/moderação/abuso são responsabilidade dos testes backend específicos. |
 | Interface e desempenho | Larguras 320/390/1280, labels, foco por teclado, ausência de erros de execução e orçamento de renderização com 200 postos sintéticos. |
 
-Os nomes exatos dos casos e sua aprovação/falha serão registrados pelo próprio runner, sem preencher resultados antecipadamente.
+Os nomes exatos dos casos aprovados e hashes executados constam de qa/v330/browser-report.json; nenhum resultado foi preenchido antes da execução.
 
 ## Critérios de desempenho definidos antes da execução
 

@@ -1,9 +1,9 @@
 {
   "baseCommit": "acaa49dbf5577b5555bfd51cf63306dcdb075b18",
   "validatedRuntimeCommit": "bd8f927eede3f03df396d8d23f541fb8cd309692",
-  "candidateHead": "acaa49dbf5577b5555bfd51cf63306dcdb075b18",
+  "candidateHead": "cd3db6be1ca4221055aba03853fb8b090836ba93",
   "candidateBranch": "codex/radar-combustivel-v3.3.0",
-  "generatedAt": "2026-12-03T08:19:50.826834+00:00",
+  "generatedAt": "2026-12-03T13:26:53.495124+00:00",
   "runtimeFiles": 54,
   "runtime": [
     {
@@ -148,10 +148,10 @@
     },
     {
       "path": "exclusao-dados.html",
-      "sha256": "a7942911de93ce6b8e2e2943d915cba83b62fa2c85b0f1777cc51e95293a9e41",
-      "bytes": 12560,
+      "sha256": "f6e2e59e57b7a826373f9820eefddca3a60954a6085ffd30847fd67eeadd50fb",
+      "bytes": 14728,
       "baselineSha256": "a7942911de93ce6b8e2e2943d915cba83b62fa2c85b0f1777cc51e95293a9e41",
-      "unchangedFrom323": true
+      "unchangedFrom323": false
     },
     {
       "path": "experience.js",
@@ -218,22 +218,22 @@
     },
     {
       "path": "fuel-location.js",
-      "sha256": "084543323c416b2e837f085a78ff671ccc44dfaedbee92b3c4e43124c6e82a92",
-      "bytes": 5889,
+      "sha256": "5e039e7b7850240a9dca76a46e8527e6d444fdce97141e34d20cdcbdd5e0bf26",
+      "bytes": 5947,
       "baselineSha256": null,
       "unchangedFrom323": false
     },
     {
       "path": "fuel-refuel.js",
-      "sha256": "a20241b01c9402d4bfad144ee71ba18e6fda719d295c484f23aacd14710aeb3e",
-      "bytes": 6375,
+      "sha256": "7ef496cca214602e9e4e73e974fd785f36a69ca79a4bad7091ea430902112325",
+      "bytes": 6355,
       "baselineSha256": null,
       "unchangedFrom323": false
     },
     {
       "path": "fuel-ui.js",
-      "sha256": "fd163939a77c63e09a526d0f3908d710fe421e546ffd00e39b93f89393672bc9",
-      "bytes": 38945,
+      "sha256": "6aa1e02bb7445d62d6e2bb8b5e25a1c1dfd70e976ad582e45618d48bbda76956",
+      "bytes": 39531,
       "baselineSha256": null,
       "unchangedFrom323": false
     },
@@ -295,10 +295,10 @@
     },
     {
       "path": "privacidade.html",
-      "sha256": "397c1fa69528f72bf5b15c18f06a86bc61338750eeb57afae67bdf0debcddc72",
-      "bytes": 15445,
+      "sha256": "3950b9279ae19482a1c3d496c3729c0540cc9067ffc87ce60352eedd72038c66",
+      "bytes": 18250,
       "baselineSha256": "397c1fa69528f72bf5b15c18f06a86bc61338750eeb57afae67bdf0debcddc72",
-      "unchangedFrom323": true
+      "unchangedFrom323": false
     },
     {
       "path": "profiles-core.js",
@@ -402,12 +402,32 @@
       "reason": "Exclusão de temporários e capturas locais; não altera o runtime."
     },
     {
+      "path": "CHANGELOG.md",
+      "status": "modificado",
+      "reason": "Registro das alterações, limites e diferenças em relação à v3.2.3."
+    },
+    {
+      "path": "README.md",
+      "status": "modificado",
+      "reason": "Entrada para execução, documentação e restrições da candidata isolada."
+    },
+    {
       "path": "cloud-client.js",
       "status": "modificado",
       "reason": "Somente dois RPCs de combustível protegidos pelo contexto/sessão; preserva guards e fluxos existentes."
     },
     {
       "path": "docs/v3.3.0/ARQUIVOS.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/AUDITORIA.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/BANCO.md",
       "status": "novo",
       "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
     },
@@ -467,7 +487,17 @@
       "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
     },
     {
+      "path": "docs/v3.3.0/RESULTADOS.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
       "path": "docs/v3.3.0/ROLLBACK.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/SEGURANCA.md",
       "status": "novo",
       "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
     },
@@ -477,9 +507,24 @@
       "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
     },
     {
+      "path": "docs/v3.3.0/evidencias/radar-desktop.png",
+      "status": "novo",
+      "reason": "Captura Chromium desktop com dados sintéticos e tiles interceptados; não representa preços, postos ou mapa reais."
+    },
+    {
+      "path": "docs/v3.3.0/evidencias/radar-mobile.png",
+      "status": "novo",
+      "reason": "Captura Chromium mobile com dados sintéticos e tiles interceptados; não comprova GPS físico nem mapa real."
+    },
+    {
       "path": "docs/v3.3.0/sql/rollback-fuel-radar.sql",
       "status": "novo",
       "reason": "Rollback SQL revisável e não destrutivo; execução remota exige autorização e homologação."
+    },
+    {
+      "path": "exclusao-dados.html",
+      "status": "modificado",
+      "reason": "Distingue dados financeiros, cache público e anonimização das contribuições; não promete revogação de cópias já baixadas."
     },
     {
       "path": "fuel-cache.js",
@@ -552,6 +597,11 @@
       "reason": "Versão e comandos de teste da candidata, sem novas dependências."
     },
     {
+      "path": "privacidade.html",
+      "status": "modificado",
+      "reason": "Transparência sobre consulta pontual, catálogo público, contribuições opcionais e retenção manual de identidade privada."
+    },
+    {
       "path": "qa/migrations-chain-test.py",
       "status": "modificado",
       "reason": "Validação explícita da cadeia histórica e da sexta migração isolada."
@@ -579,6 +629,11 @@
     {
       "path": "qa/v323/sync-integration-report.json",
       "status": "modificado",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/audit-pdf-report.json",
+      "status": "novo",
       "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
     },
     {
@@ -623,6 +678,11 @@
     },
     {
       "path": "qa/v330/backend/postgres.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/pre-ci-review.json",
       "status": "novo",
       "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
     },
@@ -707,9 +767,19 @@
       "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
     },
     {
+      "path": "qa/v330/browser-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
       "path": "qa/v330/build-audit-pdf.py",
       "status": "novo",
       "reason": "Geração local reproduzível do PDF, fontes Unicode, bookmarks, hashes e verificação de limites de página."
+    },
+    {
+      "path": "qa/v330/ci-final-summary.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
     },
     {
       "path": "qa/v330/client-cache-report.json",
@@ -757,6 +827,121 @@
       "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
     },
     {
+      "path": "qa/v330/evidence/ci-final-metadata.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-first-failure-summary.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-handoff-wait-review.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-legacy-business-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-legacy-fleet-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-legacy-google-identity-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-legacy-gps-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-legacy-profiles-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-legacy-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-migrations-chain-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-postgres-enterprise-ci.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-postgres-personal-ci.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-audit-pdf-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-auth-http-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-browser-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-device-data-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-gps-lifecycle-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-gps-review-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-legacy-baseline-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-legacy-hours-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-local-suite-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-rollback-dry-run-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/ci-v323-sync-integration-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
       "path": "qa/v330/evidence/local-1.log",
       "status": "novo",
       "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
@@ -798,6 +983,16 @@
     },
     {
       "path": "qa/v330/evidence/local-9.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/production-readonly.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/final-review.json",
       "status": "novo",
       "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
     },

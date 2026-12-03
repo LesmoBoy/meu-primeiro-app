@@ -1,6 +1,6 @@
 {
   "classification": "automated-local-pure-geography-and-disabled-routing-contract",
-  "timestampUTC": "2026-12-03T08:28:38.160Z",
+  "timestampUTC": "2026-12-03T08:58:16.534Z",
   "syntheticDataOnly": true,
   "physicalGPS": false,
   "liveRouting": false,
@@ -27,7 +27,7 @@
   "failed": 0,
   "measurements": {
     "independentBoundingDestinations": 288,
-    "cluster10000Ms": 34.485
+    "cluster10000Ms": 59.906
   },
   "performanceCriterion": {
     "workload": 10000,

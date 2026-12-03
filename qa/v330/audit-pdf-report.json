@@ -1,0 +1,63 @@
+{
+  "classification": "standalone-audit-document-build-and-pdf-layout-check",
+  "finalDeliveryArtifact": true,
+  "generatedAt": "2026-12-03T13:26:54.795440+00:00",
+  "pdf": "/workspace/Auditoria-Tecnica-Minha-Rodagem-v3.3.0.pdf",
+  "pdfSha256": "9dcd904b2b044f2a45b1ece1c2c2b3846b238a54db9ea82780483ceb5362c9ca",
+  "pages": 38,
+  "sourceSha256": {
+    "docs/v3.3.0/AUDITORIA.md": "6c21b99595a9c83fb45dd4f9e6b3b23e868b8c1031dd70444f2760223fa69198",
+    "docs/v3.3.0/RESULTADOS.md": "59c7707a8a568b33357993cc94f3315d1e1d985a03b9c54068194eeb7a6b57fe",
+    "docs/v3.3.0/FONTES-ANP.md": "d1b3d7a01692e99d53247f17e3dad889f83bad2690a768c9e8cba8c3428bcee2",
+    "docs/v3.3.0/COBERTURA-CURITIBA.md": "c6117ef3ba81abbf9a23af13bf7b7f512c199b3e854c8930bf4c0796f2549e37",
+    "docs/v3.3.0/CALCULOS.md": "2a5729729c10e9ae24654603ef717a9844d85dc234cc99992e3914e45572d459",
+    "docs/v3.3.0/BANCO.md": "d67fe0e85650d09d12f20315269ed5591b535752f43b4b5fad7ea74e840a7614",
+    "docs/v3.3.0/SEGURANCA.md": "f16960a13da748af967d6e16b4d91d9e365d32bd04f2b6fa0dab9ba2c9a3dccd",
+    "docs/v3.3.0/CUSTOS.md": "7230bd17eacebf551280a79ac9a17a47646f0dd85e97f750bfaa8f90a9545cf8",
+    "docs/v3.3.0/EXPANSAO.md": "44ff734b5aacf586a3ea8e320fca5dd610db274a2253d763937b0c0a3e632362",
+    "docs/v3.3.0/HOMOLOGACAO.md": "7b427b081f58139acf917dfdf1055cb78d1553b442a4645b35e99b35fa7ab092",
+    "docs/v3.3.0/ROLLBACK.md": "1b666fc208e946f86985c8cac098c6b74a849910846523870db7f35b70e872b9"
+  },
+  "interfaceCaptureSha256": {
+    "docs/v3.3.0/evidencias/radar-mobile.png": "c8998ee3bc36c524081b0e7a27e37ea959befc6684eaa17bdc568704f144f2b5",
+    "docs/v3.3.0/evidencias/radar-desktop.png": "4af61261688aa6fe53cc9459732422c259e9015151d4567b9c787b35dbd11c15"
+  },
+  "interfaceCapturesIncluded": true,
+  "unicodeFonts": {
+    "AuditSans": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "AuditSansBold": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "AuditSansItalic": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf",
+    "AuditMono": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+  },
+  "checks": {
+    "pageCountWithinLimit": true,
+    "physicalTestsExplicitlyNotExecuted": true,
+    "googleOidcExplicitlyNotExecuted": true,
+    "productionNotAuthorized": true,
+    "noCommercialCertification": true,
+    "isolatedDataPlanePresent": true,
+    "sourcesRequireCommercialAuthorization": true,
+    "featureFlagOff": true,
+    "realPriceDatabaseNotBundled": true,
+    "interfaceCapturesLabelledSynthetic": true,
+    "interfaceCapturesEmbedded": true,
+    "rollbackPresent": true,
+    "outlineTargetsValid": true
+  },
+  "outOfPageTextSpans": [],
+  "outOfPageImages": [],
+  "previewPngs": [
+    "/workspace/minha-rodagem-v330-pdf-preview/pagina-01.png",
+    "/workspace/minha-rodagem-v330-pdf-preview/pagina-03.png",
+    "/workspace/minha-rodagem-v330-pdf-preview/pagina-20.png",
+    "/workspace/minha-rodagem-v330-pdf-preview/pagina-36.png",
+    "/workspace/minha-rodagem-v330-pdf-preview/pagina-37.png",
+    "/workspace/minha-rodagem-v330-pdf-preview/pagina-38.png"
+  ],
+  "productionMutation": false,
+  "physicalDeviceTests": false,
+  "externalGoogleOidcTests": false,
+  "rawOfficialDataReadByGenerator": false,
+  "commercialDataAuthorizationGranted": false,
+  "note": "PDF verification proves artifact content/layout, not application correctness. CI status is copied from the current Markdown sources."
+}

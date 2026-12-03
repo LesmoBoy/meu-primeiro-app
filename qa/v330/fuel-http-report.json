@@ -374,8 +374,8 @@
     "transport": "python:3.13-alpine@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e"
   },
   "sourceSha256": {
-    "supabase/fuel.sql": "7de760e458c0f416671da6df3c068f5bef633a1b2655337c65d58f661d84b66d",
-    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "7de760e458c0f416671da6df3c068f5bef633a1b2655337c65d58f661d84b66d",
+    "supabase/fuel.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
     "cloud-client.js": "8a0c169af1d025389c1851034f288ae61c5fa751d257f02cbb29c22334f180bd",
     "qa/v330/fuel-http-test.cjs": "a58e1c201e439ad945f0d53c29d5dfab3407e9311f57208b56c3860b3923523d"
   }

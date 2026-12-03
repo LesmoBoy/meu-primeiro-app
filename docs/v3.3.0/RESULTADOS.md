@@ -1,35 +1,64 @@
 # Resultados e evidências — candidata 3.3.0
 
-Data de consolidação: 03/12/2026, horário de Brasília. **Documento em fechamento: CI final ainda pendente nesta revisão.** Aprovações históricas não aprovam fontes modificadas depois delas.
+Consolidado em 03/12/2026, horário de Brasília. **CI final completo aprovado, incluindo as capturas reposicionadas.** Não significa homologação física, externa ou comercial.
 
-## Referência e integridade
+## Árvore realmente testada
 
-Base `acaa49dbf5577b5555bfd51cf63306dcdb075b18`, branch `codex/radar-combustivel-v3.3.0`. Runtime de referência `bd8f927eede3f03df396d8d23f541fb8cd309692`, CI45930835327. A conferência inicial está em `qa/v330/base-integrity.json`; a v3.2.3 permanece em sua branch independente. Metadados GitHub consultados em 03/12/2026 mantinham main em `8f4cae36367f667ca871bd2539891ad6d1a74599` (v3.2.2). Não houve escrita no Supabase de produção.
+Base `acaa49dbf5577b5555bfd51cf63306dcdb075b18`; runtime de referência `bd8f927eede3f03df396d8d23f541fb8cd309692`, CI 45930835327. A branch isolada `codex/radar-combustivel-v3.3.0` está no [PR 2 em rascunho](https://github.com/LesmoBoy/meu-primeiro-app/pull/2), com a v3.2.3 como base de revisão, sem merge/publicação.
 
-## Classificação dos testes
+Commit completo aprovado: `cd3db6be1ca4221055aba03853fb8b090836ba93`; [CI 47071307384](https://github.com/LesmoBoy/meu-primeiro-app/actions/runs/47071307384), três jobs aprovados. A correção final inseriu o Radar antes do rodapé e acrescentou sua regressão DOM/Chromium. Os 54 arquivos de runtime e o SQL da entrega são idênticos à árvore executada neste CI. Relatórios e capturas finais são do SHA acima.
 
-| Categoria | Resultado observado | Limite da conclusão |
+SQL Radar e sexta migração idênticos: SHA256 `ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526`. O manifesto `qa/v330/release-inventory.json` e o consolidado `qa/v330/ci-final-summary.json` identificam fontes/evidências. Commit posterior apenas de documentação/evidências não é nova execução presumida: seus hashes de runtime/SQL devem continuar iguais ao commit testado.
+
+## Resultados por classificação
+
+Os caminhos de relatório abaixo são relativos a `qa/v330/`.
+
+| Camada | Resultado aprovado | Evidência e limites |
 |---|---|---|
-| Baseline local da v3.2.3 | 30 suítes Node aprovadas; seis comandos PostgreSQL/HTTP concluídos com saída zero | `qa/v330/baseline/`; dados sintéticos em banco descartável |
-| Unidade, DOM e integração local Radar | Execuções aprovadas; repetir conjunto após o congelamento final | `qa/v330/local-summary.json` e relatórios com hashes; aparelho e DOM simulados |
-| PostgreSQL Radar histórico | 28 grupos aprovados em SQL anterior | `backend/pre-ci-review.json` identifica hashes; moderação final exige CI novo |
-| Concorrência Radar histórica | 11 grupos aprovados; 14 preparados para a fonte final | Novos casos cobrem observação compartilhada e revogação durante espera |
-| HTTP Auth/REST histórico | 14 grupos Radar e 16 da referência aprovados localmente | GoTrue/PostgREST/SDK reais em rede isolada; não é Google externo |
-| Importador | 21 regressões locais; quatro integrações SQL históricas | Repetir SQL preparado contra a migração final |
-| Chromium atual | Runner Radar e todos os fluxos anteriores preparados para CI | Não aprovado antes da execução; capturas ainda pendentes |
-| Fontes públicas reais | Pesquisa de API/CSV/termos e cobertura agregada executada | Não equivale a licença comercial, ativação ou teste financeiro real |
-| Android físico | Não executado nesta candidata | Precisão, bateria, suspensão e permissões físicas pendentes |
-| OIDC externo e Supabase hospedado | Não executados nesta candidata | Sessão Google real e operação hospedada exigem homologação externa |
-| Produção | Sem publicação, migração ou testes de escrita | Nenhuma aprovação de produção inferida |
+| Node/DOM anteriores | 30 suítes preservadas | `local-summary.json`; simulações conforme cada runner |
+| Núcleo de preços/dados | 26 grupos | `core-report.json`; precisão, unidades, associações, conflitos e payload sintéticos |
+| Economia | 25 grupos e 10.000 invariantes | `economy-report.json`; racional exato, custos, empate, negativo e consumo |
+| Geografia | 16 grupos, incluindo 288 destinos e 10.000 postos | `geo-report.json`; geodesia, agrupamento e contrato de rota desativado |
+| Localização | 15 grupos | `location-report.json`; APIs do aparelho simuladas, sem GPS físico |
+| Interface DOM | 32 grupos | `ui-report.json`; contextos, datas, flex e respostas antigas |
+| Cliente/cache | 25 grupos | `client-cache-report.json`; quota, licença, falhas, limites e cancelamento |
+| Handoff/comunidade | 27 grupos | `handoff-community-report.json`; módulos reais, DOM/Auth simulados |
+| Importador | 21 grupos | `importer-report.json`; válido, duplicado, parcial, interrompido, antigo e idempotente |
+| Chromium anterior | 96 cenários: 87 anteriores e 9 da v3.2.3 | `evidence/ci-legacy-*-report.json`, `ci-v323-browser-report.json`; dados sintéticos |
+| Chromium Radar | 39 cenários | `browser-report.json`; Chromium 151, cliente/cache/Leaflet reais; catálogo HTTP local sintético, aparelho/identidade simulados, tiles interceptados |
+| PostgreSQL anterior | Scripts pessoal/empresarial, cadeia histórica, corridas e orçamento JSONB aprovados | Jobs CI e `evidence/ci-migrations-chain-report.json`; bancos descartáveis |
+| PostgreSQL Radar | 28 grupos | `fuel-postgres-report.json`; RLS/FORCE, UID, importação, moderação, rollback e carga |
+| Concorrência Radar | 14 grupos | `fuel-security-races-report.json`; revogação após locks, apoio compartilhado, retiradas simultâneas, retenção e conta sintética |
+| HTTP Auth/REST | 16 grupos anteriores e 14 Radar | `evidence/ci-v323-auth-http-report.json`, `fuel-http-report.json`; GoTrue/PostgREST/SDK reais em rede isolada, sem OIDC externo |
+| SQL gerado pelo importador | 4 grupos | `import-sql-report.json`; execução/replay, precisão, flags e interrupção transacional |
+| Rollback frontend | Reconstrução offline e dez grupos de cache da referência | `evidence/ci-v323-rollback-dry-run-report.json`; sem publicação/banco remoto |
+| Dependências npm | Nenhuma vulnerabilidade conhecida informada pelo npm audit consultado | `npm-audit.json`; não cobre todo código próprio/vendor nem prova ausência de vulnerabilidades |
 
-A repetição local de backend foi impedida durante o setup por falta de espaço para camadas Docker. Não foram removidos volumes de procedência incerta. O caminho de validação final é um runner GitHub Actions novo, sem contornar restrições locais.
+Os oito comandos novos de unidade/DOM/importador somam **187 grupos**; não se somam à quantidade de suítes como se fossem a mesma unidade. Os relatórios registram hashes das fontes. Nenhum dado financeiro real foi usado.
 
-## Precisão e desempenho
+## Desempenho com critérios prévios
 
-Os testes de economia incluem 10.000 invariantes sintéticos. O alvo de banco foi definido antes da homologação: p95 aquecido até250ms em 50.000 postos/100.000 observações e páginas de até100. O runner Chromium define cinco pesquisas com200 postos sintéticos, p95 até2.500ms. Medições finais, planos, ambiente e hashes serão vinculados ao CI; não são SLA de internet ou frota nacional.
+PostgreSQL 17 isolado no runner Ubuntu, 50.000 postos/100.000 observações sintéticos, sete amostras aquecidas por consulta. Alvo prévio: p95 até 250 ms, página 50 e resposta até 1 MiB. CI 47071307384: município **83,34 ms**, 48.412 bytes; raio **76,13 ms**, 49.155 bytes. Sem PostGIS; bounding box/Haversine e índices atenderam ao recorte. O teto técnico adicional de regressão de 1.500 ms não substitui o alvo 250 ms.
 
-## Evidências e reprodução
+Chromium: cinco consultas HTTP locais a 200 postos, 50 linhas visíveis, p95 **2.057,30 ms**, inferior ao limite prévio de 2.500 ms. A amostra pequena é guarda de regressão, não SLA ou prova de rede móvel, concorrência hospedada ou escala nacional.
 
-`npm run test:radar` executa 30 suítes preservadas e oito comandos do Radar. O workflow `.github/workflows/browser-tests.yml` acrescenta Chromium, rollback, PostgreSQL e HTTP real isolado. Cada relatório registra sua classificação; compare `sourceSha256` com a candidata antes de reutilizar um resultado. Relatórios de revisões anteriores permanecem evidência histórica até a cópia do CI final.
+## Capturas e inspeção
 
-Não há evidência física, financeira de produção ou autenticação externa aprovada por simulação. O checklist [HOMOLOGACAO](HOMOLOGACAO.md) e o [rollback](ROLLBACK.md) permanecem condições para eventual decisão separada de publicação.
+`docs/v3.3.0/evidencias/radar-mobile.png` e `radar-desktop.png` vêm do runner com catálogo fictício. Não são dados reais de Curitiba, execução Android ou ruas reais: tiles foram interceptados por imagem sintética. O PDF incorpora as capturas finais com legendas/hashes. Inspeção visual é distinta das verificações Chromium de overflow, labels e foco em 320/390/1280 px; leitor de tela e contraste físico permanecem externos.
+
+## Histórico de falhas e correções de QA
+
+As primeiras execuções não foram aprovadas como candidata completa. Corrigimos expectativa de cache fixada em 3.2.3, comparação textual que não reconhecia o aviso válido de falha de atualização, dois valores esperados de fixtures calculados incorretamente e leitura antes da conclusão assíncrona do modal. A fórmula independente confirmou R$ 0,22/R$ 0,62 e R$ -1,98; motor e condições de preservação dos dados não foram alterados para aprovar o teste. Resumos históricos em `evidence/ci-first-failure-summary.json` e `ci-handoff-wait-review.json`.
+
+A repetição local Docker falhou no setup por falta de espaço. Nenhum volume de procedência incerta foi removido. O CI executou o SQL final em ambiente novo; falha de setup não foi contada como aprovação. `backend/pre-ci-review.json` preserva a revisão anterior ao CI.
+
+O workflow herdado exibiu depreciação de Node 20 interno das Actions v4, executadas pelo serviço com Node 24. Não impediu os jobs; atualização/fixação das Actions fica para manutenção própria.
+
+## Pesquisa pública, produção e pendências
+
+Pesquisa real de API/CSV/termos e cobertura agregada: `source-anp-review.json`, `source-geography-review.json`, `coverage-curitiba.json`. O retrato de 27/11 encontrou 64/351 postos com preços em Curitiba e 107/647 na RMC; não é preço de 03/12 ou licença comercial. Nenhum dado oficial bruto foi incluído no app/ZIP.
+
+A leitura pública de `index.html`/`sw.js` confirmou bytes da v3.2.2, cache 3.2.2, em 03/12 (`evidence/production-readonly.json`). Metadados das branches foram consultados. Não houve autenticação privada, teste financeiro, escrita, publicação ou migração em produção. main e a candidata v3.2.3 permanecem independentes.
+
+**Não executados/aprovados nesta candidata:** GPS/bateria/suspensão Android físicos; Google OIDC externo/Supabase hospedado; moderação humana/atendimento de privacidade; autorização comercial das fontes; roteamento autorizado; carga nacional; operação comercial e recuperação de produção. Radar, comunidade, fontes reais e tarefas automáticas continuam desligados. [HOMOLOGACAO](HOMOLOGACAO.md) e [ROLLBACK](ROLLBACK.md) orientam decisões futuras separadas.

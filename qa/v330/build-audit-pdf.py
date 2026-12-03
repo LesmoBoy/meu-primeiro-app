@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import io
 import json
 import re
 from datetime import datetime, timezone
@@ -21,11 +22,12 @@ from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 from reportlab.platypus import (
-    BaseDocTemplate, Frame, HRFlowable, LongTable, PageBreak, PageTemplate,
+    BaseDocTemplate, Frame, HRFlowable, Image, LongTable, PageBreak, PageTemplate,
     Paragraph, Preformatted, Spacer, Table, TableStyle,
 )
 
@@ -44,6 +46,10 @@ ANNEXES = [
     ("Inventário e justificativa dos arquivos", "ARQUIVOS.md"),
     ("Changelog da candidata", "../../CHANGELOG.md"),
     ("Rollback SQL não destrutivo", "sql/rollback-fuel-radar.sql"),
+]
+SCREENSHOTS = [
+    ("Interface mobile — emulação Chromium", "evidencias/radar-mobile.png"),
+    ("Interface desktop — Chromium", "evidencias/radar-desktop.png"),
 ]
 PURPLE = colors.HexColor("#321C54")
 MINT = colors.HexColor("#168B87")
@@ -197,8 +203,11 @@ def markdown_flowables(text: str, source: Path, sheet: dict) -> list:
                                 html.escape(part) for part in signature.groups()) + "</font>"
                     rendered.append(Paragraph(cell_text, sheet["th"] if row_index == 0 else sheet["cell"]))
                 parsed.append(rendered)
+            # Every current row fits on one page. Keep it intact instead of
+            # filling a small page remainder with a fragment and another header.
+            # An oversized future row must fail for explicit layout review.
             table = LongTable(parsed, colWidths=columns(rows[0]), repeatRows=1,
-                              hAlign="LEFT", splitByRow=1, splitInRow=1)
+                              hAlign="LEFT", splitByRow=1, splitInRow=0)
             table.setStyle(TableStyle([
                 ("BACKGROUND", (0, 0), (-1, 0), PURPLE), ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, PALE]),
@@ -297,7 +306,7 @@ def check_sources(contents: dict[str, str]):
             raise ValueError("Nonpublic email address found in source; review before exporting.")
 
 
-def validate_pdf(output: Path, source_hashes: dict, fonts: dict) -> dict:
+def validate_pdf(output: Path, source_hashes: dict, fonts: dict, capture_hashes: dict, draft: bool = False) -> dict:
     document = fitz.open(output)
     full = "\n".join(page.get_text() for page in document)
     normalized = re.sub(r"\s+", " ", full).casefold()
@@ -312,14 +321,21 @@ def validate_pdf(output: Path, source_hashes: dict, fonts: dict) -> dict:
         "sourcesRequireCommercialAuthorization": "anp: autorização comercial não esclarecida" in normalized,
         "featureFlagOff": "feature flag: desativada por padrão" in normalized,
         "realPriceDatabaseNotBundled": "base real de preços: não embutida" in normalized,
+        "interfaceCapturesLabelledSynthetic": not capture_hashes or "dados sintéticos e tiles interceptados" in normalized,
+        "interfaceCapturesEmbedded": sum(len(page.get_images()) for page in document) >= len(capture_hashes),
         "rollbackPresent": "rollback" in normalized and "não destrutivo" in normalized,
         "outlineTargetsValid": bool(document.get_toc()) and all(1 < item[2] <= len(document) for item in document.get_toc()),
     }
     if not all(required.values()):
         raise ValueError("Required audit limitation/section missing: " + json.dumps(required))
     outside = []
+    outside_images = []
     for number, page in enumerate(document, 1):
         for block in page.get_text("dict")["blocks"]:
+            if block.get("type") == 1:
+                x0, y0, x1, y1 = block["bbox"]
+                if x0 < LEFT - 1 or y0 < 8 or x1 > PAGE_W - RIGHT + 1 or y1 > PAGE_H - BOTTOM + 1:
+                    outside_images.append({"page": number, "bbox": list(block["bbox"])})
             for line in block.get("lines", []):
                 for span in line["spans"]:
                     x0, y0, x1, y1 = span["bbox"]
@@ -327,33 +343,42 @@ def validate_pdf(output: Path, source_hashes: dict, fonts: dict) -> dict:
                         outside.append({"page": number, "bbox": list(span["bbox"])})
     if outside:
         raise ValueError("Text exceeds safe page bounds: " + json.dumps(outside[:5]))
+    if outside_images:
+        raise ValueError("Screenshot exceeds safe page bounds: " + json.dumps(outside_images[:5]))
     preview = Path("/workspace/minha-rodagem-v330-pdf-preview")
     preview.mkdir(parents=True, exist_ok=True)
     # Cover, dense technical pages and final checklist/GPS pages, rendered without a browser.
-    sample = sorted({0, min(2, len(document)-1), len(document)//2, max(0, len(document)-3), len(document)-1})
+    sample = sorted({0, min(2, len(document)-1), len(document)//2, max(0, len(document)-3), len(document)-1}
+                    | {number for number, page in enumerate(document) if page.get_images()})
     previews = []
     for number in sample:
         path = preview / f"pagina-{number+1:02d}.png"
         document[number].get_pixmap(matrix=fitz.Matrix(1.2, 1.2), alpha=False).save(path)
         previews.append(str(path))
     report = {
-        "classification": "standalone-audit-document-build-and-pdf-layout-check",
+        "classification": "draft-audit-layout-check" if draft else "standalone-audit-document-build-and-pdf-layout-check",
+        "finalDeliveryArtifact": not draft,
         "generatedAt": datetime.now(timezone.utc).isoformat(), "pdf": str(output),
         "pdfSha256": digest(output), "pages": len(document), "sourceSha256": source_hashes,
+        "interfaceCaptureSha256": capture_hashes,
+        "interfaceCapturesIncluded": bool(capture_hashes),
         "unicodeFonts": fonts, "checks": required, "outOfPageTextSpans": outside,
+        "outOfPageImages": outside_images,
         "previewPngs": previews, "productionMutation": False,
         "physicalDeviceTests": False, "externalGoogleOidcTests": False,
         "rawOfficialDataReadByGenerator": False, "commercialDataAuthorizationGranted": False,
         "note": "PDF verification proves artifact content/layout, not application correctness. CI status is copied from the current Markdown sources.",
     }
     document.close()
-    (ROOT / "qa/v330/audit-pdf-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    report_path = output.with_suffix(".report.json") if draft else ROOT / "qa/v330/audit-pdf-report.json"
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("/workspace/Auditoria-Tecnica-Minha-Rodagem-v3.3.0.pdf"))
+    parser.add_argument("--draft", action="store_true", help="Label as preliminary layout check; keep its QA report beside the draft PDF.")
     args = parser.parse_args()
     missing = [name for name in SOURCES + [target for _, target in ANNEXES] if not (DOCS / name).is_file()]
     if missing:
@@ -362,6 +387,13 @@ def main():
     # saves a source document while the (potentially long) build is running.
     source_bytes = {name: (DOCS / name).read_bytes() for name in SOURCES}
     contents = {name: data.decode("utf-8") for name, data in source_bytes.items()}
+    capture_bytes = {}
+    for _, name in SCREENSHOTS:
+        path = DOCS / name
+        if path.is_symlink():
+            raise ValueError("Interface capture must be a regular local file: " + name)
+        if path.is_file():
+            capture_bytes[name] = path.read_bytes()
     check_sources(contents)
     fonts = font_setup()
     sheet = styles()
@@ -386,9 +418,29 @@ def main():
                        "· Checklist físico e externo · Rollback não destrutivo", sheet["body"]),
              Paragraph("Os resultados refletem os documentos do repositório no momento desta geração. "
                        "O relatório de construção registra os hashes das fontes e do PDF.", sheet["small"])]
+    if args.draft:
+        story.insert(1, Paragraph("PRÉVIA DE DIAGRAMAÇÃO — NÃO É A ENTREGA FINAL", sheet["h3"]))
     for name in SOURCES:
         story.append(PageBreak())
         story.extend(markdown_flowables(contents[name], DOCS / name, sheet))
+    for label, name in SCREENSHOTS:
+        if name not in capture_bytes:
+            continue
+        data = capture_bytes[name]
+        width, height = ImageReader(io.BytesIO(data)).getSize()
+        if not width or not height:
+            raise ValueError("Invalid screenshot dimensions: " + name)
+        scale = min(WIDTH / width, 580 / height)
+        figure = Image(io.BytesIO(data), width=width * scale, height=height * scale)
+        figure.hAlign = "CENTER"
+        story.extend([
+            PageBreak(), Paragraph(label, sheet["h1"]),
+            Paragraph("Captura de teste com dados sintéticos e tiles interceptados. "
+                      "Não representa preços, estabelecimentos ou mapa real; não é um teste físico Android.", sheet["body"]),
+            figure, Spacer(1, 8),
+            Paragraph("Origem: " + html.escape("docs/v3.3.0/" + name) + ". "
+                      "Imagem preservada proporcionalmente; hash registrado no relatório de geração.", sheet["small"]),
+        ])
     story.extend([PageBreak(), Paragraph("Anexos e reprodução", sheet["h1"]),
                   Paragraph("Os documentos completos e testes reproduzíveis integram a branch da candidata. "
                             "Os links abaixo abrem o código-fonte; não autorizam execução em produção.", sheet["body"])])
@@ -405,9 +457,11 @@ def main():
     document.addPageTemplates(PageTemplate(id="audit", frames=[frame], onPage=header))
     document.build(story, canvasmaker=NumberedCanvas)
     changed_sources = [name for name, data in source_bytes.items() if (DOCS / name).read_bytes() != data]
+    changed_sources.extend(name for name, data in capture_bytes.items() if (DOCS / name).read_bytes() != data)
     if changed_sources:
         raise RuntimeError("Audit sources changed during export; rerun before delivering PDF: " + ", ".join(changed_sources))
-    report = validate_pdf(args.output, source_hashes, fonts)
+    capture_hashes = {f"docs/v3.3.0/{name}": hashlib.sha256(data).hexdigest() for name, data in capture_bytes.items()}
+    report = validate_pdf(args.output, source_hashes, fonts, capture_hashes, draft=args.draft)
     if report["pages"] > 70:
         raise ValueError("PDF exceeds 70 pages; review layout/source selection without omitting required limits.")
     print(json.dumps({"pdf": str(args.output), "pages": report["pages"], "sha256": report["pdfSha256"],

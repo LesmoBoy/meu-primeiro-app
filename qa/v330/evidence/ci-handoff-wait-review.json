@@ -1,0 +1,12 @@
+{
+  "classification": "historical-CI-failed-asynchronous-assertion-not-final-candidate-approval",
+  "run": 47068078694,
+  "commit": "282047e22953886623bec048b42df7de5217eada",
+  "passedBeforeFailure": 34,
+  "error": [
+    "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 10.125\n\n    at /home/runner/work/meu-primeiro-app/meu-primeiro-app/qa/v330/browser-radar.cjs:363:10\n    at async check (/home/runner/work/meu-primeiro-app/meu-primeiro-app/qa/v330/browser-radar.cjs:72:2)\n    at async /home/runner/work/meu-primeiro-app/meu-primeiro-app/qa/v330/browser-radar.cjs:358:2"
+  ],
+  "browserErrors": [],
+  "financialData": "synthetic-only",
+  "correction": "Await dialog close -> confirmed form values before assertions; values/financial assertions unchanged. No runtime source modification."
+}

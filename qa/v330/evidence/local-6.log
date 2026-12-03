@@ -1,5 +1,6 @@
 PASS disabled flag creates no UI calls storage or device location
 PASS mount is inert and opening performs a bounded manual-city search only
+PASS Radar mounts before the direct application footer and appends safely when no footer exists
 PASS source dates synthetic badge and missing price/coordinates are explicit literal text
 PASS details show date and community alternatives without relabeling them as official
 PASS manual search works after denied location and never starts journey or track APIs
@@ -29,4 +30,4 @@ PASS synthetic stations never create an external driving destination
 PASS switching stations invalidates the previous gasoline/ethanol recommendation
 PASS editing either measured consumption invalidates the gasoline/ethanol recommendation
 PASS a new query, changed filter and profile context clear prior flex conclusions
-PASS 31 Radar UI suites; rendering/Google/GPS physical not verified here
+PASS 32 Radar UI suites; rendering/Google/GPS physical not verified here

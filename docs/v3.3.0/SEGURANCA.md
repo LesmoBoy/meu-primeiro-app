@@ -28,7 +28,7 @@ O schema `fuel_private` não deve constar da lista de schemas expostos do PostgR
 
 ## Revisão individual dos três novos SECURITY DEFINER
 
-São 11 funções novas: oito `SECURITY INVOKER` e três `SECURITY DEFINER`. As 11 funções definer previamente auditadas na v3.2.3 permanecem separadas e preservadas. Os três novos definers ficam no schema privado, usam `search_path=''`, identificadores de aplicação qualificados, sem SQL dinâmico e revogação explícita de `EXECUTE` para `PUBLIC`/`anon`. A elevação é necessária para manter escrita e UIDs fora do alcance direto dos clientes. FORCE RLS não substitui a autorização dentro de uma função cujo proprietário possa contornar RLS.
+São 11 funções novas: oito `SECURITY INVOKER` e três `SECURITY DEFINER`. As 13 funções definer previamente auditadas na v3.2.3 — 11 executáveis por `authenticated` e duas internas — permanecem separadas e preservadas. Os três novos definers ficam no schema privado, usam `search_path=''`, identificadores de aplicação qualificados, sem SQL dinâmico e revogação explícita de `EXECUTE` para `PUBLIC`/`anon`. A elevação é necessária para manter escrita e UIDs fora do alcance direto dos clientes. FORCE RLS não substitui a autorização dentro de uma função cujo proprietário possa contornar RLS.
 
 | Função privada | Privilégio estritamente necessário | Identidade e autorização | Concorrência e limites | Resultado público |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ Relatos futuros são rejeitados estritamente, assim como observações anteriore
 
 Somente um moderador privado diferente do autor pode aprovar. A aprovação cria observação com fonte `community`, sem substituir registro oficial. Nova moderação usa revisão CAS; atualização concorrente/stale recebe conflito. Retirada posterior marca a observação comunitária como rejeitada/não publicada, preservando eventos e histórico oficial. Denúncia não altera o preço por si só.
 
-A revisão final identificou que relatos diferentes podem apoiar a mesma observação única: retirar um deles não deve retirar o apoio dos demais. A correção conta outros relatos aprovados antes de despublicar e serializa todas as decisões da estação, evitando duas retiradas concorrentes que deixariam uma observação publicada sem apoio. Nova aprovação pode reativar o registro histórico equivalente com a mesma identidade. Foram acrescentadas regressões do ciclo de apoio compartilhado, duas retiradas coordenadas e revogação de moderador durante o novo advisory; sua execução no hash final aguarda CI, sem aprovação local presumida.
+A revisão final identificou que relatos diferentes podem apoiar a mesma observação única: retirar um deles não deve retirar o apoio dos demais. A correção conta outros relatos aprovados antes de despublicar e serializa todas as decisões da estação, evitando duas retiradas concorrentes que deixariam uma observação publicada sem apoio. Nova aprovação pode reativar o registro histórico equivalente com a mesma identidade. Foram acrescentadas regressões do ciclo de apoio compartilhado, duas retiradas coordenadas e revogação de moderador durante o novo advisory; os 14 grupos de concorrência passaram no CI47071307384 com SQL final ce188e1e…ff5526, sem aprovação por inferência de resultados anteriores.
 
 No hash anterior, testes de concorrência confirmaram bloqueio quando a comunidade é desligada ou o moderador é revogado durante uma espera. O hash final acrescenta a serialização compartilhada e exige repetir essa evidência. Locks compartilhados mantêm decisões de configuração/publicação estáveis até o commit. Erros de deadlock/timeout devem encerrar a transação; não há repetição automática de mutações com identidade/contexto desatualizado.
 
@@ -78,16 +78,16 @@ SQL usa parâmetros, casts, conjuntos fechados e nomes de aplicação qualificad
 
 | Camada | Resultado verificável | Limite da evidência |
 |---|---|---|
-| PostgreSQL 17 local real | 28/28 grupos em SQL anterior `4295fa78…`; repetir no hash final | Dados sintéticos; não é Supabase hospedado |
-| Corridas coordenadas PostgreSQL | 11/11 grupos anteriores; 14 grupos preparados para o hash final | Revogação, fail-closed, retenção e horários futuros já exercitados; novo apoio compartilhado aguarda CI |
-| HTTP Auth/REST local | 14/14 grupos históricos em SQL anterior; repetição final bloqueada no setup por disco | GoTrue/PostgREST reais, identidades sintéticas; não comprova OIDC Google externo |
-| SQL gerado pelo importador | 4/4 grupos históricos em SQL anterior; repetição final bloqueada no setup por disco | Fixtures sintéticas, sem importar fonte real em produção |
+| PostgreSQL 17 local real | 28/28 no CI47071307384, SQL final `ce188e1e…ff5526` | Dados sintéticos; não é Supabase hospedado |
+| Corridas coordenadas PostgreSQL | 14/14 no CI47071307384, fonte final | Revogação, fail-closed, retenção, horários futuros e apoio compartilhado exercitados |
+| HTTP Auth/REST local | 14/14 no CI47071307384, SQL final | GoTrue/PostgREST reais, identidades sintéticas; não comprova OIDC Google externo |
+| SQL gerado pelo importador | 4/4 no CI47071307384, SQL final | Fixtures sintéticas, sem importar fonte real em produção |
 | Baseline anterior | Evidências `qa/v330/baseline/` | Referência de regressão, não homologação comercial |
 | Fontes oficiais | Pesquisa pública documentada em `FONTES-ANP.md` | Disponibilidade observada não concede licença comercial |
 
 Os relatórios contêm hashes das fontes efetivamente executadas. Uma execução anterior com outro hash não deve ser apresentada como aprovação da árvore final. Falha de setup por falta de espaço no Docker não é teste funcional aprovado; logs de repetição ficam em `qa/v330/backend/`. O consolidado de entrega deve registrar a execução final e separar essa condição dos resultados anteriores.
 
-Sintaxe Python dos runners e integridade byte a byte do SQL/migração foram verificadas após a correção. Não houve tentativa de contornar o limite do ambiente nem remoção de volumes sem origem verificável. O CI deve repetir PostgreSQL (28 grupos), races (14), HTTP autenticado (14) e SQL do importador (4), registrando os hashes executados. Se uma execução CI posterior concluir esses comandos, seus artefatos atualizam o estado pendente; este registro local continua como trilha anterior à execução.
+Sintaxe Python dos runners e integridade byte a byte do SQL/migração foram verificadas após a correção. Não houve tentativa de contornar o limite do ambiente nem remoção de volumes sem origem verificável. O CI47071307384 repetiu PostgreSQL (28 grupos), races (14), HTTP autenticado (14) e SQL do importador (4), com hashes finais conferidos. O registro backend/pre-ci-review.json preserva a trilha histórica da revisão anterior ao CI; seus resultados e bloqueios locais não substituem os relatórios finais.
 
 ## Pendências para habilitação
 
@@ -95,7 +95,7 @@ Sintaxe Python dos runners e integridade byte a byte do SQL/migração foram ver
 2. Confirmar licença comercial/redistribuição de cada fonte e coordenadas. Nota Paraná permanece sem integração ativa na ausência de autorização oficial.
 3. Aplicar cadeia de migrações somente em homologação autorizada; conferir ownership, schema privado não exposto, RLS/FORCE, grants, Advisor e API/gateway/logs.
 4. Aprovar e executar procedimentos de moderadores, frequência, análise de abuso, retenção e atendimento de privacidade antes de qualquer comunidade ativa.
-5. Repetir testes HTTP/SQL com hashes finais, ensaio de carga concorrente hospedado e validação física Android; não inferir aprovação física de simulações.
+5. Ensaiar carga concorrente hospedada e validação física Android; o CI HTTP/SQL isolado não aprova esses cenários externos.
 6. Revisar e ensaiar rollback, preservação do cache e retirada de dados públicos; solicitar autorização separada para qualquer produção.
 
 O rollback não destrutivo está em `sql/rollback-fuel-radar.sql`: fecha fontes e comunidade, revoga os seis caminhos mutáveis e preserva histórico/tabelas anteriores. Reabrir exige grants e autorização individual de fonte revisados; nunca definir todas as fontes como licenciadas automaticamente. Nenhuma pendência externa autoriza remover controle de segurança.

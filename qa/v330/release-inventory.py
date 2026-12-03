@@ -44,8 +44,9 @@ def eligible(name: str) -> bool:
         path.name, re.I,
     ):
         return False
-    # Standalone PDFs/captures and large local logs are delivery artifacts, not
-    # application source. Original images referenced by the SW remain included.
+    # Standalone PDFs, temporary QA captures and large local logs are not
+    # application source. Sanitized documentation captures and original images
+    # referenced by the SW remain included.
     if path.suffix.casefold() in {".zip", ".pdf", ".pyc", ".har"}:
         return False
     if (name.startswith("qa/") and path.suffix.casefold() in {".png", ".jpg", ".webp"}):
@@ -73,6 +74,8 @@ def reason(name: str) -> str:
         "fuel-config.js": "Configuração conservadora: Radar, fontes externas e comunidade inicialmente desativados.",
         "cloud-client.js": "Somente dois RPCs de combustível protegidos pelo contexto/sessão; preserva guards e fluxos existentes.",
         "index.html": "Registro dos módulos/estilos e navegação do Radar, ocultos com a feature flag desativada.",
+        "privacidade.html": "Transparência sobre consulta pontual, catálogo público, contribuições opcionais e retenção manual de identidade privada.",
+        "exclusao-dados.html": "Distingue dados financeiros, cache público e anonimização das contribuições; não promete revogação de cópias já baixadas.",
         "sw.js": "Versão da candidata e precache completo; preserva escopos, dados existentes e política de mapas.",
         "supabase/fuel.sql": "Plano de dados isolado, grants explícitos, FORCE RLS, fontes/licenças e moderação privada; sem aplicação remota.",
         "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "Sexta migração incremental do Radar; não modifica as cinco migrações anteriores e não foi aplicada à produção.",
@@ -87,6 +90,8 @@ def reason(name: str) -> str:
         "qa/v323/browser-regressions.cjs": "Adaptação dos identificadores de cache/versão preservando os fluxos de regressão anteriores.",
         "qa/v330/build-audit-pdf.py": "Geração local reproduzível do PDF, fontes Unicode, bookmarks, hashes e verificação de limites de página.",
         "qa/v330/release-inventory.py": "Inventário reproduzível do diff e hashes de runtime, com controles de dependências e arquivos preservados.",
+        "docs/v3.3.0/evidencias/radar-mobile.png": "Captura Chromium mobile com dados sintéticos e tiles interceptados; não comprova GPS físico nem mapa real.",
+        "docs/v3.3.0/evidencias/radar-desktop.png": "Captura Chromium desktop com dados sintéticos e tiles interceptados; não representa preços, postos ou mapa reais.",
         "README.md": "Entrada para execução, documentação e restrições da candidata isolada.",
         "CHANGELOG.md": "Registro das alterações, limites e diferenças em relação à v3.2.3.",
     }
@@ -188,7 +193,8 @@ def main() -> None:
             "O manifesto `qa/v330/release-inventory.json` registra SHA-256 dos " + str(len(runtime)) + " arquivos de runtime e inclui os arquivos elegíveis ainda não versionados. "
             "A quantidade é derivada do precache do service worker e de `sw.js`, sem depender do total da versão anterior.", "",
             "A árvore de dependências, as cinco migrações históricas, os dois modelos SQL existentes e os recursos visuais/vendor originais foram comparados byte a byte com a referência. "
-            "Dados oficiais brutos fora do repositório, segredos, estado privado de navegador, capturas e temporários não integram este inventário.", "",
+            "Dados oficiais brutos fora do repositório, segredos, estado privado de navegador, capturas temporárias em `qa/` e outros temporários não integram este inventário. "
+            "As capturas sanitizadas de interface em `docs/v3.3.0/evidencias/` integram a documentação e não são dados reais nem homologação física.", "",
             "| Arquivo | Estado | Justificativa |", "|---|---|---|"]
     rows.extend("| `" + item["path"].replace("|", "\\|") + "` | " + item["status"] + " | " + item["reason"] + " |" for item in changes)
     rows.extend(["", "A sexta migração do Radar permanece separada; nenhuma migração anterior foi reescrita. "

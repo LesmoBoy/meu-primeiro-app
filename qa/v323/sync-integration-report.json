@@ -46,7 +46,7 @@
     "gainCents": 18001,
     "recordsSha256": "99cff9c578fe8dfe6cad0e208320544e0ea2499266e113bbe52da336c0519a45"
   },
-  "finishedAt": "2026-12-03T08:28:36.879Z",
+  "finishedAt": "2026-12-03T08:57:36.433Z",
   "executedSourceSha256": {
     "cloudSync": "254864867ad9fb07ff763bc7b33f3822dab086d16925bf135896647085be15f3",
     "backupBudget": "010f7617030478dc9946e750803761753ff6db147171af24b7032d1599bfae54",

@@ -1,0 +1,182 @@
+{
+  "version": "3.3.0-candidate",
+  "classification": "verified-CI-synthetic-tests-plus-explicitly-separated-read-only-public-research",
+  "baseCommit": "acaa49dbf5577b5555bfd51cf63306dcdb075b18",
+  "testedCommit": "cd3db6be1ca4221055aba03853fb8b090836ba93",
+  "ciRun": 47071307384,
+  "ciURL": "https://github.com/LesmoBoy/meu-primeiro-app/actions/runs/47071307384",
+  "conclusion": "success",
+  "allThreeJobsPassed": true,
+  "legacyNodeSuites": 30,
+  "newLocalGroups": {
+    "core": 26,
+    "economy": 25,
+    "geo": 16,
+    "location": 15,
+    "ui": 32,
+    "client-cache": 25,
+    "handoff-community": 27,
+    "importer": 21
+  },
+  "newLocalGroupsTotal": 187,
+  "legacyChromiumCases": 96,
+  "radarChromiumCases": 39,
+  "radarPostgresCases": 28,
+  "radarAuthorizationRaceCases": 14,
+  "radarHTTPAuthenticatedCases": 14,
+  "legacyHTTPAuthenticatedCases": 16,
+  "radarImporterSQLCases": 4,
+  "runtimeFiles": 54,
+  "runtimeAndSqlUnchangedAfterCI": true,
+  "verifiedSha256": {
+    "index.html": "c19aefb1bc60ced4330db6d5c3039f2cd857bffd447d3703bf5dc7c920aa64c9",
+    "fuel.css": "cafe0d26627b1a5cb7455f47951a7911ea63af339136f84afc3b98a08d6fd4e2",
+    "fuel-config.js": "7e4ba06589b42fa868cc53be3519b001a9bee625b77af92d6b92d1e54bcdc03f",
+    "fuel-core.js": "1e7aa988e6ae23c9a4d20f656efe1f56c104bf7e320d10e1ee0003ebec53d476",
+    "fuel-economy.js": "664d5aff09168bfd6704b58e11c2bcd4cfa5025bf84375a3fcd7d531b0c95c73",
+    "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
+    "fuel-cache.js": "520ed31fe1559e6868e001cf9c38a043266e3f038790abafc06dad484ea6b39b",
+    "fuel-client.js": "8c8eeda86a1a6634017749e49c900f315b4e7ad90277d098397c1694188ae82c",
+    "fuel-location.js": "5e039e7b7850240a9dca76a46e8527e6d444fdce97141e34d20cdcbdd5e0bf26",
+    "fuel-community.js": "6ef5075b86311f5935d0b976e53061714dd5045055907bb88054420609427b96",
+    "fuel-refuel.js": "7ef496cca214602e9e4e73e974fd785f36a69ca79a4bad7091ea430902112325",
+    "fuel-ui.js": "6aa1e02bb7445d62d6e2bb8b5e25a1c1dfd70e976ad582e45618d48bbda76956",
+    "privacidade.html": "3950b9279ae19482a1c3d496c3729c0540cc9067ffc87ce60352eedd72038c66",
+    "exclusao-dados.html": "f6e2e59e57b7a826373f9820eefddca3a60954a6085ffd30847fd67eeadd50fb",
+    "transport-art.css": "728b136a7fef8ee0fcf997e96f6ac560ba744cb13c093467f97a4b4e3e69c5db",
+    "assets/transportes.webp": "e42e0fa94d885e23e37dd86d8b241897d60fd4f425b03f7599bce0b9e00d073f",
+    "styles.css": "a1cf98f3464ba3e3cea1f6c669ef3a78243cfa40c1a5ae1c0559130777df02de",
+    "enhancements.css": "2bc64d8cd92f42db46b28e80a45644f5094851276d546bd1e01546edb60b1f53",
+    "profiles.css": "3a94861ff1fae80271db3885c7908dabf1e2b8a61577fd0eccc4af32eb1e1bfb",
+    "business-core.js": "459c295e72090dc157a3bcd3566875a6bc2a89eb01828cc1986653158c8c8b70",
+    "business-client.js": "b213c965d4f55cbee2147de76a2350b901641ef0216840d939715e18eac785f7",
+    "business-ui.js": "96522bde47de2f6ab2b0ad08cdacb4fa37b585aa372b4f42a31c8225282ffaf9",
+    "business.css": "3551149f0a700f0c31c943b557109468899b25bd1b688e28f4df1d3e4caa49f8",
+    "billing-config.js": "ca7746910103a4f43a7b044faab212e60a23feaca6871bb9812d2ec59aeade8c",
+    "billing.js": "84ad7b98e1534dcf233bf78cf9adbb6726b3b93d85d6665e68751d7167605492",
+    "fleet.css": "b9dca2183b0bd45f71be67c17ea2adee91e547a2b4ce8c47fc538d651c23e743",
+    "cloud.css": "53e6cbc84f867615ec73cc86866fd340be0ef88d3f246033b3796676f45af479",
+    "cloud-config.js": "7878a784cd5ff0122f706713ddc7c79e71d30e7dcdba6ba2179940efb6ef1314",
+    "google-identity.js": "3509c36284b184bc06fd792685ee5877b52c19030816fbf04c2f88f85b6979e7",
+    "cloud-client.js": "8a0c169af1d025389c1851034f288ae61c5fa751d257f02cbb29c22334f180bd",
+    "cloud-sync.js": "254864867ad9fb07ff763bc7b33f3822dab086d16925bf135896647085be15f3",
+    "backup-budget.js": "010f7617030478dc9946e750803761753ff6db147171af24b7032d1599bfae54",
+    "session-diagnostics.js": "46bcf56880ffcab0d62844c45de91e002b75a66f89ed85321287db1bcd7d2f80",
+    "vendor/supabase/supabase.js": "a867edbcfb029370aeec7223dd6180b560b621fbe3bc64c6584fb0369d1b7bce",
+    "vehicle-catalog.js": "0a06b04524c9c60226fcefd83b54608cdb38ed7bf8e080d895bde2f255803ce6",
+    "profiles-core.js": "886514169889df2bf090aa0f07cb747ea02768d68d3bd364168701d07bbc5e66",
+    "device-data.js": "68dded06363b64c7a4b30be6efae80eebe5f7a59cb44554d903a53599022914c",
+    "app.js": "922b4511fc7835c1ce1f5acc37bffba44f84b99cdc07072a7871ede35d1f684b",
+    "gps-core.js": "e2651907be91a409f438e46a893345ad228bf68bf523b5d5d8b847c8a13015a6",
+    "tracking.js": "a1ba75091376f52f5015f1c8cacc361dc25238a1defc249c58bd9de60af3a9fa",
+    "experience.js": "f3b23ec1c1032cb9b24fd46a0203fed1d08d87de322ab1aaf6d4a0f4a4a52223",
+    "profiles-ui.js": "5b0285d77cbc891e0423889b832cbfc560fb92bac1b0699ec47c79119efc5e86",
+    "interactions.js": "fedb140f66615f2f13ac8a45170ac1317443477acc4f270ccaa2be79fed02710",
+    "vendor/leaflet/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+    "vendor/leaflet/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+    "assets/inicio.svg": "8106f7c1311d6a9e73ce16122eb7c783f02d7a2d6df546c85ab6e3e27a79b4b5",
+    "assets/fechamento.svg": "434f3c0c8cd0306dd230ec2f445df4386c7672508da10ac71a8ae141fa9df980",
+    "assets/consumo.svg": "368a4b55e839988161a68bb9e0f8e586d94ccc7fd2892383d8764006ffd57900",
+    "assets/historico.svg": "a4218a1c21975b8ed2f768a321726a0cf3bfd531fe76ed212b8667ac4d231de3",
+    "assets/ajustes.svg": "8f8abc3bfb2452fc145bdb74ef9e674424b4181d51b3ee630ebe143f9042725a",
+    "manifest.webmanifest": "d87ef7ff7d581cbcd46595bf226207a52ba5c3a457bd07a3452e9c4a3e3a8faf",
+    "icon-192.png": "995722525a7fc8ea3e11161e9e4565c6851b92fd4474df8e8df4895d2c4466fc",
+    "icon-512.png": "0d51aae07e12e9fb6ab15dbaa649527d7441928cd6eeed3a361b93e1303ad168",
+    "sw.js": "16d5a281420797caa145541c8cfc4d2bf401612c765db291fa36d4748a4f1a5d",
+    "supabase/fuel.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526"
+  },
+  "browserPerformance": {
+    "classification": "synthetic-local-HTTP-to-real-Chromium-render",
+    "stationsInBoundedResponse": 200,
+    "visibleRows": 50,
+    "samplesMs": [
+      2057.3038490000035,
+      2030.2846069999941,
+      2026.638500000001,
+      2013.985738000003,
+      2022.2650340000037
+    ],
+    "p95Ms": 2057.3038490000035,
+    "budgetP95Ms": 2500
+  },
+  "sqlLoad": {
+    "stations": 50000,
+    "observations": 100000,
+    "criteriaBeforeExecution": {
+      "warmP95TargetMs": 250,
+      "warmP95HardCeilingMs": 1500,
+      "maxResponseBytes": 1048576,
+      "pageLimit": 50
+    },
+    "measurements": {
+      "city": {
+        "samplesMs": [
+          78.33395500000506,
+          71.7563000000041,
+          70.85370100000432,
+          83.34025700000325,
+          70.05624200002103,
+          71.73677999998063,
+          72.04016099998967
+        ],
+        "p95Ms": 83.34025700000325,
+        "target250msMet": true,
+        "responseBytes": 48412,
+        "rows": 50
+      },
+      "radius": {
+        "samplesMs": [
+          73.15253699999857,
+          76.12789299997758,
+          73.84806400000343,
+          73.3169920000023,
+          76.07456599998841,
+          74.87818399999924,
+          75.34217599999238
+        ],
+        "p95Ms": 76.12789299997758,
+        "target250msMet": true,
+        "responseBytes": 49155,
+        "rows": 50
+      }
+    }
+  },
+  "interfaceCaptures": {
+    "radar-mobile.png": "c8998ee3bc36c524081b0e7a27e37ea959befc6684eaa17bdc568704f144f2b5",
+    "radar-desktop.png": "4af61261688aa6fe53cc9459732422c259e9015151d4567b9c787b35dbd11c15"
+  },
+  "capturesVisuallyInspected": true,
+  "realFinancialDataUsed": false,
+  "externalGoogleOIDCTestExecuted": false,
+  "physicalAndroidGPSTestExecuted": false,
+  "productionMutation": false,
+  "productionReadOnlyCheck": "qa/v330/evidence/production-readonly.json",
+  "communityEnabled": false,
+  "officialSourcesEnabled": false,
+  "automaticImportsEnabled": false,
+  "commercialReleaseApproved": false,
+  "artifactDigestsVerified": [
+    {
+      "id": 15702126434,
+      "name": "minha-rodagem-chromium",
+      "size_in_bytes": 8608312,
+      "digest": "sha256:ddbc21b07d514b396ea8757c2da82c7d8a9c03e5f78f798c9f68ee1c45c368e2",
+      "sha256VerifiedOnDownload": true
+    },
+    {
+      "id": 15701674970,
+      "name": "minha-rodagem-postgres",
+      "size_in_bytes": 28085,
+      "digest": "sha256:a55ccfba0107ae327fb644df9186f2164e97303771bd6aa4ef9975895aa7f748",
+      "sha256VerifiedOnDownload": true
+    },
+    {
+      "id": 15700184165,
+      "name": "minha-rodagem-auth-http",
+      "size_in_bytes": 4166,
+      "digest": "sha256:003911b915c417acc712d3bb81073eed63d775f2eb66c658c59661313a7903d4",
+      "sha256VerifiedOnDownload": true
+    }
+  ]
+}

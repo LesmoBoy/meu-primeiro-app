@@ -3,7 +3,7 @@
   "productionChanged": false,
   "physicalDevice": false,
   "externalGoogleOIDC": false,
-  "passed": 11,
+  "passed": 14,
   "failed": 0,
   "results": [
     {
@@ -20,6 +20,10 @@
     },
     {
       "test": "revoking a moderator while its report lock waits denies publication",
+      "passed": true
+    },
+    {
+      "test": "revoking a moderator during the shared-station advisory wait denies publication",
       "passed": true
     },
     {
@@ -49,13 +53,21 @@
     {
       "test": "deleting a synthetic non-owner account unlinks identity without deleting reports or public observations",
       "passed": true
+    },
+    {
+      "test": "shared approvals survive one withdrawal, the last withdrawal closes publication, and later approval reuses history",
+      "passed": true
+    },
+    {
+      "test": "two coordinated withdrawals of shared approved reports leave no published orphan observation",
+      "passed": true
     }
   ],
   "image": "postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
   "locksObservedBeforeRevocation": true,
   "sourceSha256": {
-    "supabase/fuel.sql": "4295fa78735b8100574d04ac072987f04314a85487605f036bfc693721ad09fd",
-    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "4295fa78735b8100574d04ac072987f04314a85487605f036bfc693721ad09fd",
-    "qa/v330/fuel-security-races-test.py": "88de030235651e7e6d1ee9765483d1cac3660e94fb4d28220f8bcf4e457905f1"
+    "supabase/fuel.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "qa/v330/fuel-security-races-test.py": "795761db608ea93ead23d939ed0606d2affa5c8661caa28f5a5c2da6ab0b73f1"
   }
 }

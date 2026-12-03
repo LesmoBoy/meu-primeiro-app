@@ -63,7 +63,7 @@ UID de autor, ator ou denunciante é dado pessoal protegido. Não integra tabela
 
 A retenção padrão é de 90 dias, configurável entre 7 e 365. `redact_expired_identities()` é uma operação manual `SECURITY INVOKER`, sem execução concedida a clientes nem agendamento instalado: desvincula UIDs antigos e elimina motivos livres antigos, mantendo preços, decisões, revisões, ações e datas. Sua execução real depende de procedimento operacional aprovado. Não se declara retenção automática ativa. A lista de moderadores ativos exige revisão administrativa própria; a operação de retenção não a apaga.
 
-Relatos independentes com mesmo posto/combustível/instante/preço podem apoiar uma única observação comunitária. A moderação serializa por estação, depois revalida autoridade e revisão: retirar um relato preserva a publicação enquanto houver outro aprovado; retirar o último despublica a observação. Uma aprovação posterior autorizada reutiliza a identidade histórica equivalente, sem duplicar observações ou apagar eventos. Esta correção final e três regressões adicionais exigem execução do CI com o hash final; não são inferidas dos resultados do hash anterior.
+Relatos independentes com mesmo posto/combustível/instante/preço podem apoiar uma única observação comunitária. A moderação serializa por estação, depois revalida autoridade e revisão: retirar um relato preserva a publicação enquanto houver outro aprovado; retirar o último despublica a observação. Uma aprovação posterior autorizada reutiliza a identidade histórica equivalente, sem duplicar observações ou apagar eventos. A correção final e as três regressões adicionais passaram no CI47071307384, SQL `ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526`; a evidência é da árvore executada, não inferida do hash anterior.
 
 ## Índices e limites de consulta
 
@@ -83,16 +83,16 @@ O começo serializa fonte+checksum e exige contagens estáveis para uma importa�
 
 A finalização bloqueia a importação e serializa por fonte, exige todas as contagens e valida estação+CNPJ antes de tratar duplicações. Um identificador divergente aborta a transação. Cadastros anteriores não são substituídos por importação mais velha; coordenadas anteriores não são apagadas por ausência na atualização. Observações antigas são acrescentadas como histórico e não ganham prioridade sobre a data efetiva recente. Uma falha parcial preserva a última base válida. Estado `published` de uma importação significa conclusão do lote; não significa autorização de redistribuição ou publicação da fonte.
 
-## Benchmark local com dados sintéticos
+## Benchmark em runner CI com dados sintéticos
 
-Evidência da caracterização local anterior à correção final de moderação: `qa/v330/fuel-postgres-report.json`, SQL `4295fa78735b8100574d04ac072987f04314a85487605f036bfc693721ad09fd`; PostgreSQL 17 em Docker isolado, sem PostGIS. Foram utilizados 50.000 postos e 100.000 observações sintéticas. Critérios definidos antes da execução: p95 aquecido alvo de 250 ms, teto de regressão de 1.500 ms, resposta até 1 MiB e página de 50 postos.
+Evidência final CI47071307384: `qa/v330/fuel-postgres-report.json`, SQL `ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526`; PostgreSQL 17 em Docker isolado, sem PostGIS. Foram utilizados 50.000 postos e 100.000 observações sintéticas. Critérios definidos antes da execução: p95 aquecido alvo de 250 ms, teto de regressão de 1.500 ms, resposta até 1 MiB e página de 50 postos.
 
 | Consulta | Amostras aquecidas | p95 observado | Resposta | Postos |
 |---|---:|---:|---:|---:|
-| Município | 7 | 87,55 ms | 48.412 bytes | 50 |
-| Raio | 7 | 85,93 ms | 49.155 bytes | 50 |
+| Município | 7 | 83,34 ms | 48.412 bytes | 50 |
+| Raio | 7 | 76,13 ms | 49.155 bytes | 50 |
 
-Os tempos incluem a invocação local Docker/psql e atendem aos critérios desse runner. Não medem rede pública, concorrência nacional, custo do Supabase, desempenho de produção ou aparelho Android. A consulta e seus índices não foram alterados pela correção final de moderação; ainda assim, o benchmark anterior não é execução da árvore SQL final. Planos auxiliares ficam em `qa/v330/backend/explain-*.json`; um relatório CI posterior com o hash final prevalece sobre essas medições locais. A repetição final local de HTTP/import-SQL encontrou falta de espaço no daemon Docker durante setup, sem testes funcionais executados e sem limpeza de volumes desconhecidos.
+Os tempos incluem a invocação Docker/psql no runner e atendem aos critérios desse teste. Não medem rede pública, concorrência nacional, custo do Supabase, desempenho de produção ou aparelho Android. Planos auxiliares `qa/v330/backend/explain-*.json` são da caracterização local anterior e não devem ser confundidos com o benchmark final. A repetição final local encontrou falta de espaço no daemon Docker durante setup; o CI executou a fonte final em ambiente novo, sem limpar volumes desconhecidos.
 
 ## Migração, rollback e homologação
 

@@ -10,8 +10,8 @@ Esta candidata não autoriza publicação, migração remota, cobranças, novos 
 - [x] Preços com precisão de até seis casas e unidades L/M3 distintas.
 - [x] Localização pontual sem iniciar jornada, alterar consentimento ou gravar percurso.
 - [x] Cache público limitado, sem posição pessoal/UID e fora dos backups financeiros.
-- [ ] Conferir CI final da árvore candidata e evidências completas de frontend, PostgreSQL e HTTP autenticado.
-- [ ] Confirmar os testes finais de importação interrompida, staging, retenção e revogação durante espera.
+- [x] Conferir CI da árvore de runtime candidata e evidências de frontend, PostgreSQL e HTTP autenticado (SHA/run em RESULTADOS.md).
+- [x] Confirmar importação interrompida, staging, retenção e revogação durante espera em PostgreSQL/HTTP isolados e dados sintéticos.
 
 ## Fontes e operação externa
 
