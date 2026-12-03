@@ -360,6 +360,7 @@ async function economy(page,{reference='6,000',quantity='20',consumption='10',di
   await page.locator('#radar-preco-pago').fill('5,811');await page.locator('#radar-quantidade-paga').fill('10,125');await page.locator('#radar-aplicar-abastecimento').click();
   await page.locator('#confirmacao').waitFor({state:'visible'});assert.equal(await records(page),seed[recordKey]);
   await page.locator('#confirmacao button[value="confirmar"]').click();
+  await page.waitForFunction(()=>document.querySelector('#posto [name="litros"]').value==='10,125'&&document.querySelector('#posto [name="valor"]').value==='58,84');
   assert.equal(Number((await page.locator('#posto [name="litros"]').inputValue()).replace(',','.')),10.125);
   assert.equal(Number((await page.locator('#posto [name="valor"]').inputValue()).replace(',','.')),58.84);
   assert.equal(await records(page),seed[recordKey]);await page.locator('#posto [name="odometro"]').fill('12000');await page.locator('#posto button[value="salvar"]').click();
@@ -409,7 +410,8 @@ async function economy(page,{reference='6,000',quantity='20',consumption='10',di
  report.errors.push(error.stack||String(error));console.error(error.stack||error);process.exitCode=1;
  if(lastPage&&!lastPage.isClosed())try{
   report.failureState=await lastPage.evaluate(()=>({panel:location.hash,status:document.querySelector('#radar-status')?.textContent,locationStatus:document.querySelector('#radar-localizacao-status')?.textContent,
-   state:window.RodagemFuelUI?.getState(),storageKeys:Object.keys(localStorage)}));
+   state:window.RodagemFuelUI?.getState(),storageKeys:Object.keys(localStorage),refuelStatus:document.querySelector('#radar-abastecimento-status')?.textContent,
+   refuelFields:Object.fromEntries(['litros','valor','odometro'].map(name=>[name,document.querySelector('#posto [name="'+name+'"]')?.value]))}));
   await lastPage.screenshot({path:path.join(__dirname,'radar-failure.png'),animations:'disabled'});
  }catch{}
 }).finally(async()=>{
