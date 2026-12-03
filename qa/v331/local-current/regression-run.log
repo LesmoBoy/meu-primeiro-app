@@ -1,0 +1,9 @@
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node qa/v323/run-local-tests.mjs
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node qa/v330/core-test.cjs
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node qa/v330/economy-test.cjs
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node qa/v330/geo-test.cjs
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node qa/v330/location-test.mjs
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node qa/v330/ui-test.mjs
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node qa/v330/client-cache-test.mjs
+PASS /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node qa/v330/handoff-community-test.mjs
+PASS python qa/v330/importer-test.py

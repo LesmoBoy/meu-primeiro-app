@@ -1,0 +1,27 @@
+PASS prices preserve three to six decimals and format units without cent truncation
+PASS prices reject floats, scientific values, zero, overflow and excess precision
+PASS CNPJ normalization preserves zeros and alphanumeric identifiers without asserting fiscal validation
+PASS canonical round trip preserves official ID, price precision and explicit coordinate provenance
+PASS validation does not mutate input and deeply freezes canonical results
+PASS unknown author and financial fields never enter the public canonical data
+PASS station-observation association and source references are exact
+PASS liquid fuels and GNV never share a comparison unit
+PASS missing coordinates remain null and never become municipal centroids
+PASS coordinates require supported CRS, both finite axes and explicit source
+PASS unvalidated accuracy is not invented and invalid accuracy is rejected
+PASS duplicates are rejected across normalized CNPJ, station IDs, observation IDs and logical rows
+PASS limits bound rows and observations without silently slicing data
+PASS invalid dates and future-to-import observations fail before publication
+PASS staleness follows observation day rather than a recent import timestamp
+PASS community recency requires its real observed timestamp and respects the 24h boundary
+PASS future or unvalidated values cannot become eligible prices
+PASS latest effective observation wins within official data, not the last imported file
+PASS community remains separate and never overwrites an official observation
+PASS equal-date conflicting prices remain ambiguous instead of choosing a cheaper source
+PASS synthetic and license flags are explicit and cannot be truthy strings
+PASS URLs and text stay data and reject active protocols, credential URLs and invalid Unicode
+PASS plain-data validation never invokes getters, custom serialization or array overrides
+PASS text boundaries match backend limits by Unicode character, including surrogate pairs
+PASS vehicle compatibility never invents consumption or substitutes electric and GNV units
+PASS initializing the module performs no network, GPS or device-data access
+FUEL_CORE_REPORT {"passed":26,"failed":0}

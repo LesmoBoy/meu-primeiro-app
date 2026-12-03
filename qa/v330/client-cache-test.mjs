@@ -44,9 +44,10 @@ const passed=[];
 async function check(name,fn){await fn();passed.push(name);console.log('PASS',name);}
 const rejects=(value,code)=>assert.rejects(value,e=>e.code===code);
 await check('flag disabled refuses queries/cache operations before storage, network or SDK access',async()=>{
- const a=boot({enabled:false});await rejects(a.query(),'FEATURE_DISABLED');assert.throws(()=>a.cache.read(),e=>e.code==='FEATURE_DISABLED');assert.throws(()=>a.cache.write(dataset()),e=>e.code==='FEATURE_DISABLED');assert.throws(()=>a.cache.clear(),e=>e.code==='FEATURE_DISABLED');
- assert.equal(a.calls.length,0);assert.equal(a.storageCalls.length,0);assert.equal(a.timers.size,0);
+ const a=boot({enabled:false});await rejects(a.query(),'FEATURE_DISABLED');assert.throws(()=>a.cache.read(),e=>e.code==='FEATURE_DISABLED');assert.throws(()=>a.cache.write(dataset()),e=>e.code==='FEATURE_DISABLED');
+ assert.equal(a.calls.length,0);assert.equal(a.storageCalls.length,0);assert.equal(a.timers.size,0);a.cache.clear();assert.deepEqual(a.storageCalls,[['remove',KEY]]);
 });
+await check('offline opt out returns a clear receipt and never recreates the cache',async()=>{const a=boot();a.cache.setPrivacy({offlineEnabled:false,strictExpiry:true});const result=await a.query();assert.equal(result.cacheNotice,'CACHE_DISABLED');assert.equal(result.cacheStoredAt,null);assert.equal(a.store.has(KEY),false);});
 await check('cache whitelists public fields and leaves personal/auth/company bytes intact',async()=>{
  const store=new Map([['minha-rodagem-v1','synthetic-financial-bytes'],['minha-rodagem-supabase-auth-v1','synthetic-auth-bytes'],['minha-rodagem-business-v1','synthetic-company-bytes']]);
  const a=boot({store}),input=dataset();input.center={latitude:1.23456789};input.query='SYNTHETIC-SENSITIVE';input.userId='SYNTHETIC-SENSITIVE';input.stations[0].driverEmail='SYNTHETIC-SENSITIVE';input.stations[0].observations[0].authorUid='SYNTHETIC-SENSITIVE';

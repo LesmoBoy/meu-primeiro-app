@@ -376,6 +376,18 @@ async function economy(page,{reference='6,000',quantity='20',consumption='10',di
   const cached=await cache(page);assert.ok(!cached.includes(userA));assert.ok(!cached.includes(userB));assert.ok(!cached.includes('synthetic@example.test'));
   assert.equal(await page.evaluate(()=>__radarCloud.calls),0);assert.equal(await records(page),seed[recordKey]);
  });
+ await check('331 privacy opt-out and exclusive cleanup preserve financial records',async()=>{
+  const {page}=await pageFixture();await open(page);assert.ok(await cache(page));const before=await records(page);
+  await navigate(page,'ajustes');await page.locator('#radar-offline-enabled').uncheck();await page.locator('#radar-strict-expiry').check();await page.locator('#radar-privacy-save').click();
+  await page.waitForFunction(()=>localStorage.getItem('minha-rodagem-fuel-public-v1')===null);
+  await open(page);assert.ok(await currentRows(page).count());assert.equal(await cache(page),null);assert.match(await text(page.locator('#radar-status')),/offline desativado/);
+  await navigate(page,'ajustes');await page.locator('#radar-cache-clear').click();assert.equal(await records(page),before);
+ });
+ await check('331 inconsistent inclusive operating cost blocks recommendation visibly',async()=>{
+  const {page}=await pageFixture();await open(page);await select(page,1);const result=await economy(page,{operating:'0,10'});
+  await page.locator('#radar-operating-includes-fuel').check();await page.locator('#radar-economia-calcular').click();
+  assert.match(await text(page.locator('#radar-economia-resultado')),/inferior ao custo estimado/);assert.equal(await records(page),seed[recordKey]);
+ });
  await check('service worker caches Radar code without caching map tiles, catalog responses or personal queries',async()=>{
   const {page}=await pageFixture();await open(page);await page.locator('#radar-mapa-aba').click();await page.evaluate(async()=>navigator.serviceWorker.ready);
   const cached=await page.evaluate(async()=>{

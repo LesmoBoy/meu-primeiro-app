@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "codeCommit": "34932c2f874064ae3ec48c875cae384bcbe77a10",
+  "classification": "local-intermediate-not-release",
+  "ciId": null,
+  "commercialApproval": false,
+  "candidateApproval": false,
+  "evidence": [
+    {
+      "path": "qa/v331/fin03-report.json",
+      "sha256": "efc7014105e5c0f4408955f5e1854dc9cdfcc0423f410b17d952342d6f25ce33",
+      "classification": "automated-local-pure-engine-synthetic-only",
+      "sources": {
+        "fuel-economy.js": "da2e6842c3a7bdf47b2dbc6f5644a247b898081c9bcee18c75c537273b893f8a",
+        "fuel-ui.js": "5c146dc1869faf54049e7988f001b14c72fc0e8102a19cd8a5e43de59f6caa7e",
+        "qa/v331/fin03-test.cjs": "4b2adda4b0efcfd955b2e8411a2984a2f5fd4bb602d939f2a943ac667111de5a"
+      },
+      "ciId": null,
+      "artifact": null,
+      "approvalScope": "local tests only; not complete candidate approval"
+    },
+    {
+      "path": "qa/v331/privacy-report.json",
+      "sha256": "e37175245db769385a4b793ddb627a1efb5daa7cd789cabc8cdfa78c130ceda5",
+      "classification": "local-real-cache-module-with-simulated-DOM-storage-synthetic-data",
+      "sources": {
+        "fuel-cache.js": "115c1e70b57aae194d831d123b61ddd290aa0c16e4c4fda5fa9fd5b148c212dd",
+        "qa/v331/privacy-test.mjs": "2fcc52883248e1f4efd173df45982ae81a1f70ad880fc9303c4357efc6782b93"
+      },
+      "ciId": null,
+      "artifact": null,
+      "approvalScope": "local tests only; not complete candidate approval"
+    }
+  ],
+  "historicalEvidence": "qa/v331/baseline/",
+  "pending": "Complete-runtime, CI, PostgreSQL, external and physical verification are not represented by these local reports."
+}

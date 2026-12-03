@@ -1,0 +1,22 @@
+PASS valid registry and CSV preserve CNPJ, official ID, exact decimal price and effective date
+PASS six effective decimal places are exact and nonrepresentable values fail without rounding
+PASS semicolon, BOM, accents, quoted separators and multiline fields are interpreted safely
+PASS encoding must be explicit and malformed UTF-8 is never silently replaced
+PASS identical rows deduplicate while divergent registry entries fail closed
+PASS price association requires exact CNPJ and matching municipality/UF
+PASS liquids and GNV retain independent compatible units
+PASS missing coordinates stay null, unsupported SRID is explicit and invalid geometry is rejected
+PASS partial API pages, truncated CSV, unmatched quotes and wrong delimiters cannot publish
+PASS older observations append without replacing newer history and same-day price conflicts stop
+PASS missing new registry entries/coordinates do not erase prior valid history or provenance
+PASS invalid/future effective dates and timezone-free import times are refused
+PASS unchanged inputs skip work and malformed updates preserve the last valid JSON byte-for-byte
+PASS interruption before the JSON commit marker retains the valid base and recovers on retry
+PASS output and SQL artifacts cannot overwrite an input or one another
+PASS admin-only SQL preparation uses two deterministic runs, escaped literals and idempotent batches without activation
+PASS more than five hundred records are staged as bounded registry and price batches
+PASS historical artifacts cannot forward arbitrary identity fields or invalid Unicode into public data
+PASS concurrent import attempts cannot interleave the output commit
+PASS file-count and total-byte limits reject excessive input sets while preserving the last valid output
+PASS the real JavaScript core accepts the import artifact without losing price precision or provenance
+{"passed": 21, "failed": 0, "networkRequests": 0}

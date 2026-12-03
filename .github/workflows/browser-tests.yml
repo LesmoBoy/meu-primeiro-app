@@ -6,6 +6,7 @@ on:
       - 'codex/testes-navegador-*'
       - 'codex/desenvolvimento-v3.2.3'
       - 'codex/radar-combustivel-v3.3.0'
+      - 'codex/security-compliance-v3.3.1'
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
       - name: Instalar Chromium e bibliotecas
         run: npx playwright install --with-deps chromium
       - name: Testar todas as suítes locais e regressões com dados fictícios
-        run: node qa/v330/run-local-tests.mjs
+        run: node qa/v330/run-local-tests.mjs && node qa/v331/fin03-test.cjs && node qa/v331/privacy-test.mjs
       - name: Ensaiar rollback local e cache sem publicar
         run: python qa/v323/rollback-dry-run.py
       - name: Testar os fluxos principais com dados fictícios
@@ -93,6 +94,7 @@ jobs:
             qa/v330/local-summary.json
             qa/v330/evidence/*.log
             qa/v330/*.png
+            qa/v331/*-report.json
             qa/*.png
           if-no-files-found: warn
           retention-days: 3
