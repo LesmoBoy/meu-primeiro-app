@@ -1,0 +1,23 @@
+{
+  "classification": "read-only-public-GitHub-Pages-artifact-check",
+  "checkedAtUTC": "2026-12-03T08:43:24.848181+00:00",
+  "productionWrites": false,
+  "authOrPersonalDataAccess": false,
+  "files": [
+    {
+      "path": "index.html",
+      "url": "https://lesmoboy.github.io/meu-primeiro-app/index.html",
+      "status": 200,
+      "sha256": "fd8eb062d4e6b0c826af45e143fbaeed267b956952ed76eea656487286f54dd5",
+      "matchesReferenceV322": true
+    },
+    {
+      "path": "sw.js",
+      "url": "https://lesmoboy.github.io/meu-primeiro-app/sw.js",
+      "status": 200,
+      "sha256": "ffae1d3b92980d1b1e31d8bb76161ad8d4dea2d61e7e742f185276d17e1b47af",
+      "matchesReferenceV322": true,
+      "cacheVersion": "3.2.2"
+    }
+  ]
+}

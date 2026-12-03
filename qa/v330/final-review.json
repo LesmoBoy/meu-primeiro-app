@@ -1,0 +1,231 @@
+{
+  "version": "3.3.0-candidate",
+  "reviewedOnLocalDate": "2026-12-03",
+  "timeZone": "America/Sao_Paulo",
+  "classification": "independent-source-review-followed-by-explicitly-authorized-local-fixes-and-focal-synthetic-regressions",
+  "branch": "codex/radar-combustivel-v3.3.0",
+  "baseCommit": "acaa49dbf5577b5555bfd51cf63306dcdb075b18",
+  "validatedReferenceCommit": "bd8f927eede3f03df396d8d23f541fb8cd309692",
+  "referenceCI": "45930835327",
+  "freeze": "Original source review snapshot plus the explicitly authorized footer insertion correction; the current fuel-ui.js hash is captured below. Final real-browser CI for this correction is recorded separately and is not presumed approved here.",
+  "scope": [
+    "Exact-price micros and rational savings; quantity and final rounding; no automatic expense creation",
+    "Existing financial/profile/company/GPS boundaries and personal 5 MiB snapshots",
+    "Public-only bounded cache; no UID, personal GPS position or private tenant data added to its canonical contract",
+    "One-shot location cancellation, permission lifecycle and delayed callbacks",
+    "Safe text rendering, optional refuel handoff, explicit community consent and verified account boundary",
+    "Local importer idempotency/staging, source/CNPJ association, license gates and incremental SQL/RLS/grants",
+    "Community rate limits, private UID/moderation/retention, shared-observation lifecycle and non-destructive rollback",
+    "Synthetic-only candidate catalog and aggregate-only Curitiba coverage research"
+  ],
+  "findings": [
+    {
+      "id": "REVIEW-01",
+      "severity": "medium",
+      "file": "fuel-location.js",
+      "location": "error callback of getCurrentPosition",
+      "reproduction": "Request A cancelled; request B succeeds; a delayed A error code 1 invoked onRevoke after B had supplied a valid point.",
+      "resolution": "Guard active attempt and disposed state before any error-callback effect.",
+      "status": "fixed-and-local-synthetic-regressions-passed",
+      "evidence": "qa/v330/location-report.json"
+    },
+    {
+      "id": "REVIEW-02",
+      "severity": "medium",
+      "file": "fuel-ui.js",
+      "location": "showStation, compareFlex and measured-consumption inputs",
+      "reproduction": "Gasoline/ethanol result for station A remained visible after opening station B with no compatible observations, or after changing a consumption input.",
+      "resolution": "Invalidate the flex conclusion on station, query, filter/context changes and on either consumption input.",
+      "status": "fixed-and-local-simulated-DOM-regressions-passed",
+      "evidence": "qa/v330/ui-report.json"
+    },
+    {
+      "id": "REVIEW-03",
+      "severity": "low",
+      "file": "fuel-refuel.js",
+      "location": "rodagem:changed handler",
+      "reproduction": "An unrelated change event after a confirmed form prefill could display that the refuel was saved, while applyToForm returned saved:false.",
+      "resolution": "Use neutral instructions to consult history and complete the ordinary form; no assertion of a save without a real receipt.",
+      "status": "fixed-and-local-simulated-DOM-regression-passed",
+      "evidence": "qa/v330/handoff-community-report.json"
+    },
+    {
+      "id": "REVIEW-04",
+      "severity": "medium",
+      "file": "supabase/fuel.sql",
+      "location": "fuel_private.moderate_report",
+      "reproduction": "Two approved identical reports could share one observation; rejecting one unpublished that observation while the other remained approved.",
+      "resolution": "Backend owner added a per-station advisory lock before authority revalidation, support-aware withdrawal and reuse/reactivation of the historical observation; independent source re-read found no obvious new lock inversion.",
+      "status": "implemented-and-source-reviewed-final-runtime-evidence-pending-CI",
+      "evidence": "qa/v330/fuel-security-races-test.py",
+      "preparedRegressionGroups": 14
+    },
+    {
+      "id": "REVIEW-05",
+      "severity": "low",
+      "file": "fuel-ui.js",
+      "location": "mount panel insertion into main#conteudo",
+      "identifiedBy": "root visual inspection of actual CI screenshots",
+      "reproduction": "The panel was appended after the existing direct footer.app-footer, so the page displayed the application footer before the Radar heading.",
+      "resolution": "Insert the panel immediately before the direct application footer, with append fallback when the footer is absent.",
+      "status": "fixed-and-local-simulated-DOM-regression-passed-final-browser-CI-pending",
+      "evidence": "qa/v330/ui-report.json",
+      "browserRegression": "An order assertion was added to the existing manual Radar scenario; the browser suite remains 39 scenarios."
+    }
+  ],
+  "executedForThisReview": [
+    {
+      "command": "node qa/v330/location-test.mjs",
+      "classification": "local-simulated-device-location",
+      "passedGroups": 15,
+      "addedRegressions": 2,
+      "report": "qa/v330/location-report.json",
+      "reportSha256": "7920df48bf38b2430c4f67bb5c9c37e7ccfc9580f0de9ea7b1225724c47fa536"
+    },
+    {
+      "command": "node qa/v330/ui-test.mjs",
+      "classification": "local-simulated-DOM-and-client-device-boundaries",
+      "passedGroups": 32,
+      "addedRegressions": 4,
+      "report": "qa/v330/ui-report.json",
+      "reportSha256": "5cc3e297f58784ed63c90e7b5914bba685ecff3af95dc567095f13f6f833e3bb"
+    },
+    {
+      "command": "node qa/v330/handoff-community-test.mjs",
+      "classification": "local-simulated-DOM-and-auth-boundaries",
+      "passedGroups": 27,
+      "addedRegressions": 1,
+      "report": "qa/v330/handoff-community-report.json",
+      "reportSha256": "707a96a1fd56eb9f38572bcef151e24ff12929bc2db3aca754fed41119d7d55e"
+    },
+    {
+      "command": "Text-only privacy/deletion HTML parse and invariants plus git diff --check",
+      "classification": "local-static-verification",
+      "result": "Both documents parse; no scripts added, original style block unchanged, IDs unique; whitespace check passed."
+    },
+    {
+      "command": "Byte comparison against development base",
+      "classification": "local-source-integrity",
+      "result": "Listed original modules and the first five migrations match the base byte for byte.",
+      "files": [
+        "app.js",
+        "experience.js",
+        "profiles-core.js",
+        "profiles-ui.js",
+        "gps-core.js",
+        "business-core.js",
+        "business-client.js",
+        "business-ui.js",
+        "device-data.js",
+        "cloud-sync.js",
+        "vehicle-catalog.js",
+        "supabase/migrations/20261124105205_rodagem_personal_sync.sql",
+        "supabase/migrations/20261124105206_rodagem_enterprise.sql",
+        "supabase/migrations/20261124105447_rodagem_foreign_key_indexes.sql",
+        "supabase/migrations/20261126211001_rodagem_track_snapshot_validation.sql",
+        "supabase/migrations/20261127023748_rodagem_cas_http_conflict.sql"
+      ]
+    }
+  ],
+  "unverifiedHere": [
+    "Full final-hash CI and real Chromium rendering/a11y/responsiveness, to be run and recorded separately by root",
+    "Final-hash PostgreSQL/GoTrue/PostgREST runtime after the shared-observation correction; previous-hash local results are not substituted",
+    "Hosted Supabase owner/grants/schema exposure/gateway settings and production Advisor",
+    "Google external OIDC, Facebook, provider consent and revocation on actual accounts",
+    "Physical Android GPS precision, suspension, return, battery and permission revocation",
+    "Commercial authorization/redistribution license, live supplier SLA/rate limits and operational costs",
+    "Human moderation, abuse/Sybil resistance and scheduled execution of manual retention"
+  ],
+  "residualLimitations": [
+    {
+      "id": "RADIUS-ROUNDING",
+      "file": "fuel-client.js",
+      "detail": "Supabase lookup rounds the outbound center to three decimal places while using the original radius; precise local post-filtering cannot recover a station omitted at the rounded-center boundary. The radius is approximate by up to about 79 m of center displacement. Provider unchanged by instruction.",
+      "syntheticExample": {
+        "center": [
+          -25.43049,
+          -49.27049
+        ],
+        "rpcCenter": [
+          -25.43,
+          -49.27
+        ],
+        "station": [
+          -25.43684262863745,
+          -49.27752474974593
+        ],
+        "radiusMeters": 1000,
+        "actualDistanceMeters": 999.0,
+        "rpcDistanceMeters": 1072.3278212222363
+      }
+    },
+    {
+      "id": "EXTERNAL-GATES",
+      "detail": "Radar/provider, community, routing and automatic imports remain disabled. Real source licensing/redistribution remains unresolved; no real price base is bundled or commercially activated."
+    },
+    {
+      "id": "PUBLIC-QUOTAS",
+      "detail": "Public SELECT is RLS-filtered and exposes no old tenant tables, but function pagination is not a global gateway quota. Hosted request/response/abuse limits require separate homologation."
+    },
+    {
+      "id": "CACHE-REMOVAL",
+      "detail": "Public cache is independent, bounded and excluded from personal snapshots; module supports clearing only its own key. Candidate has no dedicated end-user clear button, now disclosed in privacy/deletion text. Offline public copies cannot be remotely recalled by withdrawing a source."
+    },
+    {
+      "id": "MANUAL-RETENTION",
+      "detail": "Private identity/reason retention has an administrative redaction operation and configurable horizon, but no remote cron is activated and no automatic expiry is promised."
+    },
+    {
+      "id": "COVERAGE",
+      "detail": "Curitiba/RMC coverage is aggregate public-source research, not an all-stations current-price guarantee or a redistributed live catalog. Missing coordinates/prices remain missing."
+    }
+  ],
+  "sourceSha256": {
+    "cloud-client.js": "8a0c169af1d025389c1851034f288ae61c5fa751d257f02cbb29c22334f180bd",
+    "docs/v3.3.0/TESTES.md": "6c27461bc3ce2e3fc7e6d22f0c85b2dbc0c47ca087ad56e36ad62ef6c8da43ae",
+    "exclusao-dados.html": "f6e2e59e57b7a826373f9820eefddca3a60954a6085ffd30847fd67eeadd50fb",
+    "fuel-cache.js": "520ed31fe1559e6868e001cf9c38a043266e3f038790abafc06dad484ea6b39b",
+    "fuel-client.js": "8c8eeda86a1a6634017749e49c900f315b4e7ad90277d098397c1694188ae82c",
+    "fuel-community.js": "6ef5075b86311f5935d0b976e53061714dd5045055907bb88054420609427b96",
+    "fuel-config.js": "7e4ba06589b42fa868cc53be3519b001a9bee625b77af92d6b92d1e54bcdc03f",
+    "fuel-core.js": "1e7aa988e6ae23c9a4d20f656efe1f56c104bf7e320d10e1ee0003ebec53d476",
+    "fuel-economy.js": "664d5aff09168bfd6704b58e11c2bcd4cfa5025bf84375a3fcd7d531b0c95c73",
+    "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
+    "fuel-location.js": "5e039e7b7850240a9dca76a46e8527e6d444fdce97141e34d20cdcbdd5e0bf26",
+    "fuel-refuel.js": "7ef496cca214602e9e4e73e974fd785f36a69ca79a4bad7091ea430902112325",
+    "fuel-ui.js": "6aa1e02bb7445d62d6e2bb8b5e25a1c1dfd70e976ad582e45618d48bbda76956",
+    "index.html": "c19aefb1bc60ced4330db6d5c3039f2cd857bffd447d3703bf5dc7c920aa64c9",
+    "privacidade.html": "3950b9279ae19482a1c3d496c3729c0540cc9067ffc87ce60352eedd72038c66",
+    "qa/v330/handoff-community-test.mjs": "706d6c44ff4698ce22e4151879a0755c5bd9985a5ca529c4dfb96512bc4fd147",
+    "qa/v330/location-test.mjs": "9359f92a1ee09f39317c73cccbb838dc55d5473064429a3523a0d7927e1b458b",
+    "qa/v330/ui-test.mjs": "baeb2fb8adc2d7f17ff4ac7eda33bc6c95e23e96fa586a7d2eed81e8a934ddd0",
+    "supabase/fuel.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "sw.js": "16d5a281420797caa145541c8cfc4d2bf401612c765db291fa36d4748a4f1a5d",
+    "tools/fuel_import.py": "811f69bd52f3d7d7fc9b23ae3f917fcd1c500d64ef1d9fe783b492fa3501f750",
+    "qa/v330/browser-radar.cjs": "2b96c2bc95c23173ddb3d77fbbc05e2eefe3f9c32f814eb0bd7faaf4f3e0b15b"
+  },
+  "productionOperations": 0,
+  "productionMigrations": 0,
+  "productionPublication": false,
+  "newBillingOrAuthProvidersActivated": false,
+  "realFinancialDataUsed": false,
+  "physicalGPSExecuted": false,
+  "externalOIDCExecuted": false,
+  "commercialReadinessDeclared": false,
+  "vulnerabilityFreeClaim": false,
+  "overallConclusion": "The five concrete review findings have local implementations and documented evidence boundaries. Four frontend fixes passed their affected synthetic suites, including the 32-group UI suite after the footer correction. This local review does not presume a later real-browser CI result or declare commercial homologation or production approval; PostgreSQL/HTTP final-hash CI evidence is recorded separately by the release owner.",
+  "latestReviewAddendum": {
+    "classification": "local-simulated-DOM-and-static-browser-runner-check",
+    "runtimeChange": "Only fuel-ui.js panel insertion before the direct application footer; append remains the fallback.",
+    "uiPassedGroups": 32,
+    "browserPreparedScenarios": 39,
+    "browserExecutedLocally": false,
+    "checks": [
+      "node qa/v330/ui-test.mjs",
+      "node --check qa/v330/browser-radar.cjs",
+      "git diff --check"
+    ],
+    "productionOperations": 0
+  }
+}

@@ -1,0 +1,17 @@
+PASS Haversine distances use metres on a mean-radius sphere, never driving distance
+PASS the same poles and equivalent antimeridian positions have zero distance
+PASS unknown, unsupported or invalid coordinates are unavailable instead of invented
+PASS bounds enforce a finite zero-to-50km search with explicit antimeridian ranges
+PASS bounding boxes enclose independently generated destinations near poles and the dateline
+PASS radius results exclude unknown/far positions and have a stable order with straight-line labels
+PASS invalid, duplicate, sparse or excessive station collections fail explicitly
+PASS clusters preserve every known station exactly once within the marker budget
+PASS antimeridian aggregation is labelled as an aggregate rather than a fictitious station
+PASS marker and zoom options are bounded instead of silently increasing work
+PASS geographic operations preserve frozen source data and never mutate station history
+PASS route increments use matching external totals and preserve zero-cost exact ties
+PASS route context, invalid totals and inconsistent increments cannot claim a detour
+PASS the public routing adapter remains disabled and performs no request
+PASS the module initializes and works without browser, location, storage, network or timers
+PASS the explicit 10000-station workload keeps 200 or fewer markers without dropping members
+GEO_REPORT {"passed":16,"failed":0,"measurements":{"independentBoundingDestinations":288,"cluster10000Ms":59.906}}

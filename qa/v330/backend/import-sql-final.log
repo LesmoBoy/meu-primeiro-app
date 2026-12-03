@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/minha-rodagem-v330/qa/v330/import-sql-test.py", line 42, in <module>
+    docker(['run', '-d', '--rm', '--network', 'none', '--log-driver', 'none', '--name', NAME,
+  File "/workspace/minha-rodagem-v330/qa/v330/import-sql-test.py", line 27, in docker
+    raise AssertionError('Local disposable Docker/SQL command failed: ' + result.stderr[-3000:])
+AssertionError: Local disposable Docker/SQL command failed: docker: Error response from daemon: mkdir /home/dockerd/.local/share/docker/vfs/dir/75b20459ac5923bfa7722047f217f5bbf27045d74a308111e2a4de5f86570bd0/usr/lib/llvm21: no space left on device
+
+Run 'docker run --help' for more information
+

@@ -1,0 +1,241 @@
+{
+  "version": "3.3.0",
+  "classification": "real-Chromium-synthetic-catalog-with-real-Radar-modules",
+  "financialData": "synthetic-only",
+  "catalogData": "synthetic-only",
+  "liveAuthentication": false,
+  "physicalGPS": false,
+  "googleOIDC": false,
+  "productionOperations": 0,
+  "passed": [
+    "feature flag off mounts no Radar and starts no public query or location",
+    "manual Radar search is synthetic-labelled and never starts a journey or GPS",
+    "address and region text filters work without geocoding or location consent",
+    "an empty municipality result keeps the original financial pages usable",
+    "three and six decimal public prices remain exact instead of becoming cents",
+    "GNV is displayed in cubic metres and never offered as a litre refuel",
+    "effective observation date and stale status are distinct from import time",
+    "stations without a known price remain explicitly available as establishments",
+    "unknown coordinates keep a station in the list without an invented map position",
+    "synthetic establishments are never offered as real external driving destinations",
+    "station names and addresses render literally without executable markup",
+    "opening list mode does not request map tiles; map mode uses real Leaflet",
+    "large synthetic catalogs paginate instead of loading every station into the result list",
+    "price and update ordering are deterministic and retain missing price entries",
+    "one explicit location fix enables radius search and labels straight-line distance",
+    "denied geolocation preserves manual search, timer and consent preferences",
+    "cancelled and late position callbacks cannot update the Radar or public cache",
+    "revoking a granted permission back to prompt clears the one-shot location",
+    "leaving the Radar invalidates pending geolocation and precise fixes never persist",
+    "an account change cancels a pending request without financial or community RPCs",
+    "a profile becoming stale cancels old results instead of mixing local namespaces",
+    "switching to the company area closes Radar location and stale query lifecycle",
+    "HTTP failures preserve the last valid public cache and financial records",
+    "rate limiting does not retry the same request automatically or erase the valid copy",
+    "invalid station-price associations are rejected without replacing valid cached data",
+    "offline uses the explicitly aged public copy and marks it as unavailable to refresh",
+    "public fuel cache is absent from personal backup snapshots and technical profile exports",
+    "missing consumption and unknown road detour never produce an invented recommendation",
+    "the UI estimates direct and operational savings from explicit actual road detour",
+    "the cheapest per litre is not declared best when extra travel consumes the savings",
+    "exact zero savings are distinguished from positive savings without financial writes",
+    "gasoline and ethanol comparison requires both real consumption values",
+    "register refuel only hands off advisory station and price before explicit user confirmation",
+    "canceling a station handoff preserves an existing unsaved refuel draft",
+    "actual paid price and quantity require handoff confirmation and ordinary refuel save only once",
+    "community sharing stays disabled and public cache contains no account identifiers",
+    "service worker caches Radar code without caching map tiles, catalog responses or personal queries",
+    "bounded 200-station queries render 50 results within the predefined local CI p95 budget",
+    "Radar cards fit mobile and desktop, expose labels and keyboard focus, and emit no runtime error"
+  ],
+  "errors": [],
+  "browserErrors": [],
+  "unexpectedExternalRequests": [],
+  "mapTiles": "intercepted synthetic image; no OSM network calls",
+  "catalogRequests": 64,
+  "browserVersion": "151.0.7922.34",
+  "timings": [
+    {
+      "test": "feature flag off mounts no Radar and starts no public query or location",
+      "durationMs": 491
+    },
+    {
+      "test": "manual Radar search is synthetic-labelled and never starts a journey or GPS",
+      "durationMs": 2505
+    },
+    {
+      "test": "address and region text filters work without geocoding or location consent",
+      "durationMs": 867
+    },
+    {
+      "test": "an empty municipality result keeps the original financial pages usable",
+      "durationMs": 903
+    },
+    {
+      "test": "three and six decimal public prices remain exact instead of becoming cents",
+      "durationMs": 1034
+    },
+    {
+      "test": "GNV is displayed in cubic metres and never offered as a litre refuel",
+      "durationMs": 919
+    },
+    {
+      "test": "effective observation date and stale status are distinct from import time",
+      "durationMs": 817
+    },
+    {
+      "test": "stations without a known price remain explicitly available as establishments",
+      "durationMs": 805
+    },
+    {
+      "test": "unknown coordinates keep a station in the list without an invented map position",
+      "durationMs": 816
+    },
+    {
+      "test": "synthetic establishments are never offered as real external driving destinations",
+      "durationMs": 844
+    },
+    {
+      "test": "station names and addresses render literally without executable markup",
+      "durationMs": 839
+    },
+    {
+      "test": "opening list mode does not request map tiles; map mode uses real Leaflet",
+      "durationMs": 839
+    },
+    {
+      "test": "large synthetic catalogs paginate instead of loading every station into the result list",
+      "durationMs": 3045
+    },
+    {
+      "test": "price and update ordering are deterministic and retain missing price entries",
+      "durationMs": 944
+    },
+    {
+      "test": "one explicit location fix enables radius search and labels straight-line distance",
+      "durationMs": 930
+    },
+    {
+      "test": "denied geolocation preserves manual search, timer and consent preferences",
+      "durationMs": 1122
+    },
+    {
+      "test": "cancelled and late position callbacks cannot update the Radar or public cache",
+      "durationMs": 847
+    },
+    {
+      "test": "revoking a granted permission back to prompt clears the one-shot location",
+      "durationMs": 829
+    },
+    {
+      "test": "leaving the Radar invalidates pending geolocation and precise fixes never persist",
+      "durationMs": 845
+    },
+    {
+      "test": "an account change cancels a pending request without financial or community RPCs",
+      "durationMs": 817
+    },
+    {
+      "test": "a profile becoming stale cancels old results instead of mixing local namespaces",
+      "durationMs": 826
+    },
+    {
+      "test": "switching to the company area closes Radar location and stale query lifecycle",
+      "durationMs": 885
+    },
+    {
+      "test": "HTTP failures preserve the last valid public cache and financial records",
+      "durationMs": 832
+    },
+    {
+      "test": "rate limiting does not retry the same request automatically or erase the valid copy",
+      "durationMs": 839
+    },
+    {
+      "test": "invalid station-price associations are rejected without replacing valid cached data",
+      "durationMs": 825
+    },
+    {
+      "test": "offline uses the explicitly aged public copy and marks it as unavailable to refresh",
+      "durationMs": 2466
+    },
+    {
+      "test": "public fuel cache is absent from personal backup snapshots and technical profile exports",
+      "durationMs": 899
+    },
+    {
+      "test": "missing consumption and unknown road detour never produce an invented recommendation",
+      "durationMs": 846
+    },
+    {
+      "test": "the UI estimates direct and operational savings from explicit actual road detour",
+      "durationMs": 971
+    },
+    {
+      "test": "the cheapest per litre is not declared best when extra travel consumes the savings",
+      "durationMs": 961
+    },
+    {
+      "test": "exact zero savings are distinguished from positive savings without financial writes",
+      "durationMs": 961
+    },
+    {
+      "test": "gasoline and ethanol comparison requires both real consumption values",
+      "durationMs": 417
+    },
+    {
+      "test": "register refuel only hands off advisory station and price before explicit user confirmation",
+      "durationMs": 869
+    },
+    {
+      "test": "canceling a station handoff preserves an existing unsaved refuel draft",
+      "durationMs": 1916
+    },
+    {
+      "test": "actual paid price and quantity require handoff confirmation and ordinary refuel save only once",
+      "durationMs": 3912
+    },
+    {
+      "test": "community sharing stays disabled and public cache contains no account identifiers",
+      "durationMs": 857
+    },
+    {
+      "test": "service worker caches Radar code without caching map tiles, catalog responses or personal queries",
+      "durationMs": 800
+    },
+    {
+      "test": "bounded 200-station queries render 50 results within the predefined local CI p95 budget",
+      "durationMs": 10673
+    },
+    {
+      "test": "Radar cards fit mobile and desktop, expose labels and keyboard focus, and emit no runtime error",
+      "durationMs": 1097
+    }
+  ],
+  "geolocationWatchRequests": 0,
+  "performance": {
+    "classification": "synthetic-local-HTTP-to-real-Chromium-render",
+    "stationsInBoundedResponse": 200,
+    "visibleRows": 50,
+    "samplesMs": [
+      2057.3038490000035,
+      2030.2846069999941,
+      2026.638500000001,
+      2013.985738000003,
+      2022.2650340000037
+    ],
+    "p95Ms": 2057.3038490000035,
+    "budgetP95Ms": 2500
+  },
+  "sourceSha256": {
+    "fuel-config.js": "7e4ba06589b42fa868cc53be3519b001a9bee625b77af92d6b92d1e54bcdc03f",
+    "fuel-core.js": "1e7aa988e6ae23c9a4d20f656efe1f56c104bf7e320d10e1ee0003ebec53d476",
+    "fuel-economy.js": "664d5aff09168bfd6704b58e11c2bcd4cfa5025bf84375a3fcd7d531b0c95c73",
+    "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
+    "fuel-location.js": "5e039e7b7850240a9dca76a46e8527e6d444fdce97141e34d20cdcbdd5e0bf26",
+    "fuel-cache.js": "520ed31fe1559e6868e001cf9c38a043266e3f038790abafc06dad484ea6b39b",
+    "fuel-client.js": "8c8eeda86a1a6634017749e49c900f315b4e7ad90277d098397c1694188ae82c",
+    "fuel-ui.js": "6aa1e02bb7445d62d6e2bb8b5e25a1c1dfd70e976ad582e45618d48bbda76956",
+    "fuel-refuel.js": "7ef496cca214602e9e4e73e974fd785f36a69ca79a4bad7091ea430902112325"
+  }
+}

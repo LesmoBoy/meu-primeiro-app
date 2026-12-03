@@ -1,0 +1,16 @@
+PASS creating the controller never requests location or starts continuous tracking
+PASS an explicit bounded request uses economic geolocation options and returns only one fix
+PASS denied permission rejects without even calling the position API
+PASS a prompt initial permission is allowed only after explicit request
+PASS cancel rejects and ignores a late browser callback
+PASS a newer request supersedes the old one and accepts only its own callback
+PASS a cancelled request cannot revoke a later successful location through a stale denied error
+PASS a denied error after disposal cannot notify revocation
+PASS removing permission to prompt cancels a pending request and clears prior consent use
+PASS revocation after a successful fix still notifies the UI without restarting GPS
+PASS poor accuracy invalid coordinates future and stale fixes are refused
+PASS stalled permission lookup is bounded by the same timeout and cannot make a late request
+PASS native denied error also notifies revocation when Permissions API is unavailable
+PASS disposing detaches permission monitoring and prevents any later request
+PASS synchronous geolocation failure and missing API return safe errors
+PASS 15 location suites; no physical GPS or battery measurement

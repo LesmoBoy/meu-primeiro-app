@@ -1,0 +1,21 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Result",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.00,
+      "Total Cost": 0.26,
+      "Plan Rows": 1,
+      "Plan Width": 32,
+      "Actual Startup Time": 329.506,
+      "Actual Total Time": 329.513,
+      "Actual Rows": 1,
+      "Actual Loops": 1
+    },
+    "Planning Time": 0.052,
+    "Triggers": [
+    ],
+    "Execution Time": 329.522
+  }
+]

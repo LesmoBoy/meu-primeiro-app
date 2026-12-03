@@ -79,7 +79,10 @@ try:
         raise RuntimeError('Disposable PostgreSQL did not become ready')
     fixture_script = (root / 'supabase/test-enterprise.sh').read_text()
     sql(fixture_script.split("<<'SQL'", 1)[1].split('\nSQL\n', 1)[0])
-    files = sorted((root / 'supabase/migrations').glob('*.sql'))
+    # Preserve the five-migration v3.2.3 contract. The isolated Radar migration
+    # has its own integration suite; no unknown migration is silently omitted.
+    files = [p for p in sorted((root / 'supabase/migrations').glob('*.sql'))
+             if p.name != '20261127081415_fuel_radar_isolated.sql']
     assert len(files) == 5 and files[-1].name == MIGRATION, 'Expected four recorded migrations and the incremental CAS SQLSTATE correction'
     for file in files[:-1]:
         sql(file.read_text())

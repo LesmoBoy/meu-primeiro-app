@@ -1,0 +1,15 @@
+PASS real-GoTrue-verifies-synthetic-accounts-without-enabling-external-providers
+PASS default-off-sources-return-an-empty-catalog-over-real-HTTP
+PASS licensed-synthetic-catalog-is-public-exact-and-detached-from-user-identities
+PASS anonymous-and-authenticated-clients-cannot-edit-official-data-or-read-private-reports
+PASS old-five-table-anonymous-permissions-and-personal-RLS-remain-closed
+PASS query-bounds-pagination-and-unit-safety-are-validated-by-server
+PASS community-is-disabled-before-authentication-and-abuse-homologation
+PASS community-UID-consent-range-and-unit-cannot-be-manipulated
+PASS a-valid-report-stays-pending-with-private-UID-and-duplicate-request-is-409
+PASS company-owner-role-does-not-grant-fuel-moderation
+PASS private-moderator-can-publish-a-community-observation-without-overwriting-official-price
+PASS report-denunciation-and-withdrawal-keep-history-and-the-official-observation
+PASS hourly-account-rate-limit-is-a-real-HTTP429-and-preserves-previous-reports
+PASS license-withdrawal-hides-catalog-over-HTTP-and-never-deletes-history
+{"passed":14,"failed":0,"httpEvents":50,"realAuthHTTP":true,"syntheticOnly":true}

@@ -1,0 +1,26 @@
+PASS direct and operational savings count observed-price precision, fuel, wear and other costs once
+PASS a cheaper unit price can lose to a closer station after the effective additional distance
+PASS zero net savings is neutral instead of recommending a trip
+PASS negative unit-price differences and extra charges remain losses
+PASS half-cent monetary boundaries round symmetrically only at the final value
+PASS three and six decimal prices are not rounded to cents before multiplication
+PASS sub-cent components are added exactly before net monetary rounding
+PASS all-in operating costs already include fuel and do not count it again
+PASS operating cost excluding fuel adds the computed fuel component once
+PASS ambiguous operating and maintenance costs, or unknown composition, are unavailable
+PASS missing, zero or invalid consumption is never replaced by a vehicle preset
+PASS straight-line distances, missing distances and unsupported route declarations are not detours
+PASS fuel units and optional vehicle compatibility lists cannot be mixed
+PASS unknown quantity, price representations and negative extra costs fail closed
+PASS an explicit travel-fuel price can replace the stated reference-price assumption
+PASS time is monetized only with an explicit hourly value and remains operational
+PASS decimal strings with comma and dot give the same exact estimate
+PASS calculating never mutates inputs and exposes JSON-safe frozen results
+PASS getters and custom input classes cannot inject calculation parameters
+PASS gasoline and ethanol compare real cost per distance instead of a fixed price percentage
+PASS equal per-distance costs remain equal even when the per-litre prices differ
+PASS flex comparison needs separate real consumption for both fuels and liquid units
+PASS bounded extremes stay finite and deterministic without silent input rounding
+PASS ten thousand deterministic cases preserve monotonicity of cost and distance
+PASS the pure engine never accesses profiles, network, geolocation or existing financial storage
+FUEL_ECONOMY_REPORT {"passed":25,"invariantCases":10000,"failed":0}

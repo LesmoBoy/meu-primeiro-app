@@ -99,8 +99,8 @@ async function technicalDownload(){
  await page.waitForFunction(()=>Boolean(window.RodagemDeviceData&&window.RodagemSessionDiagnostics&&window.__v323CloudFixture));
 
  await check('legacy hours are visibly marked without rewriting stored historical values',async()=>{
-  assert.match(await page.locator('.version-pill').innerText(),/3\.2\.3/);
-  assert.match(await page.locator('.app-footer').innerText(),/v3\.2\.3/);
+  assert.ok((await page.locator('.version-pill').innerText()).includes(require('../../package.json').version));
+  assert.ok((await page.locator('.app-footer').innerText()).includes('v'+require('../../package.json').version));
   await page.locator('#legados-aviso').waitFor({state:'visible'});assert.match(await page.locator('#legados-aviso').innerText(),/24 horas/);
   await navigate('historico');assert.match(await page.locator('[data-legacy-hours]').innerText(),/25,01 h/);
   assert.equal(await stored(recordKey),seed[recordKey]);
@@ -169,13 +169,14 @@ async function technicalDownload(){
  });
  await check('the real service worker caches all three new runtime modules',async()=>{
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
-  await page.waitForFunction(async()=>Boolean((await caches.keys()).find(key=>key.endsWith(':3.2.3'))));
-  const cached=await page.evaluate(async()=>{
-   const key=(await caches.keys()).find(key=>key.endsWith(':3.2.3'));const cache=await caches.open(key);const result={};
+  const version=require('../../package.json').version;
+  await page.waitForFunction(async version=>Boolean((await caches.keys()).find(key=>key.endsWith(':'+version))),version);
+  const cached=await page.evaluate(async version=>{
+   const key=(await caches.keys()).find(key=>key.endsWith(':'+version));const cache=await caches.open(key);const result={};
    for(const name of ['device-data.js','backup-budget.js','session-diagnostics.js']){
     const response=await cache.match(new URL(name,location.href).href);result[name]=Boolean(response?.ok&&(await response.text()).length>0);
    }return result;
-  });
+  },version);
   assert.deepEqual(cached,{'device-data.js':true,'backup-budget.js':true,'session-diagnostics.js':true});
  });
  await check('new cards remain readable on mobile and desktop without runtime errors or external requests',async()=>{

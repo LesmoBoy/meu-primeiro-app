@@ -1,0 +1,223 @@
+{
+  "classification": "public-primary-documentation-review-and-local-pure-geometry",
+  "observedAtUTC": "2026-11-28T07:49:13.799525+00:00",
+  "researchScope": "Public documentation pages only. No geocoder, tile, route, private API or personal location request.",
+  "publicDocumentGetCount": 6,
+  "documents": [
+    {
+      "id": "osm-tiles",
+      "url": "https://operations.osmfoundation.org/policies/tiles/",
+      "status": 200,
+      "bytesRead": 19113,
+      "bodySha256": "6c050c3176e301fcbf15480d0c4a0cd6e0a8cb4b5f729fcd8a9348d043c4b447",
+      "snippets": [
+        {
+          "term": "bulk",
+          "text": " headers (or at least 7 days if your cache cannot read them). Avoid encouraging or enabling copyright infringement. You must not: Bulk download (“scrape”) tiles or offer prefetch features. Send Cache-Control: no-cache , Pragma: no-cache , or similar no-cache headers by default. Set a restrictive Referrer-Policy that prevents the HTTP Referer header being sen"
+        },
+        {
+          "term": "offline",
+          "text": "dentifiable and contactable operators to keep the service reliable for everyone. 4. Prohibited: bulk downloading (“scraping”) and offline use Bulk downloading is any pre-emptive fetching of tiles other than those a user is actively viewing. This includes, but isn’t limited to: “Pre-seeding” large areas or multiple zoom levels in advance. Building tile archiv"
+        },
+        {
+          "term": "Referer",
+          "text": " identifies your application (or a platform X-Requested-With app ID where set automatically). From web pages, ensure a valid HTTP Referer header is sent. Cache tiles locally according to HTTP caching headers (or at least 7 days if your cache cannot read them). Avoid encouraging or enabling copyright infringement. You must not: Bulk download (“scrape”) tiles "
+        },
+        {
+          "term": "attribution",
+          "text": "n your own. Quick summary You must: Use the correct URL: https://tile.openstreetmap.org/{z}/{x}/{y}.png . Provide visible licence attribution , following the Attribution Guidelines . Send a valid HTTP User-Agent that clearly identifies your application (or a platform X-Requested-With app ID where set automatically). From web pages, ensure a valid HTTP Refere"
+        }
+      ]
+    },
+    {
+      "id": "nominatim",
+      "url": "https://operations.osmfoundation.org/policies/nominatim/",
+      "status": 200,
+      "bytesRead": 8409,
+      "bodySha256": "96f1c62c2b6d886d2c525cb60b5d2fbc24532d25ef477bc0aaf31ce786f9ad74",
+      "snippets": [
+        {
+          "term": "second",
+          "text": " provided service is further governed by the OSMF Terms of Use . Requirements No heavy uses (an absolute maximum of 1 request per second ). Provide a valid HTTP Referer or User-Agent identifying the application (stock User-Agents as set by http libraries will not do). Clearly display attribution as suitable for your medium. Data is provided under the ODbL li"
+        },
+        {
+          "term": "commercial",
+          "text": "otice. In particular, the definition of heavy use may need to be modified in the future and you might have your access withdrawn. Commercial applications should keep that in mind when relying on this API for serving paying customers. Alternatives / Third-party providers For slightly larger requirements you may be able to use commercial third-party providers."
+        }
+      ]
+    },
+    {
+      "id": "leaflet",
+      "url": "https://leafletjs.com/reference-1.9.4.html",
+      "status": 200,
+      "bytesRead": 1091324,
+      "bodySha256": "1f7757c58b1739a2c1349a47a6633d4240107df4a310cc05867a77336d575cd5",
+      "snippets": [
+        {
+          "term": "HTMLElement",
+          "text": "s) Instantiates a map object given the DOM ID of a <div> element and optionally an object literal with Map options . L.map ( el : HTMLElement, options? : Map options) Instantiates a map object given an instance of a <div> HTML element and optionally an object literal with Map options . Options Option Type Default Description preferCanvas Boolean false Whethe"
+        },
+        {
+          "term": "attribution",
+          "text": "as Other Layers LayerGroup FeatureGroup GeoJSON GridLayer Basic Types LatLng LatLngBounds Point Bounds Icon DivIcon Controls Zoom Attribution Layers Scale Utility Browser Util Transformation LineUtil PolyUtil DOM Utility DomEvent DomUtil PosAnimation Draggable Base Classes Class Evented Layer Interactive layer Control Handler Projection CRS Renderer Misc Eve"
+        }
+      ]
+    },
+    {
+      "id": "nota-parana-terms",
+      "url": "https://gpptu.github.io/docs/MPRECO/TERMO_COND_USO/",
+      "status": 200,
+      "bytesRead": 37059,
+      "bodySha256": "cdc5fca121274783fa60aeabf80bfd39e24ca0be08225258455d60b4ec94cef5",
+      "snippets": [
+        {
+          "term": "comercial",
+          "text": "ntegram as notas fiscais eletrônicas (NFC-e e NFe), apenas para fins informativos e de uso próprio, excluindo qualquer utilização comercial ou publicitária. Os estabelecimentos que constam na Plataforma não são obrigados a vender os produtos pelo preço que é informado pela Plataforma. - CADASTRO - Para a utilização das listas de compras da Plataforma Você de"
+        },
+        {
+          "term": "particular",
+          "text": " utilizar do aplicativo para qualquer propósito imoral, ilegal ou não autorizado; (xii) utilizar o aplicativo para utilização não particular ou comercial. - VIGÊNCIA - A CELEPAR se reserva no direito de modificar, corrigir, melhorar, alterar, otimizar, fazer qualquer outra mudança, ou descontinuar, temporária ou permanentemente o Aplicativo (ou qualquer part"
+        },
+        {
+          "term": "rob",
+          "text": "rios e de outros internautas. - Você se compromete a não utilizar qualquer sistema automatizado, inclusive, mas sem se limitar a \"robôs\", \"spiders\" ou \"agentes automatizados\", que acessem a Plataforma de maneira a efetuar diversas solicitações aos servidores da CELEPAR em um dado período de tempo, que seja considerado humanamente impossível de ser realizado "
+        },
+        {
+          "term": "download",
+          "text": "odos os termos e condições deste Termo de Uso. SE VOCÊ NÃO CONCORDA COM ESTE TERMO DE USO, NÃO CONECTE, NÃO ACESSE, NÃO REALIZE O DOWNLOAD E NÃO UTILIZE O APLICATIVO DE QUALQUER MANEIRA. Ao aceitar os Termos, você atesta que toda e qualquer informação que você nos providenciar por meio do Aplicativo é verdadeira e correta. O fornecimento de qualquer informaç"
+        }
+      ]
+    },
+    {
+      "id": "osrm-demo",
+      "url": "https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server",
+      "status": 200,
+      "bytesRead": 245064,
+      "bodySha256": "26fd9ba2f9a92130a18a46e7ebfa2d99313bdb2c48dd66a8802aa564805091e0",
+      "snippets": [
+        {
+          "term": "commercial",
+          "text": "ation on the project page http://project-osrm.org and in this wiki. Note : the demo server usage is restricted to reasonable, non-commercial use-cases. Do not exceed 1 request per second. We provide no guarantees wrt. uptime, latency, or data updates. Usage policy (German) , privacy policy (German) . The profiles in use are different to the default osrm-back"
+        },
+        {
+          "term": "second",
+          "text": "and in this wiki. Note : the demo server usage is restricted to reasonable, non-commercial use-cases. Do not exceed 1 request per second. We provide no guarantees wrt. uptime, latency, or data updates. Usage policy (German) , privacy policy (German) . The profiles in use are different to the default osrm-backend profiles, especially the bike and foot profile"
+        }
+      ]
+    },
+    {
+      "id": "postgis",
+      "url": "https://postgis.net/docs/manual-3.5/ST_DWithin.html",
+      "status": 200,
+      "bytesRead": 8010,
+      "bodySha256": "5148e2d9e2a2e567ba56fe721444b2ad2f451a82906076a0f73e8c160fa44b4c",
+      "snippets": [
+        {
+          "term": "meters",
+          "text": "eometry g2 , double precision distance_of_srid ) ; boolean ST_DWithin ( geography gg1 , geography gg2 , double precision distance_meters , boolean use_spheroid = true ) ; Description Returns true if the geometries are within a given distance For geometry : The distance is specified in units defined by the spatial reference system of the geometries. For this "
+        },
+        {
+          "term": "index",
+          "text": "re on the sphere. Use ST_3DDWithin for 3D geometries. This function call includes a bounding box comparison that makes use of any indexes that are available on the geometries. This method implements the OGC Simple Features Implementation Specification for SQL 1.1. Availability: 1.5.0 support for geography was introduced Enhanced: 2.1.0 improved speed for geo"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "service": "Leaflet",
+      "state": "reuse-pinned-1.9.4",
+      "reason": "Existing stable vendor, DOM nodes/textContent for untrusted station fields."
+    },
+    {
+      "service": "OpenStreetMap public tiles",
+      "state": "interactive-visible-tiles-only",
+      "bulkDownload": false,
+      "offlineMapCache": false,
+      "requireAttribution": true,
+      "requireReferer": true,
+      "respectHttpCache": true
+    },
+    {
+      "service": "Nominatim public",
+      "state": "disabled",
+      "reason": "Application-wide quota, autocomplete/systematic-use restrictions; manual catalog search instead."
+    },
+    {
+      "service": "Menor Preco Nota Parana",
+      "state": "disabled-pending-explicit-authorized-integration",
+      "reason": "Published CELEPAR terms restrict use to own informational use and exclude commercial/publicity use; no public SaaS API contract verified.",
+      "privateApiAccessed": false,
+      "corsAuthQuotaSlaVerified": false
+    },
+    {
+      "service": "OSRM demo",
+      "state": "disabled",
+      "reason": "Demo policy limits reasonable non-commercial use and <=1 request/second without service guarantees."
+    },
+    {
+      "service": "GeoMapsANP",
+      "state": "not-imported",
+      "reason": "Layer license, authorized export and CNPJ association not verified; initial viewer403 was not bypassed. National news coverage is not current Curitiba measurement."
+    },
+    {
+      "service": "PostGIS",
+      "state": "evaluate-only-not-installed-by-module",
+      "reason": "Benchmark must demonstrate value before an extension; ST_DWithin geography supports metre distances and available indexes."
+    }
+  ],
+  "priorResearchReferences": [
+    {
+      "url": "https://www.notaparana.pr.gov.br/Pagina/Aplicativo-Menor-Preco",
+      "scope": "Official app/FAQ reference; last known fiscal transaction price is not a sale guarantee."
+    },
+    {
+      "url": "https://play.google.com/store/apps/details?id=br.gov.pr.celepar.sefa.mp&hl=pt-BR",
+      "scope": "Official app entry linked the published CELEPAR terms in the preceding research pass."
+    },
+    {
+      "url": "https://www.gov.br/anp/pt-br/canais_atendimento/imprensa/noticias-comunicados/geomapsanp-publicados-dados-ineditos-de-abastecimento-e-novas-funcionalidades/",
+      "scope": "2025 announcement is not a new coverage or precision measurement."
+    },
+    {
+      "url": "https://www.gov.br/anp/pt-br/assuntos/exploracao-e-producao-de-oleo-e-gas/dados-tecnicos/geomapsanp",
+      "scope": "Official viewer entry; no authorized layer export was homologated."
+    },
+    {
+      "url": "https://routing.openstreetmap.de/about.html",
+      "scope": "Operator documentation on public router operation and logged route requests."
+    }
+  ],
+  "geography": {
+    "earthRadiusMeters": 6371008.8,
+    "radiusMaximumKm": 50,
+    "markerMaximum": 200,
+    "stationInputMaximum": 10000,
+    "supportedCanonicalSrids": [
+      "EPSG:4326",
+      "EPSG:4674"
+    ],
+    "sirgasDisplay": "Original geographic values used as explicitly labelled approximation; no certified geodetic/epoch transformation.",
+    "personalLocationPersisted": false,
+    "distanceKind": "straight-line"
+  },
+  "tests": {
+    "path": "qa/v330/geo-report.json",
+    "passedGroups": 16,
+    "physicalGPS": false,
+    "liveRouting": false,
+    "googleOidc": false,
+    "productionChanges": false
+  },
+  "sourceSha256": {
+    "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
+    "qa/v330/geo-test.cjs": "e6c2eaff2e65bbb236fa2732d359b6b30b0949abdb2f7ac6be07a0837ae3fb2a",
+    "qa/v330/geo-report.json": "0379e5c4fb3d32de37554fdb598df4b7f196b69e488124c40b6bd2e55761c4a8",
+    "docs/v3.3.0/GEOGRAFIA-SERVICOS.md": "69714ac5bf8fb80cca78d842de5c0509b4d379f0b1629017a381c1f2ff69df7b"
+  },
+  "limits": [
+    "Document access does not grant commercial integration rights.",
+    "No CORS, authentication, quota or SLA of a private Nota Parana API was verified.",
+    "Spherical distances and synthetic measurements do not prove driving distance, station coordinate accuracy or Android performance."
+  ]
+}

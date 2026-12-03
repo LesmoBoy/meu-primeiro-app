@@ -1,0 +1,210 @@
+{
+  "run": 47066997501,
+  "commit": "05a2e9b7c08429e1a5a1fd71ebfcb9b7064691eb",
+  "conclusion": "failure",
+  "productionOperations": 0,
+  "classification": "real-CI-first-pass-synthetic-tests-not-candidate-approval",
+  "legacyBrowser": {
+    "version": "3.2.3",
+    "classification": "real-Chromium-with-synthetic-data-and-mocked-cloud-adapter",
+    "liveAuthentication": false,
+    "physicalGPS": false,
+    "productionOperations": 0,
+    "passed": [
+      "legacy hours are visibly marked without rewriting stored historical values",
+      "legacy correction requires a valid daily duration and explicit confirmation",
+      "device removal stays unavailable without a technical export and cancel preserves data",
+      "technical download includes only the active profile allowlist and changes no records",
+      "manual session diagnostics render a busy state and never call a financial RPC",
+      "logout discards a late diagnostic result and preserves the local history",
+      "device deletion requires name, saved-copy acknowledgement and signed-out account"
+    ],
+    "errors": [
+      "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n+   'backup-budget.js': false,\n+   'device-data.js': false,\n+   'session-diagnostics.js': false\n-   'backup-budget.js': true,\n-   'device-data.js': true,\n-   'session-diagnostics.js': true\n  }\n\n    at /home/runner/work/meu-primeiro-app/meu-primeiro-app/qa/v323/browser-regressions.cjs:179:10\n    at async check (/home/runner/work/meu-primeiro-app/meu-primeiro-app/qa/v323/browser-regressions.cjs:55:32)\n    at async /home/runner/work/meu-primeiro-app/meu-primeiro-app/qa/v323/browser-regressions.cjs:170:2"
+    ],
+    "browserErrors": [],
+    "externalRequests": 0,
+    "appURL": "http://127.0.0.1:44641/meu-primeiro-app/",
+    "browserVersion": "151.0.7922.34",
+    "failureState": {
+      "panel": "#ajustes",
+      "message": "",
+      "deviceStatus": "A remoção exige uma cópia técnica atual e a conta desconectada.",
+      "diagnosticStatus": "Confira se o servidor reconhece sua sessão atual.",
+      "dialogs": []
+    }
+  },
+  "radarBrowser": {
+    "version": "3.3.0",
+    "classification": "real-Chromium-synthetic-catalog-with-real-Radar-modules",
+    "financialData": "synthetic-only",
+    "catalogData": "synthetic-only",
+    "liveAuthentication": false,
+    "physicalGPS": false,
+    "googleOIDC": false,
+    "productionOperations": 0,
+    "passed": [
+      "feature flag off mounts no Radar and starts no public query or location",
+      "manual Radar search is synthetic-labelled and never starts a journey or GPS",
+      "address and region text filters work without geocoding or location consent",
+      "an empty municipality result keeps the original financial pages usable",
+      "three and six decimal public prices remain exact instead of becoming cents",
+      "GNV is displayed in cubic metres and never offered as a litre refuel",
+      "effective observation date and stale status are distinct from import time",
+      "stations without a known price remain explicitly available as establishments",
+      "unknown coordinates keep a station in the list without an invented map position",
+      "synthetic establishments are never offered as real external driving destinations",
+      "station names and addresses render literally without executable markup",
+      "opening list mode does not request map tiles; map mode uses real Leaflet",
+      "large synthetic catalogs paginate instead of loading every station into the result list",
+      "price and update ordering are deterministic and retain missing price entries",
+      "one explicit location fix enables radius search and labels straight-line distance",
+      "denied geolocation preserves manual search, timer and consent preferences",
+      "cancelled and late position callbacks cannot update the Radar or public cache",
+      "revoking a granted permission back to prompt clears the one-shot location",
+      "leaving the Radar invalidates pending geolocation and precise fixes never persist",
+      "an account change cancels a pending request without financial or community RPCs",
+      "a profile becoming stale cancels old results instead of mixing local namespaces",
+      "switching to the company area closes Radar location and stale query lifecycle"
+    ],
+    "errors": [
+      "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /últim|salv|offline|indispon|falh|conex/i. Input:\n\n'Não foi possível atualizar a cópia em cache; confira os preços antes de abastecer. Cópia guardada em 28/11/2026, 09:00:00. Isso não é a data de coleta dos preços. 8 posto(s) nesta página. Nem todos têm preço ou coordenadas.'\n\n    at /home/runner/work/meu-primeiro-app/meu-primeiro-app/qa/v330/browser-radar.cjs:293:99\n    at async check (/home/runner/work/meu-primeiro-app/meu-primeiro-app/qa/v330/browser-radar.cjs:72:2)\n    at async /home/runner/work/meu-primeiro-app/meu-primeiro-app/qa/v330/browser-radar.cjs:291:2"
+    ],
+    "browserErrors": [],
+    "unexpectedExternalRequests": [],
+    "mapTiles": "intercepted synthetic image; no OSM network calls",
+    "catalogRequests": 41,
+    "browserVersion": "151.0.7922.34",
+    "timings": [
+      {
+        "test": "feature flag off mounts no Radar and starts no public query or location",
+        "durationMs": 510
+      },
+      {
+        "test": "manual Radar search is synthetic-labelled and never starts a journey or GPS",
+        "durationMs": 2538
+      },
+      {
+        "test": "address and region text filters work without geocoding or location consent",
+        "durationMs": 2470
+      },
+      {
+        "test": "an empty municipality result keeps the original financial pages usable",
+        "durationMs": 2547
+      },
+      {
+        "test": "three and six decimal public prices remain exact instead of becoming cents",
+        "durationMs": 3013
+      },
+      {
+        "test": "GNV is displayed in cubic metres and never offered as a litre refuel",
+        "durationMs": 2904
+      },
+      {
+        "test": "effective observation date and stale status are distinct from import time",
+        "durationMs": 872
+      },
+      {
+        "test": "stations without a known price remain explicitly available as establishments",
+        "durationMs": 827
+      },
+      {
+        "test": "unknown coordinates keep a station in the list without an invented map position",
+        "durationMs": 885
+      },
+      {
+        "test": "synthetic establishments are never offered as real external driving destinations",
+        "durationMs": 844
+      },
+      {
+        "test": "station names and addresses render literally without executable markup",
+        "durationMs": 854
+      },
+      {
+        "test": "opening list mode does not request map tiles; map mode uses real Leaflet",
+        "durationMs": 875
+      },
+      {
+        "test": "large synthetic catalogs paginate instead of loading every station into the result list",
+        "durationMs": 3077
+      },
+      {
+        "test": "price and update ordering are deterministic and retain missing price entries",
+        "durationMs": 4520
+      },
+      {
+        "test": "one explicit location fix enables radius search and labels straight-line distance",
+        "durationMs": 983
+      },
+      {
+        "test": "denied geolocation preserves manual search, timer and consent preferences",
+        "durationMs": 1118
+      },
+      {
+        "test": "cancelled and late position callbacks cannot update the Radar or public cache",
+        "durationMs": 845
+      },
+      {
+        "test": "revoking a granted permission back to prompt clears the one-shot location",
+        "durationMs": 948
+      },
+      {
+        "test": "leaving the Radar invalidates pending geolocation and precise fixes never persist",
+        "durationMs": 933
+      },
+      {
+        "test": "an account change cancels a pending request without financial or community RPCs",
+        "durationMs": 830
+      },
+      {
+        "test": "a profile becoming stale cancels old results instead of mixing local namespaces",
+        "durationMs": 843
+      },
+      {
+        "test": "switching to the company area closes Radar location and stale query lifecycle",
+        "durationMs": 918
+      }
+    ],
+    "geolocationWatchRequests": 0,
+    "failureState": {
+      "panel": "#radar",
+      "status": "Não foi possível atualizar a cópia em cache; confira os preços antes de abastecer. Cópia guardada em 28/11/2026, 09:00:00. Isso não é a data de coleta dos preços. 8 posto(s) nesta página. Nem todos têm preço ou coordenadas.",
+      "locationStatus": "Sem localização pessoal. A busca manual está disponível.",
+      "state": {
+        "enabled": true,
+        "active": true,
+        "busy": false,
+        "hasLocation": false,
+        "stationCount": 8,
+        "selectedStationId": null,
+        "view": "list",
+        "offset": 0
+      },
+      "storageKeys": [
+        "minha-rodagem-fuel-public-v1",
+        "minha-rodagem-perfil-v2",
+        "minha-rodagem-usuario-v1:second:minha-rodagem-v1",
+        "minha-rodagem-v1",
+        "__radar_seeded",
+        "minha-rodagem-gps-preferencias-v1",
+        "minha-rodagem-perfis-v1"
+      ]
+    },
+    "sourceSha256": {
+      "fuel-config.js": "7e4ba06589b42fa868cc53be3519b001a9bee625b77af92d6b92d1e54bcdc03f",
+      "fuel-core.js": "1e7aa988e6ae23c9a4d20f656efe1f56c104bf7e320d10e1ee0003ebec53d476",
+      "fuel-economy.js": "664d5aff09168bfd6704b58e11c2bcd4cfa5025bf84375a3fcd7d531b0c95c73",
+      "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
+      "fuel-location.js": "5e039e7b7850240a9dca76a46e8527e6d444fdce97141e34d20cdcbdd5e0bf26",
+      "fuel-cache.js": "520ed31fe1559e6868e001cf9c38a043266e3f038790abafc06dad484ea6b39b",
+      "fuel-client.js": "8c8eeda86a1a6634017749e49c900f315b4e7ad90277d098397c1694188ae82c",
+      "fuel-ui.js": "e594d3f4d8a42dc3ec39a2bae3364e24cf64cf3ffdaa9ff3f8cfdea43d4cfed4",
+      "fuel-refuel.js": "7ef496cca214602e9e4e73e974fd785f36a69ca79a4bad7091ea430902112325"
+    }
+  },
+  "corrections": [
+    "Legacy cache expectation now derives package.version; all three runtime cache checks retained.",
+    "HTTP500 checks require explicit failed-update notice plus stored-copy date; cache byte equality retained."
+  ],
+  "furtherReview": "Arithmetic fixture expectations found after this failed pass were corrected independently: 22/62 cents and -198 cents; financial engine unchanged."
+}

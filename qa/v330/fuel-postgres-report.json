@@ -1,0 +1,173 @@
+{
+  "classification": "local-real-PostgreSQL17-synthetic-Radar-isolation-and-load",
+  "productionChanged": false,
+  "realFinancialData": false,
+  "image": "postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
+  "physicalDevice": false,
+  "googleOIDC": false,
+  "passed": 28,
+  "failed": 0,
+  "results": [
+    {
+      "test": "five baseline migrations, all 25 original functions, ACLs and policies remain unchanged",
+      "passed": true
+    },
+    {
+      "test": "three new public and all private tables enforce RLS and FORCE, all sources and community start disabled",
+      "passed": true
+    },
+    {
+      "test": "unpublished sources expose no catalog and anon retains zero access to the original five tables",
+      "passed": true
+    },
+    {
+      "test": "staging is private and an interrupted import leaves the public catalog intact",
+      "passed": true
+    },
+    {
+      "test": "official registry and price join by exact station UUID and CNPJ; precision and missing prices are preserved",
+      "passed": true
+    },
+    {
+      "test": "finalization is idempotent and the last valid rows/revisions are unchanged",
+      "passed": true
+    },
+    {
+      "test": "partial imports cannot publish or replace the last valid base",
+      "passed": true
+    },
+    {
+      "test": "incorrect station/CNPJ association is rejected atomically",
+      "passed": true
+    },
+    {
+      "test": "older observations remain history and never displace the latest effective date",
+      "passed": true
+    },
+    {
+      "test": "single-coordinate is rejected rather than silently normalized",
+      "passed": true
+    },
+    {
+      "test": "unknown-srid is rejected rather than silently normalized",
+      "passed": true
+    },
+    {
+      "test": "gnv-litre is rejected rather than silently normalized",
+      "passed": true
+    },
+    {
+      "test": "public callers cannot edit official data, invoke importers or read protected report UIDs",
+      "passed": true
+    },
+    {
+      "test": "query requires bounded geography, pagination, a matching unit and a center for distance sort",
+      "passed": true
+    },
+    {
+      "test": "nearby radius is straight-line only, excludes missing coordinates and paginates deterministically",
+      "passed": true
+    },
+    {
+      "test": "spherical radius bounds include antimeridian and polar fixtures",
+      "passed": true
+    },
+    {
+      "test": "conflicting official observations on the same effective date remain visible for ambiguity detection",
+      "passed": true
+    },
+    {
+      "test": "withdrawn redistribution authorization hides stations and prices without deleting them",
+      "passed": true
+    },
+    {
+      "test": "community defaults closed even for a valid authenticated account",
+      "passed": true
+    },
+    {
+      "test": "community requires authenticated UID consistency, consent, plausible price and correct fuel unit",
+      "passed": true
+    },
+    {
+      "test": "submitted reports remain private and do not replace an official observation",
+      "passed": true
+    },
+    {
+      "test": "company role metadata cannot grant moderation and an author cannot approve itself",
+      "passed": true
+    },
+    {
+      "test": "a private moderator may publish a distinct community observation, with no author UID in public JSON",
+      "passed": true
+    },
+    {
+      "test": "denunciations are private, deduplicated, and cannot edit the price",
+      "passed": true
+    },
+    {
+      "test": "moderation can withdraw a previously approved community price without deleting official history",
+      "passed": true
+    },
+    {
+      "test": "per-account hourly throttling is enforced server-side",
+      "passed": true
+    },
+    {
+      "test": "non-destructive rollback closes exposure while preserving every station, observation and report",
+      "passed": true
+    },
+    {
+      "test": "50000 synthetic stations and 100000 prices meet predeclared warm-query latency/response limits",
+      "passed": true
+    }
+  ],
+  "load": {
+    "stations": 50000,
+    "observations": 100000,
+    "criteriaBeforeExecution": {
+      "warmP95TargetMs": 250,
+      "warmP95HardCeilingMs": 1500,
+      "maxResponseBytes": 1048576,
+      "pageLimit": 50
+    },
+    "measurements": {
+      "city": {
+        "samplesMs": [
+          78.33395500000506,
+          71.7563000000041,
+          70.85370100000432,
+          83.34025700000325,
+          70.05624200002103,
+          71.73677999998063,
+          72.04016099998967
+        ],
+        "p95Ms": 83.34025700000325,
+        "target250msMet": true,
+        "responseBytes": 48412,
+        "rows": 50
+      },
+      "radius": {
+        "samplesMs": [
+          73.15253699999857,
+          76.12789299997758,
+          73.84806400000343,
+          73.3169920000023,
+          76.07456599998841,
+          74.87818399999924,
+          75.34217599999238
+        ],
+        "p95Ms": 76.12789299997758,
+        "target250msMet": true,
+        "responseBytes": 49155,
+        "rows": 50
+      }
+    }
+  },
+  "postgisInstalled": false,
+  "sourceSha256": {
+    "supabase/fuel.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "docs/v3.3.0/sql/rollback-fuel-radar.sql": "f70ddd67c57eb898d29ab60839c57a57ed0f4fba2f609c4d043d4a3ef8a8ab57",
+    "qa/v330/fuel-postgres-test.py": "0efb79bc4f0e925cfd4315399400cde7b14e4d8c721aeafd4fd28542e001de17"
+  }
+}

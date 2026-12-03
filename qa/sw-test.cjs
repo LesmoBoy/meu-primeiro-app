@@ -1,7 +1,7 @@
 // Simulated Cache Storage, network and timers; no real-browser offline claim.
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),scope='https://example.test/meu-primeiro-app/';
-const prefix='rodagem-cache:'+scope+':',current=prefix+'3.2.3';
+const prefix='rodagem-cache:'+scope+':',current=prefix+require('../package.json').version;
 const source=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 function boot({missingInstallFile=null}={}){
  const events={},stores=new Map(),timers=new Map();let nextTimer=0,skipped=false,claimed=false,mode='offline',requests=0;
@@ -23,8 +23,8 @@ function boot({missingInstallFile=null}={}){
 let passed=0;async function check(name,test){await test();passed++;console.log('PASS',name)}
 (async()=>{
  const app=boot();
- await check('complete forty-two-file install before skipWaiting',async()=>{
-  await app.lifecycle('install');assert.ok(app.skipped());assert.equal(app.stores.get(current).size,42);
+ await check('complete fifty-three-file install before skipWaiting',async()=>{
+  await app.lifecycle('install');assert.ok(app.skipped());assert.equal(app.stores.get(current).size,53);
   for(const[url,response]of app.stores.get(current)){const name=new URL(url).pathname.slice('/meu-primeiro-app/'.length);assert.equal((await response.clone().arrayBuffer()).byteLength,fs.statSync(path.join(root,name)).size,name)}
  });
  await check('scope-safe upgrade preserves sibling scoped and legacy files',async()=>{

@@ -1,0 +1,12 @@
+PASS missing configuration denies submit, denunciation and moderation without mutating history
+PASS disabling community during the submit advisory wait denies the queued report
+PASS disabling community while moderation waits denies publication and preserves revision
+PASS revoking a moderator while its report lock waits denies publication
+PASS disabling community during the denunciation advisory wait preserves the audit trail
+PASS a future community observation is rejected before it can produce an unreadable public page
+PASS equal-date conflicting official sources retain alternatives and sort after known prices
+PASS manual municipality and address search accepts Portuguese diacritics without geocoding
+PASS application roles cannot invoke the identity-redaction operation
+PASS manual retention redacts only expired identities/reasons, preserves public history and is idempotent
+PASS deleting a synthetic non-owner account unlinks identity without deleting reports or public observations
+{"passed": 11, "failed": 0, "productionChanged": false}

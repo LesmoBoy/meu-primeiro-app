@@ -1,0 +1,72 @@
+PASS qa/gps-core-test.cjs
+PASS qa/profiles-core-test.cjs
+PASS qa/vehicle-catalog-test.cjs
+PASS qa/vehicle-integration.mjs
+PASS qa/cloud-client-test.cjs
+PASS qa/cloud-sync-test.mjs
+PASS qa/google-identity-dom.cjs
+PASS qa/dom-smoke.mjs
+PASS qa/connection-test.mjs
+FAIL qa/sw-test.cjs
+PASS complete fifty-three-file install before skipWaiting
+PASS scope-safe upgrade preserves sibling scoped and legacy files
+PASS successful network response takes precedence
+TypeError: Invalid URL
+    at new URL (node:internal/url:902:20)
+    at sw.js:42:43
+    at async /workspace/minha-rodagem-v330/qa/sw-test.cjs:38:65
+    at async check (/workspace/minha-rodagem-v330/qa/sw-test.cjs:23:46)
+    at async /workspace/minha-rodagem-v330/qa/sw-test.cjs:37:2 {
+  code: 'ERR_INVALID_URL',
+  input: './index.html',
+  base: './fuel.css'
+}
+
+PASS qa/business-core-test.cjs
+PASS qa/business-client-test.cjs
+PASS qa/billing-test.mjs
+PASS qa/tracking-test.mjs
+PASS qa/math-audit.cjs
+PASS qa/deep-audit-data-gps-consent-test.mjs
+FAIL qa/deep-audit-ui-probes.mjs
+PASS HTML IDs and ARIA references are unique and resolve
+PASS invalid and HTML-like routes cannot create markup or alter the ledger
+PASS profile and free vehicle HTML payloads render as literal text
+PASS profile picker treats a hostile name as text and preserves accessible names
+PASS a non-BMP initial stays whole in avatar and the saved profile name
+PASS primary panel navigation updates one selected control and heading title
+PASS static new-tab links prevent opener access and asset scripts stay local
+PASS original SVG illustrations have no script, embedded HTML, event handlers or external href
+PASS public policy pages have no JavaScript or remote assets and include the declared contact
+PASS manifest relative start/scope/icon paths remain inside the application
+node:internal/url:902
+        bindingUrl.parse(input, base, raiseException);
+                   ^
+
+TypeError: Invalid URL
+    at new URL (node:internal/url:902:20)
+    at sw.js:42:43
+    at async file:///workspace/minha-rodagem-v330/qa/deep-audit-ui-probes.mjs:94:16
+    at async check (file:///workspace/minha-rodagem-v330/qa/deep-audit-ui-probes.mjs:13:32)
+    at async file:///workspace/minha-rodagem-v330/qa/deep-audit-ui-probes.mjs:92:1 {
+  code: 'ERR_INVALID_URL',
+  input: './index.html',
+  base: './fuel.css'
+}
+
+Node.js v24.22.1
+
+PASS qa/deep-audit-integrations-auth.cjs
+PASS qa/deep-audit-integrations-ui.mjs
+PASS qa/deep-audit-integrations-invite-context.mjs
+PASS qa/deep-audit-payments-boundaries.mjs
+PASS qa/deep-audit-payments-checkout-race.mjs
+PASS qa/v323/legacy-hours-test.mjs
+PASS qa/v323/backup-budget-test.cjs
+PASS qa/v323/session-client-test.cjs
+PASS qa/v323/session-diagnostics-test.mjs
+PASS qa/v323/gps-lifecycle-test.mjs
+PASS qa/v323/gps-review-test.mjs
+PASS qa/v323/sync-integration-test.mjs
+PASS qa/v323/device-data-test.mjs
+{"suites":30,"passed":28,"failed":2}

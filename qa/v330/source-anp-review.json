@@ -1,0 +1,184 @@
+{
+  "classification": "documentary-review-and-authorized-public-GET-probes-with-separate-offline-aggregate-research",
+  "reviewedAtUTC": "2026-11-28T20:34:25.437426+00:00",
+  "referenceSnapshotAsOfUTC": "2026-11-27T08:17:11.037Z",
+  "authenticationUsed": false,
+  "productionChanged": false,
+  "privateEndpointsUsed": false,
+  "restrictionBypassAttempted": false,
+  "rawOfficialCatalogBundled": false,
+  "externalPaidServicesEnabled": false,
+  "remoteImporterEnabled": false,
+  "commercialRedistributionApproved": false,
+  "commercialLicenseStatus": "pending-dataset-specific-confirmation",
+  "documents": [
+    {
+      "name": "swagger",
+      "url": "https://revendedoresapi.anp.gov.br/swagger/v1/swagger.json",
+      "status": 200,
+      "bytes": 2261,
+      "sha256": "1b37eb8296ebd02799c36b2a5a8942c22352697011a1527d66c913c717a236ca",
+      "contentType": "application/json;charset=utf-8",
+      "accessControlAllowOrigin": null,
+      "rateLimitHeaders": {}
+    },
+    {
+      "name": "manual",
+      "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/paineis-dinamicos-da-anp/paineis-dinamicos-do-abastecimento/api-revendedores-manual-usuario.pdf",
+      "status": 200,
+      "bytes": 509170,
+      "sha256": "61662cf67f047180bd5c432c53b5e32196d56571221f7b9883ca313a2aba7971",
+      "contentType": "application/pdf",
+      "accessControlAllowOrigin": null,
+      "rateLimitHeaders": {}
+    },
+    {
+      "name": "terms",
+      "url": "https://www.gov.br/anp/pt-br/acesso-a-informacao/termos-de-uso-privacidade-e-seguranca-1",
+      "status": 200,
+      "bytes": 292557,
+      "sha256": "6a78cda836a5b4e8d14a33dad49c3e67d53c91e35c68f3a65013fa360483a7d3",
+      "contentType": "text/html;charset=utf-8",
+      "accessControlAllowOrigin": null,
+      "rateLimitHeaders": {}
+    },
+    {
+      "name": "prices",
+      "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis",
+      "status": 200,
+      "bytes": 355062,
+      "sha256": "3ac9a4cba26630e8e855448cffe0b00848ae9d9d38a6130d34087f756a287fd7",
+      "contentType": "text/html;charset=utf-8",
+      "accessControlAllowOrigin": null,
+      "rateLimitHeaders": {}
+    },
+    {
+      "name": "metadata",
+      "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/metadados-serie-historica-precos-combustiveis-1.pdf",
+      "status": 200,
+      "bytes": 191035,
+      "sha256": "cfe5822644360939e1d36a16ff144c679769a194e7c09a11b80361c5128a4538",
+      "contentType": "application/pdf",
+      "accessControlAllowOrigin": null,
+      "rateLimitHeaders": {}
+    },
+    {
+      "name": "rmc",
+      "url": "https://www.amep.pr.gov.br/Pagina/Sobre-RM-de-Curitiba",
+      "status": 200,
+      "bytes": 90581,
+      "sha256": "fb14ce48266b49b4ae6c4117df20b05e2d76acecafad5b5e19e8e78499b8750e",
+      "contentType": "text/html; charset=UTF-8",
+      "accessControlAllowOrigin": null,
+      "rateLimitHeaders": {}
+    }
+  ],
+  "apiCorsProbe": {
+    "name": "api-curitiba-cors",
+    "url": "https://revendedoresapi.anp.gov.br/v1/combustivel?uf=PR&municipio=CURITIBA&numeropagina=1",
+    "checkedAtUTC": "2026-11-28T20:31:51.626258+00:00",
+    "status": 200,
+    "bytes": 417292,
+    "sha256": "5621db8e8c6ba8296e812770caaaffe1d740ca58fc0cee3e6e90b7f7e251bffb",
+    "accessControlAllowOrigin": null,
+    "rateLimitHeaders": {},
+    "success": true,
+    "researchOnly": true,
+    "rawDataBundled": false
+  },
+  "api": {
+    "paths": [
+      "/v1/combustivel",
+      "/v1/glp"
+    ],
+    "usedScope": "combustivel only",
+    "parameters": [
+      "cnpj",
+      "uf",
+      "municipio",
+      "numeropagina"
+    ],
+    "documentedMaxPageRecords": 5000,
+    "securityDeclaredInOpenAPI": false,
+    "responseSchemasDeclared": false,
+    "qpsQuotaSlaOrCommercialTariffVerified": false,
+    "directBrowserIntegrationEnabled": false
+  },
+  "prices": {
+    "delimiter": ";",
+    "verifiedEncoding": "utf-8-sig",
+    "effectiveDateFormat": "dd/mm/aaaa",
+    "priceScale": 1000000,
+    "units": {
+      "liquids": "L",
+      "gnv": "M3"
+    },
+    "registryPriceJoin": "exact-normalized-CNPJ-and-municipality-state",
+    "municipalMeansUsedAsStationPrices": false,
+    "missingPriceOrCoordinateInvented": false,
+    "frequency": "survey weekly, published weekly/monthly/half-year groupings"
+  },
+  "terms": {
+    "url": "https://www.gov.br/anp/pt-br/acesso-a-informacao/termos-de-uso-privacidade-e-seguranca-1",
+    "shortRelevantQuotes": [
+      "É autorizada a reprodução total ou parcial, sem fins lucrativos, do conteúdo, mediante a citação obrigatória da fonte de forma clara e visível",
+      "Utilizar o conteúdo do site com finalidade comercial de venda de serviços."
+    ],
+    "scopeLimit": "Generic portal terms and footer are not a confirmed dataset-specific commercial license. Clarification is required; this is not a legal opinion."
+  },
+  "offlineAggregateInputs": [
+    {
+      "sourceUrl": "https://revendedoresapi.anp.gov.br/v1/combustivel?uf=PR&numeropagina=1",
+      "capturedAt": "2026-11-27T08:17:11.037203+00:00",
+      "status": 200,
+      "bytes": 3372670,
+      "sha256": "0d9e705fd17996345fbde23103fd1b2a0933b5e051637ab470bcea216911a31d"
+    },
+    {
+      "sourceUrl": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/qus/ultimas-4-semanas-gasolina-etanol.csv",
+      "capturedAt": "2026-11-27T08:17:01.535208+00:00",
+      "status": 200,
+      "bytes": 8167637,
+      "sha256": "d8f6d1f91b539d9cd729461f8b85173c381a336cdd0d9642c0be5b944216d481"
+    },
+    {
+      "sourceUrl": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/qus/ultimas-4-semanas-diesel-gnv.csv",
+      "capturedAt": "2026-11-27T08:17:07.867348+00:00",
+      "status": 200,
+      "bytes": 3676815,
+      "sha256": "5821da1b86aeda5de01912f9735067645f861ce612e64b90ff3c328615889945"
+    }
+  ],
+  "coverageSummary": {
+    "curitiba": {
+      "stations": 351,
+      "stationsWithCoordinates": 347,
+      "stationsWithPriceObservations": 64,
+      "stationsWithoutPriceObservations": 287,
+      "observations": 522,
+      "firstObservedOn": "2026-10-26",
+      "lastObservedOn": "2026-11-18"
+    },
+    "rmc": {
+      "municipalityCount": 29,
+      "stations": 647,
+      "stationsWithCoordinates": 631,
+      "stationsWithPriceObservations": 107,
+      "stationsWithoutPriceObservations": 540,
+      "observations": 953,
+      "firstObservedOn": "2026-10-26",
+      "lastObservedOn": "2026-11-19"
+    }
+  },
+  "sourceSha256": {
+    "tools/fuel_import.py": "811f69bd52f3d7d7fc9b23ae3f917fcd1c500d64ef1d9fe783b492fa3501f750",
+    "qa/v330/importer-test.py": "54b8f5b35339e9c1fa6ce7fa332ac2ed7bfb651a7d1a9c54392cb1011574709c",
+    "qa/v330/coverage-research.py": "05bdfd9aeaa2f076305a4d39ac842643ae6bd1c240e2ccbf77c27159c88978df"
+  },
+  "limits": [
+    "Public availability does not establish commercial redistribution rights.",
+    "One snapshot/probe does not establish SLA, historical stability, QPS quota or future CORS behavior.",
+    "No users financial records, Google external OIDC or physical Android tests were used.",
+    "Real public data remain outside the repository; only aggregates and provenance are delivered."
+  ]
+}

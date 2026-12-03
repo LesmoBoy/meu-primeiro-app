@@ -331,7 +331,8 @@
     return failure(error);
   }
   async function call(name,params,expectedUserId) {
-    if (!businessRPCs.has(name) || !params || typeof params !== 'object' || Array.isArray(params)) throw new CloudError('INVALID_DATA','Essa operação empresarial não está disponível.');
+    const fuelOperation = ['fuel_submit_report','fuel_denounce_observation'].includes(name) && root.RodagemFuelConfig?.enabled === true && root.RodagemFuelConfig.communityEnabled === true;
+    if ((!businessRPCs.has(name) && !fuelOperation) || !params || typeof params !== 'object' || Array.isArray(params)) throw new CloudError('INVALID_DATA','Essa operação empresarial não está disponível.');
     if (!UUID.test(expectedUserId || '')) throw new CloudError('SESSION_CHANGED','Confira a conta em uso antes de abrir sua empresa.');
     const check = profileGuard(); check();
     const session = await verifySession(expectedUserId); check();
@@ -343,7 +344,12 @@
       const current = await getSession(); check();
       if (version !== authVersion || current?.user.id !== session.user.id) throw new CloudError('SESSION_CHANGED','A conta foi alterada durante a operação. Confira a conta em uso antes de continuar.');
       return data;
-    } catch (error) { throw businessFailure(error); }
+    } catch (error) {
+      if (fuelOperation && ['PT403','42501'].includes(error?.code)) throw new CloudError('FORBIDDEN','A contribuição não está disponível ou não foi autorizada.');
+      if (fuelOperation && error?.code === 'PT429') throw new CloudError('RATE_LIMITED','Aguarde antes de enviar outra contribuição.');
+      if (fuelOperation && error?.code === 'PT400') throw new CloudError('INVALID_DATA','Confira o posto, o combustível, o preço e a data efetiva.');
+      throw businessFailure(error);
+    }
   }
   async function invoke(name,body,expectedUserId) {
     if (name !== 'rodagem-billing' || !body || typeof body !== 'object' || Array.isArray(body)) throw new CloudError('INVALID_DATA','Essa operação de contratação não está disponível.');
