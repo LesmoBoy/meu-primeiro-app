@@ -290,7 +290,9 @@ async function economy(page,{reference='6,000',quantity='20',consumption='10',di
  });
  await check('HTTP failures preserve the last valid public cache and financial records',async()=>{
   const {page}=await pageFixture();await open(page);const before=await cache(page);assert.ok(before);transport.mode='500';await search(page);
-  assert.equal(await cache(page),before);assert.equal(await records(page),seed[recordKey]);assert.match(await text(page.locator('#radar-status')),/últim|salv|offline|indispon|falh|conex/i);
+  assert.equal(await cache(page),before);assert.equal(await records(page),seed[recordKey]);
+  const status=await text(page.locator('#radar-status'));
+  assert.match(status,/não foi possível atualizar/i);assert.match(status,/cópia guardada em/i);
  });
  await check('rate limiting does not retry the same request automatically or erase the valid copy',async()=>{
   const {page}=await pageFixture();await open(page);const before=await cache(page);transport.mode='429';const count=transport.requests.length;await search(page);
