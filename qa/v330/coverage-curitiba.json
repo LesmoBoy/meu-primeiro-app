@@ -1,0 +1,1125 @@
+{
+  "classification": "real-public-source-offline-aggregate-noncommercial-research",
+  "analyzedAtUTC": "2026-11-28T20:31:06.683233+00:00",
+  "sourceSnapshotAsOfUTC": "2026-11-27T08:17:11.037Z",
+  "networkRequestsDuringAnalysis": 0,
+  "productionConnections": 0,
+  "personalFinancialRecordsUsed": false,
+  "redistributionAllowed": false,
+  "commercialLicenseStatus": "pending-dataset-specific-confirmation",
+  "rawDataBundledInCandidate": false,
+  "registryPRRows": 2939,
+  "inputPriceRows": 69417,
+  "selectedRMCPriceRows": 959,
+  "matchedRMCPriceRows": 953,
+  "unmatchedRMCPriceRows": 6,
+  "duplicatePriceRows": 0,
+  "curitiba": {
+    "municipality": "Curitiba",
+    "stations": 351,
+    "stationsWithCoordinates": 347,
+    "stationsWithoutCoordinates": 4,
+    "stationsWithPriceObservations": 64,
+    "stationsWithoutPriceObservations": 287,
+    "pricedStationsWithCoordinates": 64,
+    "priceCoveragePercent": 18.23,
+    "observations": 522,
+    "byFuel": {
+      "diesel-s10": {
+        "observations": 80,
+        "stations": 36,
+        "unit": "L",
+        "firstObservedOn": "2026-10-26",
+        "lastObservedOn": "2026-11-18"
+      },
+      "diesel-s500": {
+        "observations": 14,
+        "stations": 6,
+        "unit": "L",
+        "firstObservedOn": "2026-10-26",
+        "lastObservedOn": "2026-11-18"
+      },
+      "etanol": {
+        "observations": 156,
+        "stations": 57,
+        "unit": "L",
+        "firstObservedOn": "2026-10-26",
+        "lastObservedOn": "2026-11-18"
+      },
+      "gasolina-aditivada": {
+        "observations": 95,
+        "stations": 42,
+        "unit": "L",
+        "firstObservedOn": "2026-10-26",
+        "lastObservedOn": "2026-11-18"
+      },
+      "gasolina-comum": {
+        "observations": 175,
+        "stations": 64,
+        "unit": "L",
+        "firstObservedOn": "2026-10-26",
+        "lastObservedOn": "2026-11-18"
+      },
+      "gnv": {
+        "observations": 2,
+        "stations": 2,
+        "unit": "M3",
+        "firstObservedOn": "2026-11-11",
+        "lastObservedOn": "2026-11-11"
+      }
+    },
+    "firstObservedOn": "2026-10-26",
+    "lastObservedOn": "2026-11-18",
+    "observationsWithinSevenCalendarDaysOfCapture": 0,
+    "coordinateConfidenceCounts": {
+      "declared": 347,
+      "unknown": 4
+    },
+    "coordinateValidationLabels": {
+      "Posição Geográfica não validada": 347,
+      "not supplied": 4
+    },
+    "coordinateSrids": {
+      "EPSG:4674": 347,
+      "not supplied": 4
+    }
+  },
+  "rmc": {
+    "municipalityCount": 29,
+    "definitionSource": "https://www.amep.pr.gov.br/Pagina/Sobre-RM-de-Curitiba",
+    "stations": 647,
+    "stationsWithCoordinates": 631,
+    "stationsWithoutCoordinates": 16,
+    "stationsWithPriceObservations": 107,
+    "stationsWithoutPriceObservations": 540,
+    "pricedStationsWithCoordinates": 107,
+    "priceCoveragePercent": 16.54,
+    "observations": 953,
+    "byFuel": {
+      "diesel-s10": {
+        "observations": 168,
+        "stations": 72,
+        "unit": "L",
+        "firstObservedOn": "2026-10-26",
+        "lastObservedOn": "2026-11-19"
+      },
+      "diesel-s500": {
+        "observations": 70,
+        "stations": 29,
+        "unit": "L",
+        "firstObservedOn": "2026-10-26",
+        "lastObservedOn": "2026-11-19"
+      },
+      "etanol": {
+        "observations": 262,
+        "stations": 100,
+        "unit": "L",
+        "firstObservedOn": "2026-10-26",
+        "lastObservedOn": "2026-11-19"
+      },
+      "gasolina-aditivada": {
+        "observations": 164,
+        "stations": 71,
+        "unit": "L",
+        "firstObservedOn": "2026-10-26",
+        "lastObservedOn": "2026-11-19"
+      },
+      "gasolina-comum": {
+        "observations": 281,
+        "stations": 107,
+        "unit": "L",
+        "firstObservedOn": "2026-10-26",
+        "lastObservedOn": "2026-11-19"
+      },
+      "gnv": {
+        "observations": 8,
+        "stations": 4,
+        "unit": "M3",
+        "firstObservedOn": "2026-10-27",
+        "lastObservedOn": "2026-11-19"
+      }
+    },
+    "firstObservedOn": "2026-10-26",
+    "lastObservedOn": "2026-11-19",
+    "observationsWithinSevenCalendarDaysOfCapture": 0,
+    "coordinateConfidenceCounts": {
+      "declared": 631,
+      "unknown": 16
+    },
+    "coordinateValidationLabels": {
+      "Posição Geográfica não validada": 631,
+      "not supplied": 16
+    },
+    "coordinateSrids": {
+      "EPSG:4674": 631,
+      "not supplied": 16
+    }
+  },
+  "byMunicipality": [
+    {
+      "municipality": "Curitiba",
+      "stations": 351,
+      "stationsWithCoordinates": 347,
+      "stationsWithoutCoordinates": 4,
+      "stationsWithPriceObservations": 64,
+      "stationsWithoutPriceObservations": 287,
+      "pricedStationsWithCoordinates": 64,
+      "priceCoveragePercent": 18.23,
+      "observations": 522,
+      "byFuel": {
+        "diesel-s10": {
+          "observations": 80,
+          "stations": 36,
+          "unit": "L",
+          "firstObservedOn": "2026-10-26",
+          "lastObservedOn": "2026-11-18"
+        },
+        "diesel-s500": {
+          "observations": 14,
+          "stations": 6,
+          "unit": "L",
+          "firstObservedOn": "2026-10-26",
+          "lastObservedOn": "2026-11-18"
+        },
+        "etanol": {
+          "observations": 156,
+          "stations": 57,
+          "unit": "L",
+          "firstObservedOn": "2026-10-26",
+          "lastObservedOn": "2026-11-18"
+        },
+        "gasolina-aditivada": {
+          "observations": 95,
+          "stations": 42,
+          "unit": "L",
+          "firstObservedOn": "2026-10-26",
+          "lastObservedOn": "2026-11-18"
+        },
+        "gasolina-comum": {
+          "observations": 175,
+          "stations": 64,
+          "unit": "L",
+          "firstObservedOn": "2026-10-26",
+          "lastObservedOn": "2026-11-18"
+        },
+        "gnv": {
+          "observations": 2,
+          "stations": 2,
+          "unit": "M3",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-11"
+        }
+      },
+      "firstObservedOn": "2026-10-26",
+      "lastObservedOn": "2026-11-18",
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 347,
+        "unknown": 4
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 347,
+        "not supplied": 4
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 347,
+        "not supplied": 4
+      }
+    },
+    {
+      "municipality": "Adrianópolis",
+      "stations": 2,
+      "stationsWithCoordinates": 1,
+      "stationsWithoutCoordinates": 1,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 2,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 1,
+        "unknown": 1
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 1,
+        "not supplied": 1
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 1,
+        "not supplied": 1
+      }
+    },
+    {
+      "municipality": "Agudos do Sul",
+      "stations": 3,
+      "stationsWithCoordinates": 3,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 3,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 3
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 3
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 3
+      }
+    },
+    {
+      "municipality": "Almirante Tamandaré",
+      "stations": 8,
+      "stationsWithCoordinates": 8,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 8,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 8
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 8
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 8
+      }
+    },
+    {
+      "municipality": "Araucária",
+      "stations": 17,
+      "stationsWithCoordinates": 17,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 9,
+      "stationsWithoutPriceObservations": 8,
+      "pricedStationsWithCoordinates": 9,
+      "priceCoveragePercent": 52.94,
+      "observations": 69,
+      "byFuel": {
+        "diesel-s10": {
+          "observations": 14,
+          "stations": 8,
+          "unit": "L",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-19"
+        },
+        "diesel-s500": {
+          "observations": 11,
+          "stations": 6,
+          "unit": "L",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-19"
+        },
+        "etanol": {
+          "observations": 16,
+          "stations": 9,
+          "unit": "L",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-19"
+        },
+        "gasolina-aditivada": {
+          "observations": 12,
+          "stations": 7,
+          "unit": "L",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-19"
+        },
+        "gasolina-comum": {
+          "observations": 16,
+          "stations": 9,
+          "unit": "L",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-19"
+        }
+      },
+      "firstObservedOn": "2026-11-11",
+      "lastObservedOn": "2026-11-19",
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 17
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 17
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 17
+      }
+    },
+    {
+      "municipality": "Balsa Nova",
+      "stations": 6,
+      "stationsWithCoordinates": 6,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 6,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 6
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 6
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 6
+      }
+    },
+    {
+      "municipality": "Bocaiúva do Sul",
+      "stations": 3,
+      "stationsWithCoordinates": 3,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 3,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 3
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 3
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 3
+      }
+    },
+    {
+      "municipality": "Campina Grande do Sul",
+      "stations": 15,
+      "stationsWithCoordinates": 15,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 15,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 15
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 15
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 15
+      }
+    },
+    {
+      "municipality": "Campo do Tenente",
+      "stations": 4,
+      "stationsWithCoordinates": 4,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 4,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 4
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 4
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 4
+      }
+    },
+    {
+      "municipality": "Campo Largo",
+      "stations": 25,
+      "stationsWithCoordinates": 25,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 8,
+      "stationsWithoutPriceObservations": 17,
+      "pricedStationsWithCoordinates": 8,
+      "priceCoveragePercent": 32.0,
+      "observations": 68,
+      "byFuel": {
+        "diesel-s10": {
+          "observations": 14,
+          "stations": 7,
+          "unit": "L",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-19"
+        },
+        "diesel-s500": {
+          "observations": 10,
+          "stations": 5,
+          "unit": "L",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-19"
+        },
+        "etanol": {
+          "observations": 16,
+          "stations": 8,
+          "unit": "L",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-19"
+        },
+        "gasolina-aditivada": {
+          "observations": 12,
+          "stations": 6,
+          "unit": "L",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-19"
+        },
+        "gasolina-comum": {
+          "observations": 16,
+          "stations": 8,
+          "unit": "L",
+          "firstObservedOn": "2026-11-11",
+          "lastObservedOn": "2026-11-19"
+        }
+      },
+      "firstObservedOn": "2026-11-11",
+      "lastObservedOn": "2026-11-19",
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 25
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 25
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 25
+      }
+    },
+    {
+      "municipality": "Campo Magro",
+      "stations": 1,
+      "stationsWithCoordinates": 1,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 1,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 1
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 1
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 1
+      }
+    },
+    {
+      "municipality": "Cerro Azul",
+      "stations": 3,
+      "stationsWithCoordinates": 2,
+      "stationsWithoutCoordinates": 1,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 3,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "unknown": 1,
+        "declared": 2
+      },
+      "coordinateValidationLabels": {
+        "not supplied": 1,
+        "Posição Geográfica não validada": 2
+      },
+      "coordinateSrids": {
+        "not supplied": 1,
+        "EPSG:4674": 2
+      }
+    },
+    {
+      "municipality": "Colombo",
+      "stations": 40,
+      "stationsWithCoordinates": 40,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 13,
+      "stationsWithoutPriceObservations": 27,
+      "pricedStationsWithCoordinates": 13,
+      "priceCoveragePercent": 32.5,
+      "observations": 139,
+      "byFuel": {
+        "diesel-s10": {
+          "observations": 28,
+          "stations": 10,
+          "unit": "L",
+          "firstObservedOn": "2026-10-28",
+          "lastObservedOn": "2026-11-19"
+        },
+        "diesel-s500": {
+          "observations": 17,
+          "stations": 6,
+          "unit": "L",
+          "firstObservedOn": "2026-10-28",
+          "lastObservedOn": "2026-11-19"
+        },
+        "etanol": {
+          "observations": 35,
+          "stations": 13,
+          "unit": "L",
+          "firstObservedOn": "2026-10-28",
+          "lastObservedOn": "2026-11-19"
+        },
+        "gasolina-aditivada": {
+          "observations": 21,
+          "stations": 8,
+          "unit": "L",
+          "firstObservedOn": "2026-10-28",
+          "lastObservedOn": "2026-11-19"
+        },
+        "gasolina-comum": {
+          "observations": 35,
+          "stations": 13,
+          "unit": "L",
+          "firstObservedOn": "2026-10-28",
+          "lastObservedOn": "2026-11-19"
+        },
+        "gnv": {
+          "observations": 3,
+          "stations": 1,
+          "unit": "M3",
+          "firstObservedOn": "2026-10-28",
+          "lastObservedOn": "2026-11-19"
+        }
+      },
+      "firstObservedOn": "2026-10-28",
+      "lastObservedOn": "2026-11-19",
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 40
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 40
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 40
+      }
+    },
+    {
+      "municipality": "Contenda",
+      "stations": 3,
+      "stationsWithCoordinates": 3,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 3,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 3
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 3
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 3
+      }
+    },
+    {
+      "municipality": "Doutor Ulysses",
+      "stations": 1,
+      "stationsWithCoordinates": 0,
+      "stationsWithoutCoordinates": 1,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 1,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "unknown": 1
+      },
+      "coordinateValidationLabels": {
+        "not supplied": 1
+      },
+      "coordinateSrids": {
+        "not supplied": 1
+      }
+    },
+    {
+      "municipality": "Fazenda Rio Grande",
+      "stations": 27,
+      "stationsWithCoordinates": 27,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 27,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 27
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 27
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 27
+      }
+    },
+    {
+      "municipality": "Itaperuçu",
+      "stations": 3,
+      "stationsWithCoordinates": 2,
+      "stationsWithoutCoordinates": 1,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 3,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "unknown": 1,
+        "declared": 2
+      },
+      "coordinateValidationLabels": {
+        "not supplied": 1,
+        "Posição Geográfica não validada": 2
+      },
+      "coordinateSrids": {
+        "not supplied": 1,
+        "EPSG:4674": 2
+      }
+    },
+    {
+      "municipality": "Lapa",
+      "stations": 10,
+      "stationsWithCoordinates": 10,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 10,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 10
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 10
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 10
+      }
+    },
+    {
+      "municipality": "Mandirituba",
+      "stations": 5,
+      "stationsWithCoordinates": 5,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 5,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 5
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 5
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 5
+      }
+    },
+    {
+      "municipality": "Piên",
+      "stations": 4,
+      "stationsWithCoordinates": 3,
+      "stationsWithoutCoordinates": 1,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 4,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 3,
+        "unknown": 1
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 3,
+        "not supplied": 1
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 3,
+        "not supplied": 1
+      }
+    },
+    {
+      "municipality": "Pinhais",
+      "stations": 21,
+      "stationsWithCoordinates": 21,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 21,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 21
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 21
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 21
+      }
+    },
+    {
+      "municipality": "Piraquara",
+      "stations": 3,
+      "stationsWithCoordinates": 3,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 3,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 3
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 3
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 3
+      }
+    },
+    {
+      "municipality": "Quatro Barras",
+      "stations": 5,
+      "stationsWithCoordinates": 4,
+      "stationsWithoutCoordinates": 1,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 5,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 4,
+        "unknown": 1
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 4,
+        "not supplied": 1
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 4,
+        "not supplied": 1
+      }
+    },
+    {
+      "municipality": "Rio Branco do Sul",
+      "stations": 5,
+      "stationsWithCoordinates": 5,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 5,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 5
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 5
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 5
+      }
+    },
+    {
+      "municipality": "Rio Negro",
+      "stations": 9,
+      "stationsWithCoordinates": 7,
+      "stationsWithoutCoordinates": 2,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 9,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 7,
+        "unknown": 2
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 7,
+        "not supplied": 2
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 7,
+        "not supplied": 2
+      }
+    },
+    {
+      "municipality": "São José dos Pinhais",
+      "stations": 59,
+      "stationsWithCoordinates": 59,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 13,
+      "stationsWithoutPriceObservations": 46,
+      "pricedStationsWithCoordinates": 13,
+      "priceCoveragePercent": 22.03,
+      "observations": 155,
+      "byFuel": {
+        "diesel-s10": {
+          "observations": 32,
+          "stations": 11,
+          "unit": "L",
+          "firstObservedOn": "2026-10-27",
+          "lastObservedOn": "2026-11-18"
+        },
+        "diesel-s500": {
+          "observations": 18,
+          "stations": 6,
+          "unit": "L",
+          "firstObservedOn": "2026-10-27",
+          "lastObservedOn": "2026-11-18"
+        },
+        "etanol": {
+          "observations": 39,
+          "stations": 13,
+          "unit": "L",
+          "firstObservedOn": "2026-10-27",
+          "lastObservedOn": "2026-11-18"
+        },
+        "gasolina-aditivada": {
+          "observations": 24,
+          "stations": 8,
+          "unit": "L",
+          "firstObservedOn": "2026-10-27",
+          "lastObservedOn": "2026-11-18"
+        },
+        "gasolina-comum": {
+          "observations": 39,
+          "stations": 13,
+          "unit": "L",
+          "firstObservedOn": "2026-10-27",
+          "lastObservedOn": "2026-11-18"
+        },
+        "gnv": {
+          "observations": 3,
+          "stations": 1,
+          "unit": "M3",
+          "firstObservedOn": "2026-10-27",
+          "lastObservedOn": "2026-11-18"
+        }
+      },
+      "firstObservedOn": "2026-10-27",
+      "lastObservedOn": "2026-11-18",
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 59
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 59
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 59
+      }
+    },
+    {
+      "municipality": "Quitandinha",
+      "stations": 4,
+      "stationsWithCoordinates": 4,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 4,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 4
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 4
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 4
+      }
+    },
+    {
+      "municipality": "Tijucas do Sul",
+      "stations": 8,
+      "stationsWithCoordinates": 4,
+      "stationsWithoutCoordinates": 4,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 8,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "unknown": 4,
+        "declared": 4
+      },
+      "coordinateValidationLabels": {
+        "not supplied": 4,
+        "Posição Geográfica não validada": 4
+      },
+      "coordinateSrids": {
+        "not supplied": 4,
+        "EPSG:4674": 4
+      }
+    },
+    {
+      "municipality": "Tunas do Paraná",
+      "stations": 2,
+      "stationsWithCoordinates": 2,
+      "stationsWithoutCoordinates": 0,
+      "stationsWithPriceObservations": 0,
+      "stationsWithoutPriceObservations": 2,
+      "pricedStationsWithCoordinates": 0,
+      "priceCoveragePercent": 0.0,
+      "observations": 0,
+      "byFuel": {},
+      "firstObservedOn": null,
+      "lastObservedOn": null,
+      "observationsWithinSevenCalendarDaysOfCapture": 0,
+      "coordinateConfidenceCounts": {
+        "declared": 2
+      },
+      "coordinateValidationLabels": {
+        "Posição Geográfica não validada": 2
+      },
+      "coordinateSrids": {
+        "EPSG:4674": 2
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "sourceUrl": "https://revendedoresapi.anp.gov.br/v1/combustivel?uf=PR&numeropagina=1",
+      "capturedAt": "2026-11-27T08:17:11.037203+00:00",
+      "status": 200,
+      "bytes": 3372670,
+      "sha256": "0d9e705fd17996345fbde23103fd1b2a0933b5e051637ab470bcea216911a31d"
+    },
+    {
+      "sourceUrl": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/qus/ultimas-4-semanas-gasolina-etanol.csv",
+      "capturedAt": "2026-11-27T08:17:01.535208+00:00",
+      "status": 200,
+      "bytes": 8167637,
+      "sha256": "d8f6d1f91b539d9cd729461f8b85173c381a336cdd0d9642c0be5b944216d481"
+    },
+    {
+      "sourceUrl": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/qus/ultimas-4-semanas-diesel-gnv.csv",
+      "capturedAt": "2026-11-27T08:17:07.867348+00:00",
+      "status": 200,
+      "bytes": 3676815,
+      "sha256": "5821da1b86aeda5de01912f9735067645f861ce612e64b90ff3c328615889945"
+    }
+  ],
+  "localPerformance": {
+    "criteriaDefinedBeforeExecution": true,
+    "maxSeconds": 10,
+    "maxPeakRssMiB": 128,
+    "elapsedSeconds": 0.477,
+    "peakRssMiB": 77.08,
+    "passed": true,
+    "scope": "PR registry and two captured four-week CSV files, RMC subset only; not a production SLA"
+  },
+  "sourceCodeSha256": {
+    "tools/fuel_import.py": "811f69bd52f3d7d7fc9b23ae3f917fcd1c500d64ef1d9fe783b492fa3501f750",
+    "qa/v330/coverage-research.py": "05bdfd9aeaa2f076305a4d39ac842643ae6bd1c240e2ccbf77c27159c88978df"
+  },
+  "limits": [
+    "Coverage is a snapshot of the captured registry and survey, not all real establishments or current pump prices.",
+    "Official and source-provided coordinates remain unvalidated and are not surveyed by this project.",
+    "EPSG:4674 coordinates are not asserted to be an exact EPSG:4326 transformation.",
+    "Unmatched CNPJ rows are counted, never joined by name/address or converted into a municipal average.",
+    "Corporate registry status codes are not translated without a verified official code dictionary.",
+    "No serving catalog with individual records is emitted or bundled by this script."
+  ]
+}

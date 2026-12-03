@@ -1,0 +1,32 @@
+PASS disabled flag creates no UI calls storage or device location
+PASS mount is inert and opening performs a bounded manual-city search only
+PASS source dates synthetic badge and missing price/coordinates are explicit literal text
+PASS details show date and community alternatives without relabeling them as official
+PASS manual search works after denied location and never starts journey or track APIs
+PASS distance sorting without position explains the missing parameter without a query
+PASS one shot fix is transient and close cancels a late callback
+PASS successful one shot supplies a search center but never writes personal location or GPS preferences
+PASS an in-flight query cannot return data after a profile change
+PASS account and company context changes cancel the active module without finance changes
+PASS offline and expired cache messages preserve source observation date
+PASS failed API leaves the previously valid listing and financial storage untouched
+PASS prefill is an explicit hook and viewing details never saves an expense
+PASS GNV stays in cubic meters and cannot enter the old litre form
+PASS economy requires vehicle consumption confirmation and explicit driving detour
+PASS operating cost replaces maintenance and does not count fuel twice
+PASS an API fallback does not mislabel an unexpired cache as expired
+PASS a failed cache write never claims the current page is stored for offline use
+PASS cached remote subsets reset pagination and do not claim full-city offline coverage
+PASS ambiguous equal-date prices are explicitly marked instead of selecting a cheaper observation
+PASS editing calculation inputs immediately invalidates the visible previous recommendation
+PASS changing filters invalidates prior details and prices until a new explicit search
+PASS community timestamps render in local time and do not reuse a UTC-only day
+PASS a late community result cannot update a different station or a closed module
+PASS an enabled Radar deep link restores navigation without starting geolocation
+PASS closing the Radar detaches its location permission observer
+PASS operational savings require an explicit maintenance cost or all-in cost declaration
+PASS synthetic stations never create an external driving destination
+PASS switching stations invalidates the previous gasoline/ethanol recommendation
+PASS editing either measured consumption invalidates the gasoline/ethanol recommendation
+PASS a new query, changed filter and profile context clear prior flex conclusions
+PASS 31 Radar UI suites; rendering/Google/GPS physical not verified here

@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-28T00:00:00.000Z",
+  "synthetic": true,
+  "sources": [
+    {
+      "id": "hml-synthetic",
+      "label": "Dados sintéticos de homologação — não representam preços reais",
+      "url": "https://example.test/radar-homologacao",
+      "kind": "official",
+      "freshnessHours": 24,
+      "synthetic": true,
+      "redistributionAllowed": true,
+      "licenseStatus": "synthetic-only"
+    }
+  ],
+  "stations": [
+    {
+      "id": "33000000-0000-4000-8000-000000000001",
+      "cnpj": null,
+      "officialId": "HML-1",
+      "name": "Posto fictício de homologação 1",
+      "legalName": "Dado sintético, sem estabelecimento real",
+      "brand": "Exemplo",
+      "address": {
+        "street": "Endereço fictício",
+        "number": "1",
+        "district": "Região demonstrativa",
+        "city": "CURITIBA",
+        "state": "PR",
+        "ibgeCode": null
+      },
+      "latitude": -25.43,
+      "longitude": -49.27,
+      "coordinateSource": "Coordenada sintética de demonstração",
+      "coordinateConfidence": "declared",
+      "coordinateMetadata": {
+        "srid": "EPSG:4326",
+        "accuracyMeters": null,
+        "validation": null,
+        "collectedOn": null,
+        "source": null
+      },
+      "status": "active",
+      "sourceId": "hml-synthetic",
+      "observations": [
+        {
+          "id": "33000000-0000-4000-8000-000000000100",
+          "stationId": "33000000-0000-4000-8000-000000000001",
+          "fuel": "gasolina-comum",
+          "unit": "L",
+          "priceMicros": 5799000,
+          "observedOn": "2026-11-27",
+          "observedAt": null,
+          "importedAt": "2026-11-28T00:00:00.000Z",
+          "sourceId": "hml-synthetic",
+          "validationStatus": "validated",
+          "conditions": "Exemplo sintético, sem oferta comercial"
+        }
+      ]
+    },
+    {
+      "id": "33000000-0000-4000-8000-000000000002",
+      "cnpj": null,
+      "officialId": "HML-2",
+      "name": "Posto fictício de homologação 2",
+      "legalName": "Dado sintético, sem estabelecimento real",
+      "brand": "Exemplo",
+      "address": {
+        "street": "Endereço fictício",
+        "number": "2",
+        "district": "Região demonstrativa",
+        "city": "CURITIBA",
+        "state": "PR",
+        "ibgeCode": null
+      },
+      "latitude": -25.426,
+      "longitude": -49.267,
+      "coordinateSource": "Coordenada sintética de demonstração",
+      "coordinateConfidence": "declared",
+      "coordinateMetadata": {
+        "srid": "EPSG:4326",
+        "accuracyMeters": null,
+        "validation": null,
+        "collectedOn": null,
+        "source": null
+      },
+      "status": "active",
+      "sourceId": "hml-synthetic",
+      "observations": [
+        {
+          "id": "33000000-0000-4000-8000-000000000101",
+          "stationId": "33000000-0000-4000-8000-000000000002",
+          "fuel": "gasolina-comum",
+          "unit": "L",
+          "priceMicros": 5899001,
+          "observedOn": "2026-11-27",
+          "observedAt": null,
+          "importedAt": "2026-11-28T00:00:00.000Z",
+          "sourceId": "hml-synthetic",
+          "validationStatus": "validated",
+          "conditions": "Exemplo sintético, sem oferta comercial"
+        }
+      ]
+    },
+    {
+      "id": "33000000-0000-4000-8000-000000000003",
+      "cnpj": null,
+      "officialId": "HML-3",
+      "name": "Posto fictício de homologação 3",
+      "legalName": "Dado sintético, sem estabelecimento real",
+      "brand": "Exemplo",
+      "address": {
+        "street": "Endereço fictício",
+        "number": "3",
+        "district": "Região demonstrativa",
+        "city": "CURITIBA",
+        "state": "PR",
+        "ibgeCode": null
+      },
+      "latitude": -25.422,
+      "longitude": -49.264,
+      "coordinateSource": "Coordenada sintética de demonstração",
+      "coordinateConfidence": "declared",
+      "coordinateMetadata": {
+        "srid": "EPSG:4326",
+        "accuracyMeters": null,
+        "validation": null,
+        "collectedOn": null,
+        "source": null
+      },
+      "status": "active",
+      "sourceId": "hml-synthetic",
+      "observations": []
+    },
+    {
+      "id": "33000000-0000-4000-8000-000000000004",
+      "cnpj": null,
+      "officialId": "HML-4",
+      "name": "Posto fictício de homologação 4",
+      "legalName": "Dado sintético, sem estabelecimento real",
+      "brand": "Exemplo",
+      "address": {
+        "street": "Endereço fictício",
+        "number": "4",
+        "district": "Região demonstrativa",
+        "city": "CURITIBA",
+        "state": "PR",
+        "ibgeCode": null
+      },
+      "latitude": null,
+      "longitude": null,
+      "coordinateSource": null,
+      "coordinateConfidence": "unknown",
+      "coordinateMetadata": {
+        "srid": null,
+        "accuracyMeters": null,
+        "validation": null,
+        "collectedOn": null,
+        "source": null
+      },
+      "status": "active",
+      "sourceId": "hml-synthetic",
+      "observations": [
+        {
+          "id": "33000000-0000-4000-8000-000000000103",
+          "stationId": "33000000-0000-4000-8000-000000000004",
+          "fuel": "gasolina-comum",
+          "unit": "L",
+          "priceMicros": 5990000,
+          "observedOn": "2026-11-27",
+          "observedAt": null,
+          "importedAt": "2026-11-28T00:00:00.000Z",
+          "sourceId": "hml-synthetic",
+          "validationStatus": "validated",
+          "conditions": "Exemplo sintético, sem oferta comercial"
+        }
+      ]
+    }
+  ]
+}

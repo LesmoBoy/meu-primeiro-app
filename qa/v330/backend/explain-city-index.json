@@ -1,0 +1,68 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Aggregate",
+      "Strategy": "Plain",
+      "Partial Mode": "Simple",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 1328.93,
+      "Total Cost": 1328.94,
+      "Plan Rows": 1,
+      "Plan Width": 8,
+      "Actual Startup Time": 0.310,
+      "Actual Total Time": 0.310,
+      "Actual Rows": 1,
+      "Actual Loops": 1,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "fuel_stations_city_idx",
+          "Relation Name": "fuel_stations",
+          "Alias": "fuel_stations",
+          "Startup Cost": 0.41,
+          "Total Cost": 1328.32,
+          "Plan Rows": 245,
+          "Plan Width": 0,
+          "Actual Startup Time": 0.046,
+          "Actual Total Time": 0.292,
+          "Actual Rows": 503,
+          "Actual Loops": 1,
+          "Index Cond": "((state = 'PR'::text) AND (city = 'CURITIBA'::text))",
+          "Rows Removed by Index Recheck": 0,
+          "Filter": "((status <> 'inactive'::text) AND (ANY (source_id = (hashed SubPlan 2).col1)))",
+          "Rows Removed by Filter": 0,
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "SubPlan",
+              "Subplan Name": "SubPlan 2",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "fuel_data_sources",
+              "Alias": "s",
+              "Startup Cost": 0.00,
+              "Total Cost": 1.06,
+              "Plan Rows": 1,
+              "Plan Width": 11,
+              "Actual Startup Time": 0.007,
+              "Actual Total Time": 0.007,
+              "Actual Rows": 2,
+              "Actual Loops": 1,
+              "Filter": "(published AND redistribution_allowed)",
+              "Rows Removed by Filter": 4
+            }
+          ]
+        }
+      ]
+    },
+    "Planning Time": 0.829,
+    "Triggers": [
+    ],
+    "Execution Time": 0.403
+  }
+]

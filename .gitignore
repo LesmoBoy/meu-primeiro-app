@@ -1,4 +1,6 @@
 node_modules
+supabase/.temp/
+__pycache__/
 qa/*.png
 qa/v323/browser-*.png
 qa/v323/evidence/local-*.log

@@ -1,0 +1,1008 @@
+{
+  "baseCommit": "acaa49dbf5577b5555bfd51cf63306dcdb075b18",
+  "validatedRuntimeCommit": "bd8f927eede3f03df396d8d23f541fb8cd309692",
+  "candidateHead": "acaa49dbf5577b5555bfd51cf63306dcdb075b18",
+  "candidateBranch": "codex/radar-combustivel-v3.3.0",
+  "generatedAt": "2026-12-03T08:19:50.826834+00:00",
+  "runtimeFiles": 54,
+  "runtime": [
+    {
+      "path": "app.js",
+      "sha256": "922b4511fc7835c1ce1f5acc37bffba44f84b99cdc07072a7871ede35d1f684b",
+      "bytes": 31094,
+      "baselineSha256": "922b4511fc7835c1ce1f5acc37bffba44f84b99cdc07072a7871ede35d1f684b",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "assets/ajustes.svg",
+      "sha256": "8f8abc3bfb2452fc145bdb74ef9e674424b4181d51b3ee630ebe143f9042725a",
+      "bytes": 2083,
+      "baselineSha256": "8f8abc3bfb2452fc145bdb74ef9e674424b4181d51b3ee630ebe143f9042725a",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "assets/consumo.svg",
+      "sha256": "368a4b55e839988161a68bb9e0f8e586d94ccc7fd2892383d8764006ffd57900",
+      "bytes": 2428,
+      "baselineSha256": "368a4b55e839988161a68bb9e0f8e586d94ccc7fd2892383d8764006ffd57900",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "assets/fechamento.svg",
+      "sha256": "434f3c0c8cd0306dd230ec2f445df4386c7672508da10ac71a8ae141fa9df980",
+      "bytes": 2349,
+      "baselineSha256": "434f3c0c8cd0306dd230ec2f445df4386c7672508da10ac71a8ae141fa9df980",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "assets/historico.svg",
+      "sha256": "a4218a1c21975b8ed2f768a321726a0cf3bfd531fe76ed212b8667ac4d231de3",
+      "bytes": 2273,
+      "baselineSha256": "a4218a1c21975b8ed2f768a321726a0cf3bfd531fe76ed212b8667ac4d231de3",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "assets/inicio.svg",
+      "sha256": "8106f7c1311d6a9e73ce16122eb7c783f02d7a2d6df546c85ab6e3e27a79b4b5",
+      "bytes": 2612,
+      "baselineSha256": "8106f7c1311d6a9e73ce16122eb7c783f02d7a2d6df546c85ab6e3e27a79b4b5",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "assets/transportes.webp",
+      "sha256": "e42e0fa94d885e23e37dd86d8b241897d60fd4f425b03f7599bce0b9e00d073f",
+      "bytes": 219736,
+      "baselineSha256": "e42e0fa94d885e23e37dd86d8b241897d60fd4f425b03f7599bce0b9e00d073f",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "backup-budget.js",
+      "sha256": "010f7617030478dc9946e750803761753ff6db147171af24b7032d1599bfae54",
+      "bytes": 7486,
+      "baselineSha256": "010f7617030478dc9946e750803761753ff6db147171af24b7032d1599bfae54",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "billing-config.js",
+      "sha256": "ca7746910103a4f43a7b044faab212e60a23feaca6871bb9812d2ec59aeade8c",
+      "bytes": 142,
+      "baselineSha256": "ca7746910103a4f43a7b044faab212e60a23feaca6871bb9812d2ec59aeade8c",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "billing.js",
+      "sha256": "84ad7b98e1534dcf233bf78cf9adbb6726b3b93d85d6665e68751d7167605492",
+      "bytes": 3722,
+      "baselineSha256": "84ad7b98e1534dcf233bf78cf9adbb6726b3b93d85d6665e68751d7167605492",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "business-client.js",
+      "sha256": "b213c965d4f55cbee2147de76a2350b901641ef0216840d939715e18eac785f7",
+      "bytes": 21830,
+      "baselineSha256": "b213c965d4f55cbee2147de76a2350b901641ef0216840d939715e18eac785f7",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "business-core.js",
+      "sha256": "459c295e72090dc157a3bcd3566875a6bc2a89eb01828cc1986653158c8c8b70",
+      "bytes": 19780,
+      "baselineSha256": "459c295e72090dc157a3bcd3566875a6bc2a89eb01828cc1986653158c8c8b70",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "business-ui.js",
+      "sha256": "96522bde47de2f6ab2b0ad08cdacb4fa37b585aa372b4f42a31c8225282ffaf9",
+      "bytes": 41883,
+      "baselineSha256": "96522bde47de2f6ab2b0ad08cdacb4fa37b585aa372b4f42a31c8225282ffaf9",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "business.css",
+      "sha256": "3551149f0a700f0c31c943b557109468899b25bd1b688e28f4df1d3e4caa49f8",
+      "bytes": 7414,
+      "baselineSha256": "3551149f0a700f0c31c943b557109468899b25bd1b688e28f4df1d3e4caa49f8",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "cloud-client.js",
+      "sha256": "8a0c169af1d025389c1851034f288ae61c5fa751d257f02cbb29c22334f180bd",
+      "bytes": 25334,
+      "baselineSha256": "c4eeafd9cfb28d81f2e753318a579a05e937d5436e2e4eb64a3432af7a2e7d30",
+      "unchangedFrom323": false
+    },
+    {
+      "path": "cloud-config.js",
+      "sha256": "7878a784cd5ff0122f706713ddc7c79e71d30e7dcdba6ba2179940efb6ef1314",
+      "bytes": 521,
+      "baselineSha256": "7878a784cd5ff0122f706713ddc7c79e71d30e7dcdba6ba2179940efb6ef1314",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "cloud-sync.js",
+      "sha256": "254864867ad9fb07ff763bc7b33f3822dab086d16925bf135896647085be15f3",
+      "bytes": 27122,
+      "baselineSha256": "254864867ad9fb07ff763bc7b33f3822dab086d16925bf135896647085be15f3",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "cloud.css",
+      "sha256": "53e6cbc84f867615ec73cc86866fd340be0ef88d3f246033b3796676f45af479",
+      "bytes": 2918,
+      "baselineSha256": "53e6cbc84f867615ec73cc86866fd340be0ef88d3f246033b3796676f45af479",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "device-data.js",
+      "sha256": "68dded06363b64c7a4b30be6efae80eebe5f7a59cb44554d903a53599022914c",
+      "bytes": 24148,
+      "baselineSha256": "68dded06363b64c7a4b30be6efae80eebe5f7a59cb44554d903a53599022914c",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "enhancements.css",
+      "sha256": "2bc64d8cd92f42db46b28e80a45644f5094851276d546bd1e01546edb60b1f53",
+      "bytes": 7899,
+      "baselineSha256": "2bc64d8cd92f42db46b28e80a45644f5094851276d546bd1e01546edb60b1f53",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "exclusao-dados.html",
+      "sha256": "a7942911de93ce6b8e2e2943d915cba83b62fa2c85b0f1777cc51e95293a9e41",
+      "bytes": 12560,
+      "baselineSha256": "a7942911de93ce6b8e2e2943d915cba83b62fa2c85b0f1777cc51e95293a9e41",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "experience.js",
+      "sha256": "f3b23ec1c1032cb9b24fd46a0203fed1d08d87de322ab1aaf6d4a0f4a4a52223",
+      "bytes": 32063,
+      "baselineSha256": "f3b23ec1c1032cb9b24fd46a0203fed1d08d87de322ab1aaf6d4a0f4a4a52223",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "fleet.css",
+      "sha256": "b9dca2183b0bd45f71be67c17ea2adee91e547a2b4ce8c47fc538d651c23e743",
+      "bytes": 1563,
+      "baselineSha256": "b9dca2183b0bd45f71be67c17ea2adee91e547a2b4ce8c47fc538d651c23e743",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "fuel-cache.js",
+      "sha256": "520ed31fe1559e6868e001cf9c38a043266e3f038790abafc06dad484ea6b39b",
+      "bytes": 2911,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "fuel-client.js",
+      "sha256": "8c8eeda86a1a6634017749e49c900f315b4e7ad90277d098397c1694188ae82c",
+      "bytes": 12178,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "fuel-community.js",
+      "sha256": "6ef5075b86311f5935d0b976e53061714dd5045055907bb88054420609427b96",
+      "bytes": 3805,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "fuel-config.js",
+      "sha256": "7e4ba06589b42fa868cc53be3519b001a9bee625b77af92d6b92d1e54bcdc03f",
+      "bytes": 361,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "fuel-core.js",
+      "sha256": "1e7aa988e6ae23c9a4d20f656efe1f56c104bf7e320d10e1ee0003ebec53d476",
+      "bytes": 19147,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "fuel-economy.js",
+      "sha256": "664d5aff09168bfd6704b58e11c2bcd4cfa5025bf84375a3fcd7d531b0c95c73",
+      "bytes": 11009,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "fuel-geo.js",
+      "sha256": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
+      "bytes": 10026,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "fuel-location.js",
+      "sha256": "084543323c416b2e837f085a78ff671ccc44dfaedbee92b3c4e43124c6e82a92",
+      "bytes": 5889,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "fuel-refuel.js",
+      "sha256": "a20241b01c9402d4bfad144ee71ba18e6fda719d295c484f23aacd14710aeb3e",
+      "bytes": 6375,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "fuel-ui.js",
+      "sha256": "fd163939a77c63e09a526d0f3908d710fe421e546ffd00e39b93f89393672bc9",
+      "bytes": 38945,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "fuel.css",
+      "sha256": "cafe0d26627b1a5cb7455f47951a7911ea63af339136f84afc3b98a08d6fd4e2",
+      "bytes": 4214,
+      "baselineSha256": null,
+      "unchangedFrom323": false
+    },
+    {
+      "path": "google-identity.js",
+      "sha256": "3509c36284b184bc06fd792685ee5877b52c19030816fbf04c2f88f85b6979e7",
+      "bytes": 10415,
+      "baselineSha256": "3509c36284b184bc06fd792685ee5877b52c19030816fbf04c2f88f85b6979e7",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "gps-core.js",
+      "sha256": "e2651907be91a409f438e46a893345ad228bf68bf523b5d5d8b847c8a13015a6",
+      "bytes": 9182,
+      "baselineSha256": "e2651907be91a409f438e46a893345ad228bf68bf523b5d5d8b847c8a13015a6",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "icon-192.png",
+      "sha256": "995722525a7fc8ea3e11161e9e4565c6851b92fd4474df8e8df4895d2c4466fc",
+      "bytes": 7471,
+      "baselineSha256": "995722525a7fc8ea3e11161e9e4565c6851b92fd4474df8e8df4895d2c4466fc",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "icon-512.png",
+      "sha256": "0d51aae07e12e9fb6ab15dbaa649527d7441928cd6eeed3a361b93e1303ad168",
+      "bytes": 18629,
+      "baselineSha256": "0d51aae07e12e9fb6ab15dbaa649527d7441928cd6eeed3a361b93e1303ad168",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "index.html",
+      "sha256": "c19aefb1bc60ced4330db6d5c3039f2cd857bffd447d3703bf5dc7c920aa64c9",
+      "bytes": 34242,
+      "baselineSha256": "6a9551da88f0ee5e31b000da8dcc1471fef44ec8b85b5c3352fdb3473b35fc50",
+      "unchangedFrom323": false
+    },
+    {
+      "path": "interactions.js",
+      "sha256": "fedb140f66615f2f13ac8a45170ac1317443477acc4f270ccaa2be79fed02710",
+      "bytes": 1213,
+      "baselineSha256": "fedb140f66615f2f13ac8a45170ac1317443477acc4f270ccaa2be79fed02710",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sha256": "d87ef7ff7d581cbcd46595bf226207a52ba5c3a457bd07a3452e9c4a3e3a8faf",
+      "bytes": 511,
+      "baselineSha256": "d87ef7ff7d581cbcd46595bf226207a52ba5c3a457bd07a3452e9c4a3e3a8faf",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "privacidade.html",
+      "sha256": "397c1fa69528f72bf5b15c18f06a86bc61338750eeb57afae67bdf0debcddc72",
+      "bytes": 15445,
+      "baselineSha256": "397c1fa69528f72bf5b15c18f06a86bc61338750eeb57afae67bdf0debcddc72",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "profiles-core.js",
+      "sha256": "886514169889df2bf090aa0f07cb747ea02768d68d3bd364168701d07bbc5e66",
+      "bytes": 10924,
+      "baselineSha256": "886514169889df2bf090aa0f07cb747ea02768d68d3bd364168701d07bbc5e66",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "profiles-ui.js",
+      "sha256": "5b0285d77cbc891e0423889b832cbfc560fb92bac1b0699ec47c79119efc5e86",
+      "bytes": 9202,
+      "baselineSha256": "5b0285d77cbc891e0423889b832cbfc560fb92bac1b0699ec47c79119efc5e86",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "profiles.css",
+      "sha256": "3a94861ff1fae80271db3885c7908dabf1e2b8a61577fd0eccc4af32eb1e1bfb",
+      "bytes": 4682,
+      "baselineSha256": "3a94861ff1fae80271db3885c7908dabf1e2b8a61577fd0eccc4af32eb1e1bfb",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "session-diagnostics.js",
+      "sha256": "46bcf56880ffcab0d62844c45de91e002b75a66f89ed85321287db1bcd7d2f80",
+      "bytes": 5611,
+      "baselineSha256": "46bcf56880ffcab0d62844c45de91e002b75a66f89ed85321287db1bcd7d2f80",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "styles.css",
+      "sha256": "a1cf98f3464ba3e3cea1f6c669ef3a78243cfa40c1a5ae1c0559130777df02de",
+      "bytes": 36487,
+      "baselineSha256": "a1cf98f3464ba3e3cea1f6c669ef3a78243cfa40c1a5ae1c0559130777df02de",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "sw.js",
+      "sha256": "16d5a281420797caa145541c8cfc4d2bf401612c765db291fa36d4748a4f1a5d",
+      "bytes": 3449,
+      "baselineSha256": "1ef4528526de0ce720156b654a4244971bdb20d8e730addeef1ca0665ecec4c1",
+      "unchangedFrom323": false
+    },
+    {
+      "path": "tracking.js",
+      "sha256": "a1ba75091376f52f5015f1c8cacc361dc25238a1defc249c58bd9de60af3a9fa",
+      "bytes": 24395,
+      "baselineSha256": "a1ba75091376f52f5015f1c8cacc361dc25238a1defc249c58bd9de60af3a9fa",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "transport-art.css",
+      "sha256": "728b136a7fef8ee0fcf997e96f6ac560ba744cb13c093467f97a4b4e3e69c5db",
+      "bytes": 2164,
+      "baselineSha256": "728b136a7fef8ee0fcf997e96f6ac560ba744cb13c093467f97a4b4e3e69c5db",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "vehicle-catalog.js",
+      "sha256": "0a06b04524c9c60226fcefd83b54608cdb38ed7bf8e080d895bde2f255803ce6",
+      "bytes": 6802,
+      "baselineSha256": "0a06b04524c9c60226fcefd83b54608cdb38ed7bf8e080d895bde2f255803ce6",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "vendor/leaflet/leaflet.css",
+      "sha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+      "bytes": 14806,
+      "baselineSha256": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "vendor/leaflet/leaflet.js",
+      "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+      "bytes": 147552,
+      "baselineSha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+      "unchangedFrom323": true
+    },
+    {
+      "path": "vendor/supabase/supabase.js",
+      "sha256": "a867edbcfb029370aeec7223dd6180b560b621fbe3bc64c6584fb0369d1b7bce",
+      "bytes": 219856,
+      "baselineSha256": "a867edbcfb029370aeec7223dd6180b560b621fbe3bc64c6584fb0369d1b7bce",
+      "unchangedFrom323": true
+    }
+  ],
+  "changedFiles": [
+    {
+      "path": ".gitattributes",
+      "status": "modificado",
+      "reason": "Preservação dos bytes das evidências locais em logs, sem mudança do aplicativo."
+    },
+    {
+      "path": ".github/workflows/browser-tests.yml",
+      "status": "modificado",
+      "reason": "Execução das suítes preservadas e do Radar, com evidências sanitizadas da candidata."
+    },
+    {
+      "path": ".gitignore",
+      "status": "modificado",
+      "reason": "Exclusão de temporários e capturas locais; não altera o runtime."
+    },
+    {
+      "path": "cloud-client.js",
+      "status": "modificado",
+      "reason": "Somente dois RPCs de combustível protegidos pelo contexto/sessão; preserva guards e fluxos existentes."
+    },
+    {
+      "path": "docs/v3.3.0/ARQUIVOS.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/CALCULOS.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/COBERTURA-CURITIBA.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/CUSTOS.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/EXPANSAO.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/EXPERIMENTAR.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/FONTES-ANP.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/GEOGRAFIA-SERVICOS.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/HOMOLOGACAO.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/IMPORTACAO.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/INTERFACE.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/PLANO.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/ROLLBACK.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/TESTES.md",
+      "status": "novo",
+      "reason": "Documentação da candidata: decisões, cálculos, fontes, resultados, limitações, homologação ou rollback."
+    },
+    {
+      "path": "docs/v3.3.0/sql/rollback-fuel-radar.sql",
+      "status": "novo",
+      "reason": "Rollback SQL revisável e não destrutivo; execução remota exige autorização e homologação."
+    },
+    {
+      "path": "fuel-cache.js",
+      "status": "novo",
+      "reason": "Cache público separado dos perfis, com limites de tamanho/quantidade e preservação da última cópia válida."
+    },
+    {
+      "path": "fuel-client.js",
+      "status": "novo",
+      "reason": "Consultas públicas limitadas e canceláveis; validação de contrato, licença e indisponibilidade."
+    },
+    {
+      "path": "fuel-community.js",
+      "status": "novo",
+      "reason": "Consentimento opcional, payload mínimo e sessão verificada; contribuições desativadas por padrão."
+    },
+    {
+      "path": "fuel-config.js",
+      "status": "novo",
+      "reason": "Configuração conservadora: Radar, fontes externas e comunidade inicialmente desativados."
+    },
+    {
+      "path": "fuel-core.js",
+      "status": "novo",
+      "reason": "Normalização, validação, unidades, datas e proveniência dos preços; precisão preservada."
+    },
+    {
+      "path": "fuel-economy.js",
+      "status": "novo",
+      "reason": "Cálculo racional de economia bruta, deslocamento e economia líquida, com arredondamento final documentado."
+    },
+    {
+      "path": "fuel-geo.js",
+      "status": "novo",
+      "reason": "Distância em linha reta, agrupamento limitado e contrato de roteamento, sem inventar desvio rodoviário."
+    },
+    {
+      "path": "fuel-location.js",
+      "status": "novo",
+      "reason": "Localização pontual cancelável e guards de lifecycle, sem iniciar jornada ou histórico GPS."
+    },
+    {
+      "path": "fuel-refuel.js",
+      "status": "novo",
+      "reason": "Preenchimento assistido mediante confirmação; não cria lançamento nem despesa automaticamente."
+    },
+    {
+      "path": "fuel-ui.js",
+      "status": "novo",
+      "reason": "Interface mapa/lista e estados acessíveis sob feature flag; integração sem mudança de identidade visual."
+    },
+    {
+      "path": "fuel.css",
+      "status": "novo",
+      "reason": "Estilos do Radar isolados e responsivos, mantendo os estilos e a arte originais."
+    },
+    {
+      "path": "index.html",
+      "status": "modificado",
+      "reason": "Registro dos módulos/estilos e navegação do Radar, ocultos com a feature flag desativada."
+    },
+    {
+      "path": "package-lock.json",
+      "status": "modificado",
+      "reason": "Somente metadados da versão raiz; árvore e integridades das dependências preservadas."
+    },
+    {
+      "path": "package.json",
+      "status": "modificado",
+      "reason": "Versão e comandos de teste da candidata, sem novas dependências."
+    },
+    {
+      "path": "qa/migrations-chain-test.py",
+      "status": "modificado",
+      "reason": "Validação explícita da cadeia histórica e da sexta migração isolada."
+    },
+    {
+      "path": "qa/sw-test.cjs",
+      "status": "modificado",
+      "reason": "Regressão do cache e do inventário offline da nova versão."
+    },
+    {
+      "path": "qa/v323/browser-regressions.cjs",
+      "status": "modificado",
+      "reason": "Adaptação dos identificadores de cache/versão preservando os fluxos de regressão anteriores."
+    },
+    {
+      "path": "qa/v323/legacy-hours-report.json",
+      "status": "modificado",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v323/local-suite-report.json",
+      "status": "modificado",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v323/sync-integration-report.json",
+      "status": "modificado",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/explain-city-before.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/explain-city-index.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/explain-city.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/explain-radius-before.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/explain-radius.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/http-final.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/http.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/import-sql-final.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/postgres.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/backend/security-races.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/base-integrity.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/auth-http-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/auth-http.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/backend-summary.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/budget-postgres-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/budget-postgres.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/migrations-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/migrations.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/node-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/node.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/postgres-enterprise.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/postgres-personal.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/postgres-races.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/baseline/races-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/browser-radar.cjs",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/build-audit-pdf.py",
+      "status": "novo",
+      "reason": "Geração local reproduzível do PDF, fontes Unicode, bookmarks, hashes e verificação de limites de página."
+    },
+    {
+      "path": "qa/v330/client-cache-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/client-cache-test.mjs",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/core-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/core-test.cjs",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/coverage-curitiba.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/coverage-research.py",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/demo-catalog.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/economy-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/economy-test.cjs",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/evidence/local-1.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/local-2.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/local-3.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/local-4.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/local-5.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/local-6.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/local-7.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/local-8.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/evidence/local-9.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/fuel-http-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/fuel-http-test.cjs",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/fuel-postgres-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/fuel-postgres-test.py",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/fuel-security-races-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/fuel-security-races-test.py",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/geo-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/geo-test.cjs",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/handoff-community-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/handoff-community-test.mjs",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/import-sql-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/import-sql-test.py",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/importer-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/importer-test.py",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/legacy-regression.log",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/local-summary.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/location-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/location-test.mjs",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/npm-audit.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/release-inventory.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/release-inventory.py",
+      "status": "novo",
+      "reason": "Inventário reproduzível do diff e hashes de runtime, com controles de dependências e arquivos preservados."
+    },
+    {
+      "path": "qa/v330/run-local-tests.mjs",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "qa/v330/source-anp-review.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/source-geography-review.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/ui-report.json",
+      "status": "novo",
+      "reason": "Evidência sanitizada ou relatório de testes; classificação distingue sintético, local, externo e pendente."
+    },
+    {
+      "path": "qa/v330/ui-test.mjs",
+      "status": "novo",
+      "reason": "Teste reproduzível de regressão, contrato, isolamento, concorrência ou abuso, sem dados financeiros reais."
+    },
+    {
+      "path": "supabase/fuel.sql",
+      "status": "novo",
+      "reason": "Plano de dados isolado, grants explícitos, FORCE RLS, fontes/licenças e moderação privada; sem aplicação remota."
+    },
+    {
+      "path": "supabase/migrations/20261127081415_fuel_radar_isolated.sql",
+      "status": "novo",
+      "reason": "Sexta migração incremental do Radar; não modifica as cinco migrações anteriores e não foi aplicada à produção."
+    },
+    {
+      "path": "sw.js",
+      "status": "modificado",
+      "reason": "Versão da candidata e precache completo; preserva escopos, dados existentes e política de mapas."
+    },
+    {
+      "path": "tools/fuel_import.py",
+      "status": "novo",
+      "reason": "Importador oficial reproduzível, validado, idempotente e em lotes; saída de staging, sem importação remota automática."
+    }
+  ],
+  "dependencyTreeUnchanged": true,
+  "historicalMigrationsUnchanged": [
+    {
+      "path": "supabase/migrations/20261124105205_rodagem_personal_sync.sql",
+      "sha256": "93855bd66083732bfe391fd6db8462edead8d4a530a2e3509d5180ee879a1af3"
+    },
+    {
+      "path": "supabase/migrations/20261124105206_rodagem_enterprise.sql",
+      "sha256": "cd180e5ef18f9c64a7eba3a3b0acf1d7128d34302ce890872a0d5dcbd3865526"
+    },
+    {
+      "path": "supabase/migrations/20261124105447_rodagem_foreign_key_indexes.sql",
+      "sha256": "60d2453e517bbb1ae7b5c9d337c431c39d0f2294b1923b9d91bbfb0a7a913e5b"
+    },
+    {
+      "path": "supabase/migrations/20261126211001_rodagem_track_snapshot_validation.sql",
+      "sha256": "7bb86e286be4788c49574f89aeda562554755b1e97bb1c7cc98fde007bdf3adb"
+    },
+    {
+      "path": "supabase/migrations/20261127023748_rodagem_cas_http_conflict.sql",
+      "sha256": "4108674410f07a6e713fe32efa88f3f7a37141cc3b3c162ca420dfc87e9b0fa7"
+    }
+  ],
+  "existingSqlModelsUnchanged": [
+    "supabase/schema.sql",
+    "supabase/enterprise.sql"
+  ],
+  "originalVisualAssetsUnchanged": [
+    "assets/ajustes.svg",
+    "assets/consumo.svg",
+    "assets/fechamento.svg",
+    "assets/historico.svg",
+    "assets/inicio.svg",
+    "assets/transportes.webp",
+    "business.css",
+    "cloud.css",
+    "enhancements.css",
+    "fleet.css",
+    "icon-192.png",
+    "icon-512.png",
+    "profiles.css",
+    "styles.css",
+    "transport-art.css",
+    "vendor/leaflet/leaflet.css",
+    "vendor/leaflet/leaflet.js",
+    "vendor/supabase/supabase.js"
+  ],
+  "excludedPrivateOrLocalArtifactPaths": [
+    "supabase/functions/rodagem-billing/.env.example"
+  ],
+  "networkAccessByGenerator": false,
+  "productionMutationByGenerator": false,
+  "note": "Runtime hashes exclude inventory/document outputs to avoid recursive hashes. Working-tree changes are included; commit/CI/publication status must be read from RESULTADOS.md, not inferred from this inventory."
+}

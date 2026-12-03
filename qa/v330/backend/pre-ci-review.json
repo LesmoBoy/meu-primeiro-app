@@ -1,0 +1,85 @@
+{
+  "reviewedAtUtc": "2026-12-03T08:25:03.142517+00:00",
+  "classification": "local-static-final-SQL-review-plus-historical-execution-evidence",
+  "productionChanged": false,
+  "realFinancialData": false,
+  "destructiveCleanupPerformed": false,
+  "originalBase": "acaa49dbf5577b5555bfd51cf63306dcdb075b18",
+  "originalSqlUnchanged": {
+    "supabase/schema.sql": true,
+    "supabase/enterprise.sql": true,
+    "supabase/migrations/20261124105205_rodagem_personal_sync.sql": true,
+    "supabase/migrations/20261124105206_rodagem_enterprise.sql": true,
+    "supabase/migrations/20261124105447_rodagem_foreign_key_indexes.sql": true,
+    "supabase/migrations/20261126211001_rodagem_track_snapshot_validation.sql": true,
+    "supabase/migrations/20261127023748_rodagem_cas_http_conflict.sql": true
+  },
+  "fuelSourceEqualsMigration": true,
+  "sourceSha256": {
+    "supabase/fuel.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "qa/v330/fuel-security-races-test.py": "795761db608ea93ead23d939ed0606d2affa5c8661caa28f5a5c2da6ab0b73f1",
+    "docs/v3.3.0/BANCO.md": "d14c2a841ced62c2cfbf40b0842d2e7d96b5213088777645fedb8c42d8ac24ad",
+    "docs/v3.3.0/SEGURANCA.md": "522cadaebd2e422396e63043d8524d65170905338d81fac7535856d638d2fe00"
+  },
+  "newFunctions": {
+    "total": 11,
+    "securityDefiner": 3,
+    "securityInvoker": 8
+  },
+  "historicalReports": {
+    "qa/v330/fuel-postgres-report.json": {
+      "passed": 28,
+      "failed": 0,
+      "executedSqlSha256": "4295fa78735b8100574d04ac072987f04314a85487605f036bfc693721ad09fd",
+      "matchesFinalSql": false,
+      "allRecordedSourcesStillMatch": false
+    },
+    "qa/v330/fuel-security-races-report.json": {
+      "passed": 11,
+      "failed": 0,
+      "executedSqlSha256": "4295fa78735b8100574d04ac072987f04314a85487605f036bfc693721ad09fd",
+      "matchesFinalSql": false,
+      "allRecordedSourcesStillMatch": false
+    },
+    "qa/v330/fuel-http-report.json": {
+      "passed": 14,
+      "failed": 0,
+      "executedSqlSha256": "7de760e458c0f416671da6df3c068f5bef633a1b2655337c65d58f661d84b66d",
+      "matchesFinalSql": false,
+      "allRecordedSourcesStillMatch": false
+    },
+    "qa/v330/import-sql-report.json": {
+      "passed": 4,
+      "failed": 0,
+      "executedSqlSha256": "d838be603bccd6ca549873dcf14a462fe6f50ae6b5c36d9475b45b0dc51846ab",
+      "matchesFinalSql": false,
+      "allRecordedSourcesStillMatch": false
+    }
+  },
+  "finalStaticChecks": [
+    "Python runner compilation passed",
+    "fuel source and sixth migration byte-identical",
+    "seven original SQL files byte-identical to validated base",
+    "independent read-only review of shared-observation lock ordering"
+  ],
+  "lastRuntimeAttempts": {
+    "http": "setup failed: Docker disk space exhausted; zero new functional approvals",
+    "importSql": "setup failed: Docker no space left on device; zero new functional approvals"
+  },
+  "finalRuntimeValidation": "pending fresh CI execution; original historical reports have not been overwritten with unexecuted passes",
+  "requiredCiGroups": {
+    "postgres": 28,
+    "securityRaces": 14,
+    "authenticatedHttp": 14,
+    "importSql": 4
+  },
+  "externalOrPhysicalValidation": {
+    "googleOidc": "not executed",
+    "hostedSupabase": "not executed",
+    "physicalAndroid": "not executed",
+    "production": "not executed",
+    "commercialSourceLicense": "pending"
+  },
+  "finalFix": "Station-scoped serialization before authorization rechecks; shared observation stays published while another approved report supports it; last rejection withdraws; later authorized approval reuses historical identity."
+}

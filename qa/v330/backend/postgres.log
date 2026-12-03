@@ -1,0 +1,29 @@
+PASS five baseline migrations, all 25 original functions, ACLs and policies remain unchanged
+PASS three new public and all private tables enforce RLS and FORCE, all sources and community start disabled
+PASS unpublished sources expose no catalog and anon retains zero access to the original five tables
+PASS staging is private and an interrupted import leaves the public catalog intact
+PASS official registry and price join by exact station UUID and CNPJ; precision and missing prices are preserved
+PASS finalization is idempotent and the last valid rows/revisions are unchanged
+PASS partial imports cannot publish or replace the last valid base
+PASS incorrect station/CNPJ association is rejected atomically
+PASS older observations remain history and never displace the latest effective date
+PASS single-coordinate is rejected rather than silently normalized
+PASS unknown-srid is rejected rather than silently normalized
+PASS gnv-litre is rejected rather than silently normalized
+PASS public callers cannot edit official data, invoke importers or read protected report UIDs
+PASS query requires bounded geography, pagination, a matching unit and a center for distance sort
+PASS nearby radius is straight-line only, excludes missing coordinates and paginates deterministically
+PASS spherical radius bounds include antimeridian and polar fixtures
+PASS conflicting official observations on the same effective date remain visible for ambiguity detection
+PASS withdrawn redistribution authorization hides stations and prices without deleting them
+PASS community defaults closed even for a valid authenticated account
+PASS community requires authenticated UID consistency, consent, plausible price and correct fuel unit
+PASS submitted reports remain private and do not replace an official observation
+PASS company role metadata cannot grant moderation and an author cannot approve itself
+PASS a private moderator may publish a distinct community observation, with no author UID in public JSON
+PASS denunciations are private, deduplicated, and cannot edit the price
+PASS moderation can withdraw a previously approved community price without deleting official history
+PASS per-account hourly throttling is enforced server-side
+PASS non-destructive rollback closes exposure while preserving every station, observation and report
+PASS 50000 synthetic stations and 100000 prices meet predeclared warm-query latency/response limits
+{"passed": 28, "failed": 0, "load": {"city": {"samplesMs": [80.70728300003793, 86.30103699999836, 79.56733799994709, 85.07047099999454, 84.31311900005767, 87.54993399998057, 85.58095500006857], "p95Ms": 87.54993399998057, "target250msMet": true, "responseBytes": 48412, "rows": 50}, "radius": {"samplesMs": [85.20227400003932, 84.59096200010663, 83.12312999998994, 84.78835099992921, 81.65628799997648, 85.31092800001261, 85.93312600009995], "p95Ms": 85.93312600009995, "target250msMet": true, "responseBytes": 49155, "rows": 50}}}

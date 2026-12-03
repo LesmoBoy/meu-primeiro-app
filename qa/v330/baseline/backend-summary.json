@@ -1,0 +1,86 @@
+{
+  "classification": "pre-implementation-isolated-postgresql-and-real-auth-http-baseline",
+  "sourceCommit": "acaa49dbf5577b5555bfd51cf63306dcdb075b18",
+  "validatedRuntimeCommit": "bd8f927eede3f03df396d8d23f541fb8cd309692",
+  "timestampUTC": "2026-11-27T08:18:00.087349+00:00",
+  "syntheticDataOnly": true,
+  "productionChanges": false,
+  "realGoogleOIDC": false,
+  "physicalGPS": false,
+  "commands": [
+    {
+      "name": "auth-http",
+      "command": [
+        "npm",
+        "run",
+        "test:auth-http"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 36.212,
+      "passMarkers": 16,
+      "log": "qa/v330/baseline/auth-http.log",
+      "logSha256": "ab120e6641bc546aa40abf691d6a8d62fb4c3e75034ee8d2ac30bf16e837595e"
+    },
+    {
+      "name": "budget-postgres",
+      "command": [
+        "python",
+        "qa/v323/backup-budget-postgres.py"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 10.005,
+      "passMarkers": 0,
+      "log": "qa/v330/baseline/budget-postgres.log",
+      "logSha256": "9b48683525d86d45d9df361746f023ac74363904ed877b1fc53ffde62f67a460"
+    },
+    {
+      "name": "migrations",
+      "command": [
+        "python",
+        "qa/migrations-chain-test.py"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 16.691,
+      "passMarkers": 0,
+      "log": "qa/v330/baseline/migrations.log",
+      "logSha256": "e791453e419081fadc55bef644ff9d9b09980c9abcc8e1e996377ff9c67199da"
+    },
+    {
+      "name": "postgres-enterprise",
+      "command": [
+        "sh",
+        "supabase/test-enterprise.sh"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 19.541,
+      "passMarkers": 3,
+      "log": "qa/v330/baseline/postgres-enterprise.log",
+      "logSha256": "854a60ab2331109b2df8641227f40b8a215655ff593dda988fa4020d5640a96d"
+    },
+    {
+      "name": "postgres-personal",
+      "command": [
+        "sh",
+        "supabase/test-postgres.sh"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 11.108,
+      "passMarkers": 2,
+      "log": "qa/v330/baseline/postgres-personal.log",
+      "logSha256": "fffbe7c4c287aa11dbc7c4a8d84808987a5168092510e83f43f21d0836452f1f"
+    },
+    {
+      "name": "postgres-races",
+      "command": [
+        "python",
+        "qa/v323/postgres-hml-races.py"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 25.465,
+      "passMarkers": 16,
+      "log": "qa/v330/baseline/postgres-races.log",
+      "logSha256": "77267160ad4956e63bfcd098f74916b77db57e0d9967b47b620419f0042803f2"
+    }
+  ],
+  "passed": true
+}

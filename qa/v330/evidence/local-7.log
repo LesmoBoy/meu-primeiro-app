@@ -1,0 +1,26 @@
+PASS flag disabled refuses queries/cache operations before storage, network or SDK access
+PASS cache whitelists public fields and leaves personal/auth/company bytes intact
+PASS clearing the public cache never clears personal financial, profile or Auth storage
+PASS cache age uses storage time while preserving effective observation dates
+PASS malformed, oversized and future-clock cache reads do not erase stored data
+PASS invalid input, quota failure and older generation preserve the last valid public cache
+PASS structured cache beyond one MiB is rejected without replacing the previous page
+PASS same-origin static query filters city, term, active status and exact price order with pagination
+PASS fuel ordering never compares litres against cubic metres or hides missing prices
+PASS community-only prices affect ordering only after explicit activation and never replace an official observation
+PASS nearby lookup labels geography through real Geo and excludes unknown coordinates only in radius mode
+PASS invalid or unbounded searches fail before making requests
+PASS static source cannot escape the app scope or send credentials to another origin
+PASS response bytes are bounded before parsing and an oversized stream is cancelled
+PASS malformed response and rate limit preserve cache, return its age and never retry automatically
+PASS offline uses only the last bounded public page without network or financial changes
+PASS unlicensed source refuses publication instead of silently falling back to an old licensed cache
+PASS cancel and a newer query discard late responses before cache writes
+PASS profile or account context change rejects pending public responses without persisting location
+PASS timeout aborts a stalled request and uses a valid cache without scheduling retries
+PASS a fresh query never claims an offline copy was stored when quota or a newer cache prevents writing
+PASS public SDK connection disables persistence and retries and rounds only outbound query coordinates
+PASS remote pagination exposes only bounded fields and rejects a malformed envelope before updating cache
+PASS an offline remote page is explicitly a cached subset and does not apply its old network offset twice
+PASS the pinned SDK enforces response bounds and never persists Auth or retries an oversized public RPC
+FUEL_CLIENT_CACHE_REPORT {"passed":25,"failed":0,"physicalGPS":false,"productionOperations":0}

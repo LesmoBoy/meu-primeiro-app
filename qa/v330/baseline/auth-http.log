@@ -1,0 +1,21 @@
+
+> minha-rodagem-browser-tests@3.2.3 test:auth-http
+> node qa/v323/auth-http-hml.cjs
+
+PASS local-only-stack-and-providers-disabled
+PASS auth-user-rejects-missing-forged-and-expired-bearers
+PASS real-client-verifySession-uses-real-sdk-and-authoritative-http-user
+PASS cached-account-forgery-fails-closed
+PASS backup-rpc-cas-and-two-account-rls-over-http
+PASS rls-denies-cross-account-insert-update-delete-and-rpc-uid
+PASS anonymous-expired-and-forged-rest-requests-cannot-read-backup
+PASS two-concurrent-http-saves-have-exactly-one-cas-winner
+PASS business-http-company-isolation-and-four-cas-functions
+PASS expired-access-token-is-renewed-by-real-sdk-refresh-http
+PASS explicit-client-refresh-preserves-uid-and-hides-tokens
+PASS revoked-session-and-expired-refresh-cannot-authorize-backup
+PASS logout-revokes-local-session-and-preserves-second-device
+PASS account-switch-rejects-stale-uid-and-reads-only-new-account
+PASS profile-switch-while-http-user-waits-invalidates-verification
+PASS real-sync-profile-binding-upload-and-restore-over-authenticated-http
+{"suite":"v323-local-auth-http","passed":16,"failed":0,"residuals":[{"code":"STATELESS_ACCESS_JWT_AFTER_LOGOUT","authUserStatus":403,"restStatus":200,"accessJwtMayRemainUsableUntilExpiry":true,"sessionRefreshRevoked":true,"note":"GoTrue validates session_id; PostgREST validates signature/expiry and RLS, without consulting auth.sessions on each call."}],"googleOidcTested":false,"productionMutation":false}

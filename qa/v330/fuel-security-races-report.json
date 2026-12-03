@@ -1,0 +1,61 @@
+{
+  "classification": "local-real-PostgreSQL-coordinated-authorization-races-synthetic-only",
+  "productionChanged": false,
+  "physicalDevice": false,
+  "externalGoogleOIDC": false,
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "test": "missing configuration denies submit, denunciation and moderation without mutating history",
+      "passed": true
+    },
+    {
+      "test": "disabling community during the submit advisory wait denies the queued report",
+      "passed": true
+    },
+    {
+      "test": "disabling community while moderation waits denies publication and preserves revision",
+      "passed": true
+    },
+    {
+      "test": "revoking a moderator while its report lock waits denies publication",
+      "passed": true
+    },
+    {
+      "test": "disabling community during the denunciation advisory wait preserves the audit trail",
+      "passed": true
+    },
+    {
+      "test": "a future community observation is rejected before it can produce an unreadable public page",
+      "passed": true
+    },
+    {
+      "test": "equal-date conflicting official sources retain alternatives and sort after known prices",
+      "passed": true
+    },
+    {
+      "test": "manual municipality and address search accepts Portuguese diacritics without geocoding",
+      "passed": true
+    },
+    {
+      "test": "application roles cannot invoke the identity-redaction operation",
+      "passed": true
+    },
+    {
+      "test": "manual retention redacts only expired identities/reasons, preserves public history and is idempotent",
+      "passed": true
+    },
+    {
+      "test": "deleting a synthetic non-owner account unlinks identity without deleting reports or public observations",
+      "passed": true
+    }
+  ],
+  "image": "postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
+  "locksObservedBeforeRevocation": true,
+  "sourceSha256": {
+    "supabase/fuel.sql": "4295fa78735b8100574d04ac072987f04314a85487605f036bfc693721ad09fd",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "4295fa78735b8100574d04ac072987f04314a85487605f036bfc693721ad09fd",
+    "qa/v330/fuel-security-races-test.py": "88de030235651e7e6d1ee9765483d1cac3660e94fb4d28220f8bcf4e457905f1"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "classification": "automated-local-real-fuel-modules-with-synthetic-fetch-and-sdk-boundaries",
+  "passed": [
+    "flag disabled refuses queries/cache operations before storage, network or SDK access",
+    "cache whitelists public fields and leaves personal/auth/company bytes intact",
+    "clearing the public cache never clears personal financial, profile or Auth storage",
+    "cache age uses storage time while preserving effective observation dates",
+    "malformed, oversized and future-clock cache reads do not erase stored data",
+    "invalid input, quota failure and older generation preserve the last valid public cache",
+    "structured cache beyond one MiB is rejected without replacing the previous page",
+    "same-origin static query filters city, term, active status and exact price order with pagination",
+    "fuel ordering never compares litres against cubic metres or hides missing prices",
+    "community-only prices affect ordering only after explicit activation and never replace an official observation",
+    "nearby lookup labels geography through real Geo and excludes unknown coordinates only in radius mode",
+    "invalid or unbounded searches fail before making requests",
+    "static source cannot escape the app scope or send credentials to another origin",
+    "response bytes are bounded before parsing and an oversized stream is cancelled",
+    "malformed response and rate limit preserve cache, return its age and never retry automatically",
+    "offline uses only the last bounded public page without network or financial changes",
+    "unlicensed source refuses publication instead of silently falling back to an old licensed cache",
+    "cancel and a newer query discard late responses before cache writes",
+    "profile or account context change rejects pending public responses without persisting location",
+    "timeout aborts a stalled request and uses a valid cache without scheduling retries",
+    "a fresh query never claims an offline copy was stored when quota or a newer cache prevents writing",
+    "public SDK connection disables persistence and retries and rounds only outbound query coordinates",
+    "remote pagination exposes only bounded fields and rejects a malformed envelope before updating cache",
+    "an offline remote page is explicitly a cached subset and does not apply its old network offset twice",
+    "the pinned SDK enforces response bounds and never persists Auth or retries an oversized public RPC"
+  ],
+  "failed": [],
+  "physicalGPS": false,
+  "liveAuthentication": false,
+  "pinnedSDKBoundedFetchProbe": true,
+  "productionOperations": 0,
+  "executedTestSha256": "d4be45e959816e96162eb93706760b720f73680e398643635b4c731fde375c86",
+  "sourceSha256": {
+    "fuel-core.js": "1e7aa988e6ae23c9a4d20f656efe1f56c104bf7e320d10e1ee0003ebec53d476",
+    "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
+    "fuel-cache.js": "520ed31fe1559e6868e001cf9c38a043266e3f038790abafc06dad484ea6b39b",
+    "fuel-client.js": "8c8eeda86a1a6634017749e49c900f315b4e7ad90277d098397c1694188ae82c",
+    "vendor/supabase/supabase.js": "a867edbcfb029370aeec7223dd6180b560b621fbe3bc64c6584fb0369d1b7bce"
+  }
+}

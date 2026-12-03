@@ -1,0 +1,382 @@
+{
+  "classification": "local-real-GoTrue-PostgREST-SDK-HTTP-synthetic-Radar",
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "test": "real-GoTrue-verifies-synthetic-accounts-without-enabling-external-providers",
+      "passed": true
+    },
+    {
+      "test": "default-off-sources-return-an-empty-catalog-over-real-HTTP",
+      "passed": true
+    },
+    {
+      "test": "licensed-synthetic-catalog-is-public-exact-and-detached-from-user-identities",
+      "passed": true
+    },
+    {
+      "test": "anonymous-and-authenticated-clients-cannot-edit-official-data-or-read-private-reports",
+      "passed": true
+    },
+    {
+      "test": "old-five-table-anonymous-permissions-and-personal-RLS-remain-closed",
+      "passed": true
+    },
+    {
+      "test": "query-bounds-pagination-and-unit-safety-are-validated-by-server",
+      "passed": true
+    },
+    {
+      "test": "community-is-disabled-before-authentication-and-abuse-homologation",
+      "passed": true
+    },
+    {
+      "test": "community-UID-consent-range-and-unit-cannot-be-manipulated",
+      "passed": true
+    },
+    {
+      "test": "a-valid-report-stays-pending-with-private-UID-and-duplicate-request-is-409",
+      "passed": true
+    },
+    {
+      "test": "company-owner-role-does-not-grant-fuel-moderation",
+      "passed": true
+    },
+    {
+      "test": "private-moderator-can-publish-a-community-observation-without-overwriting-official-price",
+      "passed": true
+    },
+    {
+      "test": "report-denunciation-and-withdrawal-keep-history-and-the-official-observation",
+      "passed": true
+    },
+    {
+      "test": "hourly-account-rate-limit-is-a-real-HTTP429-and-preserves-previous-reports",
+      "passed": true
+    },
+    {
+      "test": "license-withdrawal-hides-catalog-over-HTTP-and-never-deletes-history",
+      "passed": true
+    }
+  ],
+  "http": [
+    {
+      "route": "/user",
+      "method": "GET",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/user",
+      "method": "GET",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/fuel_stations",
+      "method": "PATCH",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "route": "/fuel_data_sources",
+      "method": "PATCH",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "route": "/fuel_price_observations",
+      "method": "PATCH",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "route": "/price_reports?select=*",
+      "method": "GET",
+      "status": 404,
+      "code": "PGRST205"
+    },
+    {
+      "route": "/fuel_stations",
+      "method": "PATCH",
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "route": "/fuel_data_sources",
+      "method": "PATCH",
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "route": "/fuel_price_observations",
+      "method": "PATCH",
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "route": "/price_reports?select=*",
+      "method": "GET",
+      "status": 404,
+      "code": "PGRST205"
+    },
+    {
+      "route": "/fuel_stations",
+      "method": "PATCH",
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "route": "/fuel_data_sources",
+      "method": "PATCH",
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "route": "/fuel_price_observations",
+      "method": "PATCH",
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "route": "/price_reports?select=*",
+      "method": "GET",
+      "status": 404,
+      "code": "PGRST205"
+    },
+    {
+      "route": "/rodagem_sync?select=*",
+      "method": "GET",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "route": "/business_companies?select=*",
+      "method": "GET",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "route": "/business_members?select=*",
+      "method": "GET",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "route": "/business_entities?select=*",
+      "method": "GET",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "route": "/business_invites?select=*",
+      "method": "GET",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "route": "/rodagem_sync?select=*",
+      "method": "GET",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 400,
+      "code": "22023"
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 400,
+      "code": "22023"
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 400,
+      "code": "22023"
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 400,
+      "code": "22023"
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 400,
+      "code": "22023"
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 400,
+      "code": "22023"
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 400,
+      "code": "22023"
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 403,
+      "code": "28000"
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 400,
+      "code": "22023"
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 400,
+      "code": "22023"
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 400,
+      "code": "22023"
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 409,
+      "code": "PT409"
+    },
+    {
+      "route": "/rpc/business_create_company",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_moderate_report",
+      "method": "POST",
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "route": "/rpc/fuel_moderate_report",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_moderate_report",
+      "method": "POST",
+      "status": 409,
+      "code": "PT409"
+    },
+    {
+      "route": "/rpc/fuel_denounce_observation",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_moderate_report",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    },
+    {
+      "route": "/rpc/fuel_submit_report",
+      "method": "POST",
+      "status": 429,
+      "code": "PT429"
+    },
+    {
+      "route": "/rpc/fuel_search_stations",
+      "method": "POST",
+      "status": 200,
+      "code": null
+    }
+  ],
+  "externalGoogleOIDC": false,
+  "physicalDevice": false,
+  "productionChanged": false,
+  "realFinancialData": false,
+  "externalProvidersDisabled": true,
+  "images": {
+    "postgres": "postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
+    "auth": "supabase/gotrue:v2.199.0@sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f",
+    "rest": "postgrest/postgrest:v14.18@sha256:c7cd7e265a85b05248abf53f4473fcec7e327c282d0bd0cf60f1551996d09fcf",
+    "transport": "python:3.13-alpine@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e"
+  },
+  "sourceSha256": {
+    "supabase/fuel.sql": "7de760e458c0f416671da6df3c068f5bef633a1b2655337c65d58f661d84b66d",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "7de760e458c0f416671da6df3c068f5bef633a1b2655337c65d58f661d84b66d",
+    "cloud-client.js": "8a0c169af1d025389c1851034f288ae61c5fa751d257f02cbb29c22334f180bd",
+    "qa/v330/fuel-http-test.cjs": "a58e1c201e439ad945f0d53c29d5dfab3407e9311f57208b56c3860b3923523d"
+  }
+}

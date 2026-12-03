@@ -1,6 +1,6 @@
 {
   "name": "minha-rodagem-browser-tests",
-  "version": "3.2.3",
+  "version": "3.3.0",
   "private": true,
   "description": "Verificação do Minha Rodagem publicado em Chromium real, com dados isolados de teste.",
   "scripts": {
@@ -23,7 +23,11 @@
     "test:google-identity": "node qa/google-identity-browser.cjs",
     "test:google-identity-dom": "node qa/google-identity-dom.cjs",
     "test:dom": "node qa/dom-smoke.mjs",
-    "test:connection": "node qa/connection-test.mjs"
+    "test:connection": "node qa/connection-test.mjs",
+    "test:radar": "node qa/v330/run-local-tests.mjs",
+    "test:radar-browser": "node qa/v330/browser-radar.cjs",
+    "test:radar-db": "python qa/v330/fuel-postgres-test.py",
+    "test:radar-http": "node qa/v330/fuel-http-test.cjs"
   },
   "devDependencies": {
     "linkedom": "0.18.15",

@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.3.0 — candidata isolada, Radar desativado — 03/12/2026
+
+Base de desenvolvimento `acaa49dbf5577b5555bfd51cf63306dcdb075b18`, runtime validado da v3.2.3 `bd8f927eede3f03df396d8d23f541fb8cd309692`. Não publica nem substitui a homologação independente da v3.2.3.
+
+- Acrescenta módulos de normalização, preços exatos até seis casas, unidades L/M3, datas efetivas e proveniência. Cadastro sem preço ou coordenada permanece explícito.
+- Prepara importador CSV/JSON reproduzível, associação estrita por identificador/CNPJ, deduplicação, staging em lotes e publicação transacional; falhas preservam a última base válida. Nenhuma importação ou agenda remota foi ativada.
+- Prepara sexta migração isolada com RLS/FORCE RLS, grants mínimos, consulta geográfica paginada e três funções privadas SECURITY DEFINER justificadas para comunidade/moderação. Preserva byte a byte as cinco migrações anteriores e os modelos financeiros/empresariais.
+- Integra mapa/lista, filtros, pesquisa municipal/endereço no catálogo, localização pontual cancelável, fontes/datas e estados de erro/offline. Não inicia jornada ou grava percurso. Cache público limitado e independente das finanças; tiles fora do cache offline.
+- Implementa economia racional com consumo informado, distância adicional rodoviária e custos explícitos, sem duplicar combustível; comparador gasolina/etanol exige consumo real de ambos. Não usa distância em linha reta como desvio efetivo.
+- Oferece preenchimento assistido do formulário existente mediante confirmação do preço pago e quantidade. Nenhuma visualização, rota ou contribuição cria despesas automaticamente; históricos e backups pessoais não mudam.
+- Prepara contribuição voluntária, denúncia, deduplicação, limites, moderação e histórico com UID protegido, tudo desativado. Corrige revalidação após locks e retirada de observação apoiada por vários relatos, com testes de concorrência.
+- Corrige callbacks antigos de localização, conclusão flex desatualizada e aviso que poderia sugerir salvamento sem comprová-lo. Acrescenta testes de regressão locais, navegador, importador, PostgreSQL e HTTP autenticado.
+- Documenta cobertura agregada de Curitiba/RMC, restrições comerciais das fontes, critérios de desempenho, custos, riscos, expansão, roteiro físico e rollback não destrutivo.
+
+Sem novas dependências, branding, cobrança, provedores ou integração com aplicativos de corrida. Fontes ANP reais não são redistribuídas enquanto a autorização comercial estiver pendente. Testes físicos, OIDC externo e operação de produção não estão aprovados por esta candidata. Evidências atuais em [RESULTADOS](docs/v3.3.0/RESULTADOS.md).
+
 ## 3.2.3 — candidata para homologação — 27/11/2026
 
 Base: auditoria de 26/11/2026 e commit `8f4cae36367f667ca871bd2539891ad6d1a74599`. Desenvolvimento em branch dedicada; publicação e alterações sensíveis de produção dependem de autorização final.

@@ -1,0 +1,14 @@
+{
+  "version": "3.3.0",
+  "branch": "codex/radar-combustivel-v3.3.0",
+  "sourceBaseCommit": "acaa49dbf5577b5555bfd51cf63306dcdb075b18",
+  "validatedRuntimeCommit": "bd8f927eede3f03df396d8d23f541fb8cd309692",
+  "referenceCI": 45930835327,
+  "runtimeHashesMatched": 43,
+  "sqlFilesMatched": 3,
+  "productionMainObserved": "8f4cae36367f667ca871bd2539891ad6d1a74599",
+  "productionWritesAuthorized": false,
+  "paidServicesAuthorized": false,
+  "featureEnabledByDefault": false,
+  "communityEnabled": false
+}

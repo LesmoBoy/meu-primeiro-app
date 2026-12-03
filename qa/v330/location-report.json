@@ -1,0 +1,24 @@
+{
+  "classification": "local-simulated-device-location",
+  "passed": [
+    "creating the controller never requests location or starts continuous tracking",
+    "an explicit bounded request uses economic geolocation options and returns only one fix",
+    "denied permission rejects without even calling the position API",
+    "a prompt initial permission is allowed only after explicit request",
+    "cancel rejects and ignores a late browser callback",
+    "a newer request supersedes the old one and accepts only its own callback",
+    "a cancelled request cannot revoke a later successful location through a stale denied error",
+    "a denied error after disposal cannot notify revocation",
+    "removing permission to prompt cancels a pending request and clears prior consent use",
+    "revocation after a successful fix still notifies the UI without restarting GPS",
+    "poor accuracy invalid coordinates future and stale fixes are refused",
+    "stalled permission lookup is bounded by the same timeout and cannot make a late request",
+    "native denied error also notifies revocation when Permissions API is unavailable",
+    "disposing detaches permission monitoring and prevents any later request",
+    "synchronous geolocation failure and missing API return safe errors"
+  ],
+  "errors": [],
+  "physicalDevice": false,
+  "batteryMeasured": false,
+  "personalLocationStored": false
+}

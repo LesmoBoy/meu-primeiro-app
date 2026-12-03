@@ -5,6 +5,7 @@ on:
     branches:
       - 'codex/testes-navegador-*'
       - 'codex/desenvolvimento-v3.2.3'
+      - 'codex/radar-combustivel-v3.3.0'
   workflow_dispatch:
 
 permissions:
@@ -34,7 +35,7 @@ jobs:
       - name: Instalar Chromium e bibliotecas
         run: npx playwright install --with-deps chromium
       - name: Testar todas as suítes locais e regressões com dados fictícios
-        run: node qa/v323/run-local-tests.mjs
+        run: node qa/v330/run-local-tests.mjs
       - name: Ensaiar rollback local e cache sem publicar
         run: python qa/v323/rollback-dry-run.py
       - name: Testar os fluxos principais com dados fictícios
@@ -58,12 +59,15 @@ jobs:
       - name: Testar regressões da candidata 3.2.3 no Chromium
         if: always() && env.BUSINESS_ONLY != 'true' && env.VISUAL_ONLY != 'true'
         run: node qa/v323/browser-regressions.cjs
+      - name: Testar Radar isolado no Chromium
+        if: always()
+        run: node qa/v330/browser-radar.cjs
       - name: Registrar capturas disponíveis
         if: always()
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          for (const directory of ['qa','qa/v323']) {
+          for (const directory of ['qa','qa/v323','qa/v330']) {
             for (const name of fs.readdirSync(directory).filter(name => name.endsWith('.png'))) {
               console.log(directory + '/' + name + ': ' + fs.statSync(directory + '/' + name).size + ' bytes; ver artefato');
             }
@@ -85,6 +89,10 @@ jobs:
             qa/v323/*-report.json
             qa/v323/evidence/local-*.log
             qa/v323/browser-*.png
+            qa/v330/*-report.json
+            qa/v330/local-summary.json
+            qa/v330/evidence/*.log
+            qa/v330/*.png
             qa/*.png
           if-no-files-found: warn
           retention-days: 3
@@ -104,6 +112,10 @@ jobs:
         run: python qa/migrations-chain-test.py
       - name: Regressões de concorrência e tamanho JSONB
         run: python qa/v323/postgres-hml-races.py && python qa/v323/backup-budget-postgres.py
+      - name: Testar schema, importação e moderação isolados do Radar
+        run: python qa/v330/fuel-postgres-test.py
+      - name: Provar o SQL preparado pelo importador e corridas de autorização do Radar
+        run: python qa/v330/import-sql-test.py && python qa/v330/fuel-security-races-test.py
       - name: Guardar evidências PostgreSQL
         if: always()
         uses: actions/upload-artifact@v4
@@ -112,6 +124,9 @@ jobs:
           path: |
             qa/postgres-*-ci.log
             qa/migrations-chain-report.json
+            qa/v330/fuel-postgres-report.json
+            qa/v330/*-report.json
+            qa/v330/backend/*.log
           retention-days: 3
 
   authenticated-http:
@@ -129,10 +144,14 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Homologar HTTP autenticado local sem provedores externos
         run: node qa/v323/auth-http-hml.cjs
+      - name: Homologar consulta e contribuições do Radar em HTTP local real
+        run: node qa/v330/fuel-http-test.cjs
       - name: Guardar evidência sanitizada
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: minha-rodagem-auth-http
-          path: qa/v323/auth-http-report.json
+          path: |
+            qa/v323/auth-http-report.json
+            qa/v330/fuel-http-report.json
           retention-days: 3

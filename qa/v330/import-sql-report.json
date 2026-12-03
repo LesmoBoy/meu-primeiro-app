@@ -1,0 +1,21 @@
+{
+  "classification": "local-real-PostgreSQL-generated-offline-import-SQL-with-synthetic-fixtures",
+  "passed": [
+    "real CLI-generated SQL executes with exact CNPJ, escaped text, six decimal places and effective date",
+    "replaying the generated two-run SQL artifact preserves all imported rows, timestamps and runs",
+    "prepared import never activates licensing, public source exposure or community",
+    "an interrupted generated observation batch rolls back both runs and preserves the last valid catalog"
+  ],
+  "failed": 0,
+  "network": "none",
+  "productionMutation": false,
+  "realFinancialData": false,
+  "realANPDataRedistributed": false,
+  "remoteSchedulesEnabled": false,
+  "image": "postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
+  "sourceSha256": {
+    "tools/fuel_import.py": "3b5b2a26ad2b12e7a35e8ee9a6e20fad8853290f8e565b02439bafb8b90672d2",
+    "supabase/fuel.sql": "d838be603bccd6ca549873dcf14a462fe6f50ae6b5c36d9475b45b0dc51846ab",
+    "qa/v330/import-sql-test.py": "5e1c96919f216dc99a9f7d1206c7ceeae412e20dd06cb6db7c7021770d1e17be"
+  }
+}
