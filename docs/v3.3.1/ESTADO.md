@@ -1,5 +1,7 @@
 # v3.3.1 — implementação em andamento
 
+**Estado atual:** o primeiro bloco foi validado no CI47167442998. FIN-03 corrigido e verificado neste escopo; PRIV-01 e AUD-01 parcialmente corrigidos. Detalhes e evidências em [VALIDACAO-BLOCO-1.md](VALIDACAO-BLOCO-1.md). As seções abaixo preservam o registro cronológico anterior ao CI; não substituem esse resultado.
+
 Branch isolada `codex/security-compliance-v3.3.1`, baseada na entrega v3.3.0 `b97ff9a3f8b5e52727b52e4dcd0200f3f8f57eac`. A branch remota v3.3.0 foi conferida antes da criação. As candidatas anteriores e a prévia privada permanecem independentes. Não houve publicação, alteração de banco remoto ou ativação de serviços.
 
 ## Baseline e rastreabilidade
