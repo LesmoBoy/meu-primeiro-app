@@ -1,0 +1,28 @@
+PASS disabled flags reject before mounting UI, accessing Auth or changing stored data
+PASS choosing a station provides literal advisory text and preserves every financial draft and byte
+PASS handoff rejects mismatched station, incompatible fuels and GNV without litre conversion
+PASS actual paid price and quantity are mandatory and invalid entries never open confirmation
+PASS confirmation cancellation leaves the old form, paid input and storage unchanged
+PASS six-decimal price and three-decimal quantity round half up only at the final cent
+PASS an unrelated change event never claims that a merely prefilled refuel was saved
+PASS a newer form edit while confirmation waits prevents replacement of that draft
+PASS editing paid parameters or selecting another station invalidates the old confirmation
+PASS a financial write in another tab cancels handoff confirmation without overwriting the winner
+PASS profile, device and account context changes clear only the transient handoff
+PASS handoff only populates the original form and its ordinary save creates exactly one compatible record
+PASS dispensing a suggestion changes no financial fields and never sends a price
+PASS community remains disabled before Auth despite the Radar itself being enabled
+PASS community accepts only explicitly consented price fields and refuses identity or financial payloads
+PASS community verifies the account and forwards only the bounded server RPC contract
+PASS missing or rejected server session cannot reach the price report RPC
+PASS a pending contribution blocks duplicate client requests and releases the guard after failure
+PASS a profile switch during verified Auth cannot submit a report for the stale profile
+PASS a rejected account-switch RPC returns no receipt and preserves local history
+PASS denunciation requires consent and a brief reason and cannot carry personal metadata
+PASS the SQL report receipt is accepted without inventing identity or an unavailable revision
+PASS missing or malformed report receipts never become a fabricated successful contribution
+PASS a missing or false denunciation receipt is not silently presented as received
+PASS real cloud wrapper opens only the two enabled fuel RPCs and overwrites caller-supplied UID
+PASS real cloud community path verifies identity, sanitizes the receipt and preserves public error codes
+PASS real cloud session and profile guards reject stale fuel RPC responses after A-B-A or profile switch
+FUEL_HANDOFF_COMMUNITY_REPORT {"passed":27,"failed":0,"liveAuthentication":false,"productionOperations":0}

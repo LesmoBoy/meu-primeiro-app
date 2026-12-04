@@ -1,0 +1,22 @@
+{
+  "finding": "PRIV-01",
+  "classification": "local-real-cache-module-with-simulated-DOM-storage-synthetic-data",
+  "passed": [
+    "exclusive clear works with the feature off and preserves protected keys",
+    "opt out removes the existing page and blocks further reads/writes",
+    "explicit strict expiry removes only the expired public page",
+    "legacy stale-cache choice stays explicit and labelled expired",
+    "invalid preferences fail closed and cannot be silently coerced",
+    "settings controls perform real selective cleanup even when the Radar is off",
+    "saving disabled offline preference from Settings is effective"
+  ],
+  "failed": 0,
+  "sourceSha256": {
+    "fuel-cache.js": "115c1e70b57aae194d831d123b61ddd290aa0c16e4c4fda5fa9fd5b148c212dd",
+    "qa/v331/privacy-test.mjs": "2fcc52883248e1f4efd173df45982ae81a1f70ad880fc9303c4357efc6782b93"
+  },
+  "physicalDevice": false,
+  "browserExecuted": false,
+  "crossTabVerified": false,
+  "productionChanged": false
+}

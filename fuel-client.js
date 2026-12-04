@@ -109,7 +109,7 @@
    const dataset=root.RodagemFuelCache.validate(value),selected=select(dataset,q,cfg().provider==='static');
    const page=cfg().provider==='supabase'?pagination(value.pagination,q):selected.pagination;
    let cacheNotice=null,cacheStoredAt=null;
-   try{const storedAt=Date.now();if(root.RodagemFuelCache.write(dataset,{now:storedAt}))cacheStoredAt=storedAt;else cacheNotice='CACHE_NEWER';}
+   try{const storedAt=Date.now();if(root.RodagemFuelCache.write(dataset,{now:storedAt}))cacheStoredAt=storedAt;else cacheNotice=root.RodagemFuelCache.privacy?.().offlineEnabled===false?'CACHE_DISABLED':'CACHE_NEWER';}
    catch(error){cacheNotice=error.code||'CACHE_STORAGE';}
    check();
    return{...selected,pagination:page,

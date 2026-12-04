@@ -1,0 +1,36 @@
+{
+  "classification": "automated-local-offline-importer-with-synthetic-fixtures",
+  "passed": [
+    "valid registry and CSV preserve CNPJ, official ID, exact decimal price and effective date",
+    "six effective decimal places are exact and nonrepresentable values fail without rounding",
+    "semicolon, BOM, accents, quoted separators and multiline fields are interpreted safely",
+    "encoding must be explicit and malformed UTF-8 is never silently replaced",
+    "identical rows deduplicate while divergent registry entries fail closed",
+    "price association requires exact CNPJ and matching municipality/UF",
+    "liquids and GNV retain independent compatible units",
+    "missing coordinates stay null, unsupported SRID is explicit and invalid geometry is rejected",
+    "partial API pages, truncated CSV, unmatched quotes and wrong delimiters cannot publish",
+    "older observations append without replacing newer history and same-day price conflicts stop",
+    "missing new registry entries/coordinates do not erase prior valid history or provenance",
+    "invalid/future effective dates and timezone-free import times are refused",
+    "unchanged inputs skip work and malformed updates preserve the last valid JSON byte-for-byte",
+    "interruption before the JSON commit marker retains the valid base and recovers on retry",
+    "output and SQL artifacts cannot overwrite an input or one another",
+    "admin-only SQL preparation uses two deterministic runs, escaped literals and idempotent batches without activation",
+    "more than five hundred records are staged as bounded registry and price batches",
+    "historical artifacts cannot forward arbitrary identity fields or invalid Unicode into public data",
+    "concurrent import attempts cannot interleave the output commit",
+    "file-count and total-byte limits reject excessive input sets while preserving the last valid output",
+    "the real JavaScript core accepts the import artifact without losing price precision or provenance"
+  ],
+  "failures": [],
+  "networkRequests": 0,
+  "databaseConnections": 0,
+  "productionMutation": false,
+  "realFinancialData": false,
+  "sqlArtifactExecutedByThisSuite": false,
+  "sourcesSha256": {
+    "tools/fuel_import.py": "811f69bd52f3d7d7fc9b23ae3f917fcd1c500d64ef1d9fe783b492fa3501f750",
+    "qa/v330/importer-test.py": "54b8f5b35339e9c1fa6ce7fa332ac2ed7bfb651a7d1a9c54392cb1011574709c"
+  }
+}

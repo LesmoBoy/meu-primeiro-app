@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "scope": "CI validation of first FIN-03/PRIV-01 block; not complete v3.3.1 release",
+  "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4",
+  "ciRun": 47167442998,
+  "ciURL": "https://github.com/LesmoBoy/meu-primeiro-app/actions/runs/47167442998",
+  "sourceSha256": {
+    "index.html": "c19aefb1bc60ced4330db6d5c3039f2cd857bffd447d3703bf5dc7c920aa64c9",
+    "fuel.css": "cafe0d26627b1a5cb7455f47951a7911ea63af339136f84afc3b98a08d6fd4e2",
+    "fuel-config.js": "7e4ba06589b42fa868cc53be3519b001a9bee625b77af92d6b92d1e54bcdc03f",
+    "fuel-core.js": "1e7aa988e6ae23c9a4d20f656efe1f56c104bf7e320d10e1ee0003ebec53d476",
+    "fuel-economy.js": "da2e6842c3a7bdf47b2dbc6f5644a247b898081c9bcee18c75c537273b893f8a",
+    "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
+    "fuel-cache.js": "115c1e70b57aae194d831d123b61ddd290aa0c16e4c4fda5fa9fd5b148c212dd",
+    "fuel-client.js": "c8e611e990a13555905d4e39a2ec01915d428820955d3d5dd24146054443fd6a",
+    "fuel-location.js": "5e039e7b7850240a9dca76a46e8527e6d444fdce97141e34d20cdcbdd5e0bf26",
+    "fuel-community.js": "6ef5075b86311f5935d0b976e53061714dd5045055907bb88054420609427b96",
+    "fuel-refuel.js": "7ef496cca214602e9e4e73e974fd785f36a69ca79a4bad7091ea430902112325",
+    "fuel-ui.js": "5c146dc1869faf54049e7988f001b14c72fc0e8102a19cd8a5e43de59f6caa7e",
+    "privacidade.html": "3950b9279ae19482a1c3d496c3729c0540cc9067ffc87ce60352eedd72038c66",
+    "exclusao-dados.html": "f6e2e59e57b7a826373f9820eefddca3a60954a6085ffd30847fd67eeadd50fb",
+    "transport-art.css": "728b136a7fef8ee0fcf997e96f6ac560ba744cb13c093467f97a4b4e3e69c5db",
+    "assets/transportes.webp": "e42e0fa94d885e23e37dd86d8b241897d60fd4f425b03f7599bce0b9e00d073f",
+    "styles.css": "a1cf98f3464ba3e3cea1f6c669ef3a78243cfa40c1a5ae1c0559130777df02de",
+    "enhancements.css": "2bc64d8cd92f42db46b28e80a45644f5094851276d546bd1e01546edb60b1f53",
+    "profiles.css": "3a94861ff1fae80271db3885c7908dabf1e2b8a61577fd0eccc4af32eb1e1bfb",
+    "business-core.js": "459c295e72090dc157a3bcd3566875a6bc2a89eb01828cc1986653158c8c8b70",
+    "business-client.js": "b213c965d4f55cbee2147de76a2350b901641ef0216840d939715e18eac785f7",
+    "business-ui.js": "96522bde47de2f6ab2b0ad08cdacb4fa37b585aa372b4f42a31c8225282ffaf9",
+    "business.css": "3551149f0a700f0c31c943b557109468899b25bd1b688e28f4df1d3e4caa49f8",
+    "billing-config.js": "ca7746910103a4f43a7b044faab212e60a23feaca6871bb9812d2ec59aeade8c",
+    "billing.js": "84ad7b98e1534dcf233bf78cf9adbb6726b3b93d85d6665e68751d7167605492",
+    "fleet.css": "b9dca2183b0bd45f71be67c17ea2adee91e547a2b4ce8c47fc538d651c23e743",
+    "cloud.css": "53e6cbc84f867615ec73cc86866fd340be0ef88d3f246033b3796676f45af479",
+    "cloud-config.js": "7878a784cd5ff0122f706713ddc7c79e71d30e7dcdba6ba2179940efb6ef1314",
+    "google-identity.js": "3509c36284b184bc06fd792685ee5877b52c19030816fbf04c2f88f85b6979e7",
+    "cloud-client.js": "8a0c169af1d025389c1851034f288ae61c5fa751d257f02cbb29c22334f180bd",
+    "cloud-sync.js": "254864867ad9fb07ff763bc7b33f3822dab086d16925bf135896647085be15f3",
+    "backup-budget.js": "010f7617030478dc9946e750803761753ff6db147171af24b7032d1599bfae54",
+    "session-diagnostics.js": "46bcf56880ffcab0d62844c45de91e002b75a66f89ed85321287db1bcd7d2f80",
+    "vendor/supabase/supabase.js": "a867edbcfb029370aeec7223dd6180b560b621fbe3bc64c6584fb0369d1b7bce",
+    "vehicle-catalog.js": "0a06b04524c9c60226fcefd83b54608cdb38ed7bf8e080d895bde2f255803ce6",
+    "profiles-core.js": "886514169889df2bf090aa0f07cb747ea02768d68d3bd364168701d07bbc5e66",
+    "device-data.js": "68dded06363b64c7a4b30be6efae80eebe5f7a59cb44554d903a53599022914c",
+    "app.js": "922b4511fc7835c1ce1f5acc37bffba44f84b99cdc07072a7871ede35d1f684b",
+    "gps-core.js": "e2651907be91a409f438e46a893345ad228bf68bf523b5d5d8b847c8a13015a6",
+    "tracking.js": "a1ba75091376f52f5015f1c8cacc361dc25238a1defc249c58bd9de60af3a9fa",
+    "experience.js": "f3b23ec1c1032cb9b24fd46a0203fed1d08d87de322ab1aaf6d4a0f4a4a52223",
+    "profiles-ui.js": "5b0285d77cbc891e0423889b832cbfc560fb92bac1b0699ec47c79119efc5e86",
+    "interactions.js": "fedb140f66615f2f13ac8a45170ac1317443477acc4f270ccaa2be79fed02710",
+    "vendor/leaflet/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
+    "vendor/leaflet/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
+    "assets/inicio.svg": "8106f7c1311d6a9e73ce16122eb7c783f02d7a2d6df546c85ab6e3e27a79b4b5",
+    "assets/fechamento.svg": "434f3c0c8cd0306dd230ec2f445df4386c7672508da10ac71a8ae141fa9df980",
+    "assets/consumo.svg": "368a4b55e839988161a68bb9e0f8e586d94ccc7fd2892383d8764006ffd57900",
+    "assets/historico.svg": "a4218a1c21975b8ed2f768a321726a0cf3bfd531fe76ed212b8667ac4d231de3",
+    "assets/ajustes.svg": "8f8abc3bfb2452fc145bdb74ef9e674424b4181d51b3ee630ebe143f9042725a",
+    "manifest.webmanifest": "d87ef7ff7d581cbcd46595bf226207a52ba5c3a457bd07a3452e9c4a3e3a8faf",
+    "icon-192.png": "995722525a7fc8ea3e11161e9e4565c6851b92fd4474df8e8df4895d2c4466fc",
+    "icon-512.png": "0d51aae07e12e9fb6ab15dbaa649527d7441928cd6eeed3a361b93e1303ad168",
+    "sw.js": "16d5a281420797caa145541c8cfc4d2bf401612c765db291fa36d4748a4f1a5d",
+    "supabase/fuel.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526"
+  },
+  "reports": [
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/report.json",
+      "sha256": "a5c302846e4c9dbdf7af6e5fa2f59d0891383b9acdbb030946097439388dfa75",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "report.json",
+      "classification": "see report and executing workflow step",
+      "passed": 13,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/gps-report.json",
+      "sha256": "72c319bfffcf2c98193a6e8506688750bd20fa7db833b70f9996a36a6c0f9108",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "gps-report.json",
+      "classification": "see report and executing workflow step",
+      "passed": 13,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/profiles-report.json",
+      "sha256": "3e3bdb416e33654bff81c99d275d75f460c7542dde6b737bc8b3901e955b4a0d",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "profiles-report.json",
+      "classification": "see report and executing workflow step",
+      "passed": 12,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/fleet-report.json",
+      "sha256": "4ccd82dc871ef62fb495dd14603f17c601636e06aca2f7f77db26154968ea16a",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "fleet-report.json",
+      "classification": "see report and executing workflow step",
+      "passed": 14,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/business-report.json",
+      "sha256": "2a105611c0459b93323db7949afba42ac7e2d3891faccf856850cb1bb2ea1624",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "business-report.json",
+      "classification": "see report and executing workflow step",
+      "passed": 20,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/google-identity-report.json",
+      "sha256": "43d4be9217df2d2082b0d0d8efc6e320fe60d1ab81eee033f35a344095802d06",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "google-identity-report.json",
+      "classification": "see report and executing workflow step",
+      "passed": 15,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v323/browser-report.json",
+      "sha256": "f8d14b824a03ed783cd6c5bf1275dd56840baa8dfad69069f3326acade9eb1bf",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v323/browser-report.json",
+      "classification": "real-Chromium-with-synthetic-data-and-mocked-cloud-adapter",
+      "passed": 9,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v330/core-report.json",
+      "sha256": "0a178149ac2068986ade9d4a504f1abf534eb63554cfc505a6679bdc97b62402",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v330/core-report.json",
+      "classification": "local-pure-JavaScript-synthetic-data",
+      "passed": 26,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v330/economy-report.json",
+      "sha256": "21e593a8c8140b042c507a866946d3a424905ebe447a3d7579cab4cf4fa15652",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v330/economy-report.json",
+      "classification": "local-pure-rational-money-estimates-synthetic-data",
+      "passed": 25,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v330/geo-report.json",
+      "sha256": "c7ec41bc9f825e73e6499f84628bb67a4dbddc53cd5704d8e6807598c1ff8168",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v330/geo-report.json",
+      "classification": "automated-local-pure-geography-and-disabled-routing-contract",
+      "passed": 16,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v330/location-report.json",
+      "sha256": "7920df48bf38b2430c4f67bb5c9c37e7ccfc9580f0de9ea7b1225724c47fa536",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v330/location-report.json",
+      "classification": "local-simulated-device-location",
+      "passed": 15,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v330/ui-report.json",
+      "sha256": "286f3a50e87bfab56c8fd1e77058636e4ef85aae82cabd5fc2f5af4185c25056",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v330/ui-report.json",
+      "classification": "local-simulated-DOM-and-client-device-boundaries",
+      "passed": 32,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v330/client-cache-report.json",
+      "sha256": "0a652c12c13ec66dff1d80c1014901e0c0e833d834791813f3d305ae4901581d",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v330/client-cache-report.json",
+      "classification": "automated-local-real-fuel-modules-with-synthetic-fetch-and-sdk-boundaries",
+      "passed": 26,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v330/handoff-community-report.json",
+      "sha256": "707a96a1fd56eb9f38572bcef151e24ff12929bc2db3aca754fed41119d7d55e",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v330/handoff-community-report.json",
+      "classification": "local-real-app-and-fuel-handoff-modules-with-simulated-DOM-and-public-Auth-boundary",
+      "passed": 27,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v330/importer-report.json",
+      "sha256": "d15d4aae1e07424b668cd48ba779a34e54092dd92fa705dc1275849fdd6615e7",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v330/importer-report.json",
+      "classification": "automated-local-offline-importer-with-synthetic-fixtures",
+      "passed": 21,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v330/browser-report.json",
+      "sha256": "2317edf6bfedb289a532f75c976ce7875e133db46d3fe719b430fbdb5050024d",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v330/browser-report.json",
+      "classification": "real-Chromium-synthetic-catalog-with-real-Radar-modules",
+      "passed": 41,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v331/fin03-report.json",
+      "sha256": "efc7014105e5c0f4408955f5e1854dc9cdfcc0423f410b17d952342d6f25ce33",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v331/fin03-report.json",
+      "classification": "automated-local-pure-engine-synthetic-only",
+      "passed": 7,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-chromium/v331/privacy-report.json",
+      "sha256": "e37175245db769385a4b793ddb627a1efb5daa7cd789cabc8cdfa78c130ceda5",
+      "artifact": "minha-rodagem-chromium",
+      "artifactPath": "v331/privacy-report.json",
+      "classification": "local-real-cache-module-with-simulated-DOM-storage-synthetic-data",
+      "passed": 7,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-postgres/v330/fuel-postgres-report.json",
+      "sha256": "9eff70fa0c3e9976e983474753e9acc553c86fb69a4e28acf89a810daf76b0ec",
+      "artifact": "minha-rodagem-postgres",
+      "artifactPath": "v330/fuel-postgres-report.json",
+      "classification": "local-real-PostgreSQL17-synthetic-Radar-isolation-and-load",
+      "passed": 28,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-postgres/v330/fuel-security-races-report.json",
+      "sha256": "2c4b8ccd5d9b09849dbb57c4118939e2966584eda3a43abd304a7677291f56d5",
+      "artifact": "minha-rodagem-postgres",
+      "artifactPath": "v330/fuel-security-races-report.json",
+      "classification": "local-real-PostgreSQL-coordinated-authorization-races-synthetic-only",
+      "passed": 14,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-postgres/v330/import-sql-report.json",
+      "sha256": "c0325d905f78f24e72aa36d2b7a1c16b1dcda25bdcd814c3b514e9f6bde8b0fd",
+      "artifact": "minha-rodagem-postgres",
+      "artifactPath": "v330/import-sql-report.json",
+      "classification": "local-real-PostgreSQL-generated-offline-import-SQL-with-synthetic-fixtures",
+      "passed": 4,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-auth-http/v330/fuel-http-report.json",
+      "sha256": "cf611eee43a5b46ac555c286160ff8f984a9ef1f480aad14fadb5f01119d9741",
+      "artifact": "minha-rodagem-auth-http",
+      "artifactPath": "v330/fuel-http-report.json",
+      "classification": "local-real-GoTrue-PostgREST-SDK-HTTP-synthetic-Radar",
+      "passed": 14,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    },
+    {
+      "path": "qa/v331/ci/47167442998/minha-rodagem-auth-http/v323/auth-http-report.json",
+      "sha256": "2c8330614ed3c361af9a1025efd2186dd0a739b355491dd1531c8b55901cd530",
+      "artifact": "minha-rodagem-auth-http",
+      "artifactPath": "v323/auth-http-report.json",
+      "classification": "automated-local-real-auth-rest-http-with-synthetic-identities",
+      "passed": 16,
+      "ciRun": 47167442998,
+      "codeCommit": "67dba8c87029341b434b6a5813e8f87b9fe0f2f4"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15756836701,
+      "name": "minha-rodagem-chromium",
+      "digest": "sha256:4ca29d362a553661af45ea0633aa8f2c32a678bc3c4e69dbfa1dbf59dcb1807f",
+      "verified": true
+    },
+    {
+      "id": 15756386841,
+      "name": "minha-rodagem-auth-http",
+      "digest": "sha256:b6d18491560d82ad6b99a4ac7d4665c82df283675170b589e07c6a4dff3cbd5e",
+      "verified": true
+    },
+    {
+      "id": 15755348861,
+      "name": "minha-rodagem-postgres",
+      "digest": "sha256:9ff5d60197c8758e1f6b6bbc74d16743bf86ade6309a31f8fa3f962a40606ce6",
+      "verified": true
+    }
+  ],
+  "jobs": [
+    {
+      "name": "PostgreSQL 17 · sincronização, empresas e cobrança isolada",
+      "conclusion": "success"
+    },
+    {
+      "name": "Chromium · celular, desktop e offline",
+      "conclusion": "success"
+    },
+    {
+      "name": "Auth e PostgREST reais · contas sintéticas e rede isolada",
+      "conclusion": "success"
+    }
+  ],
+  "commercialApproval": false,
+  "fullV331Approval": false,
+  "physicalTestsExecuted": false,
+  "externalOIDCExecuted": false,
+  "productionChanged": false
+}
