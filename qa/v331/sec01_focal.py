@@ -90,13 +90,23 @@ def closure(sql):
 
     catalog_sql = (ROOT/'qa/v331/sec01-catalog.sql').read_text()
     baseline = json.loads(sql(catalog_sql))
+    for row in baseline['relations']:
+        if row['name'].startswith('fuel_private.') and row['role'] in ('anon','authenticated','rodagem_fuel_rpc'):
+            assert not any(row['effective'].values()), row
     history = snapshot()
+    gate = sql("select to_jsonb(s)-'community_enabled' from fuel_private.settings s")
+
     for name in ('rodagem_sync','business_companies','fuel_stations','fuel_price_observations'):
         assert history['public.'+name]['count'] > 0
     for name in ('price_reports','report_events','denunciations'):
         assert history['fuel_private.'+name]['count'] > 0
     sql((DOC/'rollback-sec01.sql').read_text())
     assert sql('select community_enabled from fuel_private.settings where singleton') == 'f'
+    assert sql("select to_jsonb(s)-'community_enabled' from fuel_private.settings s") == gate
+    assert sql(f"""begin; set local role authenticated; set local request.jwt.claim.sub='{author}';
+        select count(*) from public.business_companies;
+        select public.rodagem_save_snapshot('{author}',1,payload) is not null
+        from public.rodagem_sync where user_id='{author}'; rollback;""").splitlines() == ['1','t']
     closed = json.loads(sql(catalog_sql))
     for key in baseline.keys() - {'functions'}:
         assert closed[key] == baseline[key], key

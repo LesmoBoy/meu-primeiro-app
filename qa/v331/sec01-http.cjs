@@ -24,11 +24,26 @@ module.exports = async function verifyBoundary({sql, request, fixture, uuid, che
   const original = history();
   await check('schema selection and effective access for each synthetic identity', async () => {
     for (const [label, account] of accounts) {
-      const reply = await request('GET','/settings?select=singleton',undefined,account?.session,
-        {'Accept-Profile':'fuel_private'});
-      const expected = exposed ? '42501' : 'PGRST106';
-      requireTrue(reply.data.code === expected, 'SCHEMA_DENIAL_' + label);
-      events.push({label,operation:'private-settings',status:reply.status,code:reply.data.code});
+      const privateTables = ['settings','import_runs','station_stage','observation_stage',
+        'moderators','price_reports','report_events','denunciations'];
+      for (const table of privateTables) {
+        const reply = await request('GET','/'+table+'?limit=0',undefined,account?.session,
+          {'Accept-Profile':'fuel_private'});
+        const expected = exposed ? '42501' : 'PGRST106';
+        requireTrue(reply.data.code === expected, 'SCHEMA_DENIAL_' + label + '_' + table);
+        events.push({label,operation:'read-private-table',table,status:reply.status,code:reply.data.code});
+      }
+      // PostgREST uses one database role for all signed-in business identities.
+      // Check actual catalog authorization without executing administrative writers.
+      const dbRole = account ? 'authenticated' : 'anon';
+      const functions = JSON.parse(sql(`select jsonb_object_agg(proname,
+        has_function_privilege('${dbRole}',oid,'execute')) from pg_proc
+        where pronamespace='fuel_private'::regnamespace`));
+      const expectedFunctions=['begin_import','stage_import_batch','finalize_import',
+        'redact_expired_identities','submit_report','denounce_report','moderate_report'].sort();
+      requireTrue(JSON.stringify(Object.keys(functions).sort())===JSON.stringify(expectedFunctions)
+        && Object.values(functions).every(allowed=>allowed===false),'PRIVATE_FUNCTION_ACL_' + label);
+      events.push({label,operation:'effective-function-execute',dbRole,functions});
       if (['common','owner','manager','finance','driver'].includes(label)) {
         const result = await request('POST','/rpc/fuel_moderate_report',{
           expected_user_id:account.id,p_report_id:reportId,p_expected_revision:1,

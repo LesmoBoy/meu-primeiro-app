@@ -76,6 +76,8 @@ jobs:
             }
           }
           NODE
+      - name: Vincular relatórios produzidos pelo job ao checkout
+        run: python qa/v331/sec01_receipt.py
       - name: Guardar relatório e capturas
         if: always()
         uses: actions/upload-artifact@v4
@@ -97,6 +99,7 @@ jobs:
             qa/v330/evidence/*.log
             qa/v330/*.png
             qa/v331/*-report.json
+            qa/v331/receipt-chromium.json
             qa/*.png
           if-no-files-found: warn
           retention-days: 3
@@ -126,6 +129,8 @@ jobs:
         run: python qa/v330/import-sql-test.py && python qa/v330/fuel-security-races-test.py
       - name: Diagnosticar privilégios privados SEC-01 em banco descartável
         run: python qa/v331/sec01-preflight.py
+      - name: Vincular relatórios produzidos pelo job ao checkout
+        run: python qa/v331/sec01_receipt.py
       - name: Guardar evidências PostgreSQL
         if: always()
         uses: actions/upload-artifact@v4
@@ -136,6 +141,7 @@ jobs:
             qa/migrations-chain-report.json
             qa/v330/fuel-postgres-report.json
             qa/v331/sec01-preflight-report.json
+            qa/v331/receipt-postgres.json
             qa/v330/*-report.json
             qa/v330/backend/*.log
           retention-days: 3
@@ -161,6 +167,8 @@ jobs:
         run: node qa/v330/fuel-http-test.cjs
       - name: Repetir a matriz em PostgREST descartável com dois schemas
         run: node qa/v330/fuel-http-test.cjs --sec01-private-profile
+      - name: Vincular relatórios produzidos pelo job ao checkout
+        run: python qa/v331/sec01_receipt.py
       - name: Guardar evidência sanitizada
         if: always()
         uses: actions/upload-artifact@v4
@@ -170,4 +178,5 @@ jobs:
             qa/v323/auth-http-report.json
             qa/v330/fuel-http-report.json
             qa/v331/sec01-private-http-report.json
+            qa/v331/receipt-authenticated-http.json
           retention-days: 3
