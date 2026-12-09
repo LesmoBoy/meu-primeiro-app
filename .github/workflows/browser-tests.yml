@@ -161,6 +161,25 @@ jobs:
           node-version: '24'
       - name: Instalar dependências fixas
         run: npm ci --no-audit --no-fund
+      - name: Disponibilizar imagens fixadas da rede isolada
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          import re
+          import subprocess
+          import time
+          harness = Path('qa/v323/auth-http-hml.cjs').read_text()
+          images = re.findall(r"'([^'\s]+@sha256:[0-9a-f]{64})'", harness)
+          assert len(images) == len(set(images)) == 4
+          for image in images:
+              for attempt in range(3):
+                  if subprocess.run(['docker', 'pull', image]).returncode == 0:
+                      break
+                  if attempt == 2:
+                      raise SystemExit('Image unavailable: ' + image.split('@')[0])
+                  time.sleep(3 * (attempt + 1))
+          PYTHON
       - name: Homologar HTTP autenticado local sem provedores externos
         run: node qa/v323/auth-http-hml.cjs
       - name: Homologar consulta e contribuições do Radar em HTTP local real
