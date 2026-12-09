@@ -1,0 +1,152 @@
+{
+  "classification": "real-local-PostgreSQL-pre-hardening-diagnostic",
+  "productionChanged": false,
+  "securityFindingClosed": false,
+  "image": "postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
+  "observations": {
+    "privateFunctions": [
+      {
+        "signature": "fuel_private.begin_import(uuid,text,text,text,integer,integer)",
+        "securityDefiner": false,
+        "owner": "postgres",
+        "ownerBypassRls": true,
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false,
+        "authenticatedExecute": false
+      },
+      {
+        "signature": "fuel_private.denounce_report(uuid,text)",
+        "securityDefiner": true,
+        "owner": "postgres",
+        "ownerBypassRls": true,
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false,
+        "authenticatedExecute": true
+      },
+      {
+        "signature": "fuel_private.finalize_import(uuid)",
+        "securityDefiner": false,
+        "owner": "postgres",
+        "ownerBypassRls": true,
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false,
+        "authenticatedExecute": false
+      },
+      {
+        "signature": "fuel_private.moderate_report(uuid,bigint,text,text)",
+        "securityDefiner": true,
+        "owner": "postgres",
+        "ownerBypassRls": true,
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false,
+        "authenticatedExecute": true
+      },
+      {
+        "signature": "fuel_private.redact_expired_identities()",
+        "securityDefiner": false,
+        "owner": "postgres",
+        "ownerBypassRls": true,
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false,
+        "authenticatedExecute": false
+      },
+      {
+        "signature": "fuel_private.stage_import_batch(uuid,jsonb,jsonb)",
+        "securityDefiner": false,
+        "owner": "postgres",
+        "ownerBypassRls": true,
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false,
+        "authenticatedExecute": false
+      },
+      {
+        "signature": "fuel_private.submit_report(uuid,text,text,bigint,timestamp with time zone,boolean)",
+        "securityDefiner": true,
+        "owner": "postgres",
+        "ownerBypassRls": true,
+        "searchPath": [
+          "search_path=\"\""
+        ],
+        "anonExecute": false,
+        "authenticatedExecute": true
+      }
+    ],
+    "authenticatedSchemaUsage": true,
+    "privateForcedRls": [
+      {
+        "table": "settings",
+        "rls": true,
+        "forceRls": true
+      },
+      {
+        "table": "import_runs",
+        "rls": true,
+        "forceRls": true
+      },
+      {
+        "table": "station_stage",
+        "rls": true,
+        "forceRls": true
+      },
+      {
+        "table": "observation_stage",
+        "rls": true,
+        "forceRls": true
+      },
+      {
+        "table": "price_reports",
+        "rls": true,
+        "forceRls": true
+      },
+      {
+        "table": "moderators",
+        "rls": true,
+        "forceRls": true
+      },
+      {
+        "table": "report_events",
+        "rls": true,
+        "forceRls": true
+      },
+      {
+        "table": "denunciations",
+        "rls": true,
+        "forceRls": true
+      }
+    ],
+    "futureFunctionDefaultsAllowAuthenticatedExecute": true,
+    "internalAuthenticatedCallableCount": 3,
+    "afterHardening": {
+      "schemaUsage": false,
+      "directExecute": 0,
+      "rpcCreate": false,
+      "wrapperCount": 3
+    },
+    "futureFunctionExecuteAfterHardening": false
+  },
+  "executionCompleted": true,
+  "findings": [
+    "Private direct privileges removed in isolated candidate; live PostgREST exposure, four company roles, moderation and production ownership still need dedicated verification."
+  ],
+  "sourceSha256": {
+    "supabase/migrations/20261124105205_rodagem_personal_sync.sql": "93855bd66083732bfe391fd6db8462edead8d4a530a2e3509d5180ee879a1af3",
+    "supabase/migrations/20261124105206_rodagem_enterprise.sql": "cd180e5ef18f9c64a7eba3a3b0acf1d7128d34302ce890872a0d5dcbd3865526",
+    "supabase/migrations/20261124105447_rodagem_foreign_key_indexes.sql": "60d2453e517bbb1ae7b5c9d337c431c39d0f2294b1923b9d91bbfb0a7a913e5b",
+    "supabase/migrations/20261126211001_rodagem_track_snapshot_validation.sql": "7bb86e286be4788c49574f89aeda562554755b1e97bb1c7cc98fde007bdf3adb",
+    "supabase/migrations/20261127023748_rodagem_cas_http_conflict.sql": "4108674410f07a6e713fe32efa88f3f7a37141cc3b3c162ca420dfc87e9b0fa7",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "supabase/migrations/20261209091232_fuel_private_boundary_hardening.sql": "dd5864393679c675d4bba162cc94b646cbb437983d8a7a46cce1c23363840570"
+  }
+}

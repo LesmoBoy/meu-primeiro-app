@@ -1,0 +1,52 @@
+{
+  "scope": "backend subset only; full CI conclusion must be checked separately",
+  "reports": [
+    {
+      "path": "qa/v331/ci/48269048977/minha-rodagem-postgres/v331/sec01-preflight-report.json",
+      "sha256": "421ff65dffae690e089c820137a60073e03ae4ab9ffe2cf59e030d697cb53ff4",
+      "artifact": "minha-rodagem-postgres",
+      "artifactPath": "v331/sec01-preflight-report.json",
+      "classification": "real-local-PostgreSQL-pre-hardening-diagnostic",
+      "codeCommit": "81abceea8a6c001ba5e53c303829035ae57d7e4e",
+      "ciRun": 48269048977
+    },
+    {
+      "path": "qa/v331/ci/48269048977/minha-rodagem-postgres/v330/fuel-postgres-report.json",
+      "sha256": "7efe76a9901e4474da966da26def725f037d14cf6beeb836ea4b9a8fa14655ba",
+      "artifact": "minha-rodagem-postgres",
+      "artifactPath": "v330/fuel-postgres-report.json",
+      "classification": "local-real-PostgreSQL17-synthetic-Radar-isolation-and-load",
+      "codeCommit": "81abceea8a6c001ba5e53c303829035ae57d7e4e",
+      "ciRun": 48269048977
+    },
+    {
+      "path": "qa/v331/ci/48269048977/minha-rodagem-postgres/v330/fuel-security-races-report.json",
+      "sha256": "cab43e113654c3ddf5cbc8b6c6c273eebd5da2bb9c14eb1b72e736914825cab4",
+      "artifact": "minha-rodagem-postgres",
+      "artifactPath": "v330/fuel-security-races-report.json",
+      "classification": "local-real-PostgreSQL-coordinated-authorization-races-synthetic-only",
+      "codeCommit": "81abceea8a6c001ba5e53c303829035ae57d7e4e",
+      "ciRun": 48269048977
+    },
+    {
+      "path": "qa/v331/ci/48269048977/minha-rodagem-postgres/v330/import-sql-report.json",
+      "sha256": "e0caaa7a5e785e403cd0f7a52dbd83b4eb69f6e1367f1274b84c61cbe83e3af8",
+      "artifact": "minha-rodagem-postgres",
+      "artifactPath": "v330/import-sql-report.json",
+      "classification": "local-real-PostgreSQL-generated-offline-import-SQL-with-synthetic-fixtures",
+      "codeCommit": "81abceea8a6c001ba5e53c303829035ae57d7e4e",
+      "ciRun": 48269048977
+    },
+    {
+      "path": "qa/v331/ci/48269048977/minha-rodagem-auth-http/v330/fuel-http-report.json",
+      "sha256": "237e84710ee0feb2cb08b9e255ab9d8b510b3550a3b1edc053e979ab5b259224",
+      "artifact": "minha-rodagem-auth-http",
+      "artifactPath": "v330/fuel-http-report.json",
+      "classification": "local-real-GoTrue-PostgREST-SDK-HTTP-synthetic-Radar",
+      "codeCommit": "81abceea8a6c001ba5e53c303829035ae57d7e4e",
+      "ciRun": 48269048977
+    }
+  ],
+  "sourcesCheckedAgainstCommit": true,
+  "candidateApproval": false
+}
