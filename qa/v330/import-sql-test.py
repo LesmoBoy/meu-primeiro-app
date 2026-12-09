@@ -54,7 +54,7 @@ try:
         "create function auth.jwt() returns jsonb language sql stable as $$ select '{}'::jsonb $$; "
         "grant usage on schema auth to anon,authenticated; grant execute on function auth.uid(),auth.jwt() to anon,authenticated;")
     migrations = sorted((ROOT / 'supabase/migrations').glob('*.sql'))
-    assert len(migrations) == 6
+    assert len(migrations) == 7 and migrations[6].name == '20261209091232_fuel_private_boundary_hardening.sql'
     for migration in migrations:
         sql(migration.read_text())
     with tempfile.TemporaryDirectory(prefix='rodagem-import-cli-') as directory:
@@ -107,7 +107,7 @@ try:
         'passed': passed, 'failed': 0, 'network': 'none', 'productionMutation': False,
         'realFinancialData': False, 'realANPDataRedistributed': False, 'remoteSchedulesEnabled': False,
         'image': IMAGE, 'sourceSha256': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in
-            ['tools/fuel_import.py', 'supabase/fuel.sql', str(Path(__file__).relative_to(ROOT))]}}
+            ['tools/fuel_import.py','supabase/migrations/20261209091232_fuel_private_boundary_hardening.sql', 'supabase/fuel.sql', str(Path(__file__).relative_to(ROOT))]}}
     (ROOT / 'qa/v330/import-sql-report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({'passed': len(passed), 'failed': 0, 'productionMutation': False}))
 finally:

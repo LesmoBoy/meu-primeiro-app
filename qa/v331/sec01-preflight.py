@@ -16,8 +16,8 @@ try:
         time.sleep(.2)
     else:raise RuntimeError('PostgreSQL setup not ready')
     sql("create schema auth; create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls; create table auth.users(id uuid primary key,email text,raw_user_meta_data jsonb default '{}'::jsonb,email_confirmed_at timestamptz); create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$; create function auth.jwt() returns jsonb language sql stable as $$ select '{}'::jsonb $$; grant usage on schema auth to anon,authenticated; grant execute on function auth.uid(),auth.jwt() to anon,authenticated;")
-    migrations=sorted((ROOT/'supabase/migrations').glob('*.sql'));assert len(migrations)==6
-    for p in migrations:sql(p.read_text())
+    migrations=sorted((ROOT/'supabase/migrations').glob('*.sql'));assert len(migrations)==7
+    for p in migrations[:6]:sql(p.read_text())
     inventory=json.loads(sql("select json_agg(json_build_object('signature',p.oid::regprocedure::text,'securityDefiner',p.prosecdef,'owner',r.rolname,'ownerBypassRls',r.rolbypassrls,'searchPath',p.proconfig,'anonExecute',has_function_privilege('anon',p.oid,'execute'),'authenticatedExecute',has_function_privilege('authenticated',p.oid,'execute')) order by p.oid::regprocedure::text) from pg_proc p join pg_namespace n on n.oid=p.pronamespace join pg_roles r on r.oid=p.proowner where n.nspname='fuel_private'"))
     report['observations']['privateFunctions']=inventory
     report['observations']['authenticatedSchemaUsage']=sql("select has_schema_privilege('authenticated','fuel_private','usage')")=='t'
@@ -27,6 +27,13 @@ try:
     report['observations']['internalAuthenticatedCallableCount']=sum(f['authenticatedExecute'] for f in inventory)
     report['findings']=['Authenticated schema usage and direct EXECUTE on internal wrappers need hardening against accidental API exposure.','Future-function default privileges must be restricted for the actual migration owner.','PostgREST production schema configuration and moderator/business-role HTTP tests are not verified by this catalog diagnostic.']
     report['sourceSha256']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in migrations}
+    sql(migrations[6].read_text());sql(migrations[6].read_text())
+    after=json.loads(sql("select json_build_object('schemaUsage',has_schema_privilege('authenticated','fuel_private','usage'),'directExecute',(select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='fuel_private' and has_function_privilege('authenticated',p.oid,'execute')),'rpcCreate',has_schema_privilege('rodagem_fuel_rpc','public','create'),'wrapperCount',(select count(*) from pg_proc p join pg_roles r on r.oid=p.proowner where r.rolname='rodagem_fuel_rpc' and p.prosecdef and p.proconfig @> ARRAY['search_path=\"\"']))"))
+    assert after=={'schemaUsage':False,'directExecute':0,'rpcCreate':False,'wrapperCount':3},after
+    report['observations']['afterHardening']=after
+    probe=sql("begin; create function fuel_private.sec01_future_probe() returns integer language sql security invoker set search_path='' as $$ select 1 $$; select has_function_privilege('authenticated','fuel_private.sec01_future_probe()','execute'); rollback;")
+    assert probe=='f';report['observations']['futureFunctionExecuteAfterHardening']=False
+    report['findings']=['Private direct privileges removed in isolated candidate; live PostgREST exposure, four company roles, moderation and production ownership still need dedicated verification.']
     report['executionCompleted']=True
     print(json.dumps({'executionCompleted':True,'privateFunctions':len(inventory),'directAuthenticatedFunctions':report['observations']['internalAuthenticatedCallableCount'],'futureFunctionExecute':report['observations']['futureFunctionDefaultsAllowAuthenticatedExecute'],'findingClosed':False}))
 except Exception as e:

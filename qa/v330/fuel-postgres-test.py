@@ -69,12 +69,12 @@ def main():
     else: raise AssertionError('PostgreSQL final TCP server not ready')
     sql("create schema auth; create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls; create table auth.users(id uuid primary key,email text,raw_user_meta_data jsonb default '{}'::jsonb,email_confirmed_at timestamptz); create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$; create function auth.jwt() returns jsonb language sql stable as $$ select '{}'::jsonb $$; grant usage on schema auth to anon,authenticated; grant execute on function auth.uid(),auth.jwt() to anon,authenticated; insert into auth.users(id,email,email_confirmed_at)values ('"+A+"','a@synthetic.example.test',now()),('"+B+"','b@synthetic.example.test',now()),('"+M+"','moderator@synthetic.example.test',now());")
     migrations=sorted((ROOT/'supabase/migrations').glob('*.sql'))
-    assert len(migrations)==6
+    assert len(migrations)==7 and migrations[6].name=='20261209091232_fuel_private_boundary_hardening.sql'
     for migration in migrations[:5]:sql(migration.read_text())
     old_catalog=original_catalog();assert len(json.loads(old_catalog))==25
     old_policies=value("select jsonb_agg(jsonb_build_object('table',tablename,'policy',policyname,'roles',roles,'qual',qual,'withCheck',with_check) order by tablename,policyname) from pg_policies where schemaname='public'")
     source=(ROOT/'supabase/fuel.sql').read_text();assert migrations[5].read_text()==source
-    sql(source);sql(source)
+    sql(source);sql(source);sql(migrations[6].read_text())
     check('five baseline migrations, all 25 original functions, ACLs and policies remain unchanged',lambda:(guard(original_catalog()==old_catalog,'old function drift'),guard(value("select jsonb_agg(jsonb_build_object('table',tablename,'policy',policyname,'roles',roles,'qual',qual,'withCheck',with_check) order by tablename,policyname) from pg_policies where schemaname='public' and tablename not like 'fuel_%'")==old_policies,'old policy drift')))
     check('three new public and all private tables enforce RLS and FORCE, all sources and community start disabled',lambda:(guard(value("select bool_and(relrowsecurity and relforcerowsecurity) from pg_class c join pg_namespace n on n.oid=c.relnamespace where(c.relname like 'fuel_%' and n.nspname='public' or n.nspname='fuel_private') and c.relkind='r'")=='t','RLS missing'),guard(value('select count(*) from public.fuel_data_sources where published or redistribution_allowed')=='0','live source enabled'),guard(value('select community_enabled from fuel_private.settings')=='f','community enabled')))
     check('unpublished sources expose no catalog and anon retains zero access to the original five tables',lambda:(guard(query()['stations']==[],'data exposed'),*[expect_error('select * from public.'+table,'42501','anon') for table in ['rodagem_sync','business_companies','business_members','business_entities','business_invites']]))
@@ -173,7 +173,7 @@ report={'classification':'local-real-PostgreSQL17-synthetic-Radar-isolation-and-
 try:
     (ROOT/'qa/v330/backend').mkdir(parents=True,exist_ok=True)
     measurements=main();report.update({'passed':len(RESULTS),'failed':0,'results':RESULTS,'load':{'stations':50000,'observations':100000,'criteriaBeforeExecution':{'warmP95TargetMs':250,'warmP95HardCeilingMs':1500,'maxResponseBytes':1048576,'pageLimit':50},'measurements':measurements},'postgisInstalled':False,
-      'sourceSha256':{n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['supabase/fuel.sql','supabase/migrations/20261127081415_fuel_radar_isolated.sql','docs/v3.3.0/sql/rollback-fuel-radar.sql','qa/v330/fuel-postgres-test.py']}})
+      'sourceSha256':{n:hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in ['supabase/fuel.sql','supabase/migrations/20261209091232_fuel_private_boundary_hardening.sql','supabase/migrations/20261127081415_fuel_radar_isolated.sql','docs/v3.3.0/sql/rollback-fuel-radar.sql','qa/v330/fuel-postgres-test.py']}})
     print(json.dumps({'passed':report['passed'],'failed':0,'load':measurements}))
 except Exception as error:
     report.update({'passed':len(RESULTS),'failed':1,'results':RESULTS,'error':str(error)[:4000]});raise

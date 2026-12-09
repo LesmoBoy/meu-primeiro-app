@@ -19,3 +19,13 @@ A tentativa local falhou no setup Docker por falta de espaço, antes das consult
 Antes do fechamento: verificar defaults do owner efetivo das migrações; simular exposição indevida de schema na API local; testar anon, usuário autenticado, moderador e quatro papéis empresariais; garantir que nenhum papel empresarial concede moderação pública. Preparar nova migração incremental pelo CLI e rollback, sem alterar os seis arquivos anteriores, após validar o desenho.
 
 Referência oficial consultada: https://supabase.com/docs/guides/api/securing-your-api.md. Grants e RLS são controles distintos; configuração de schema não substitui privilégio mínimo. O changelog oficial também foi consultado. Não houve confirmação de configuração remota, Security Advisor ou homologação externa nesta etapa.
+
+## Endurecimento candidato após o parecer
+
+A sétima migração foi criada pelo CLI Supabase3.4.0 em09/12, sem conexão remota. Propõe um papel RPC NOLOGIN/NOBYPASSRLS sem membros, com apenas USAGE e execução das três operações privadas; os três wrappers públicos passam a SECURITY DEFINER sob esse papel, mantendo corpo, UID esperado e search_path vazio. A elevação adicional é necessária para retirar USAGE/EXECUTE privado dos clientes sem quebrar os wrappers; não dá acesso direto a tabelas ao papel intermediário. Os definers privados preexistentes continuam sob seu owner atual: revisão hospedada de ownership permanece pendente.
+
+A migração revoga defaults globais de EXECUTE PUBLIC/anon/authenticated para funções futuras do owner que a executar; um REVOKE somente por schema não subtrairia o default global de PUBLIC. Isso não altera os privilégios de funções históricas, mas exige grants explícitos em migrações futuras. Outros owners precisam de revisão própria.
+
+Aplique apenas em testes/staging autorizado. Nenhum SQL foi aplicado à produção. A versão candidata ainda NÃO foi executada no PostgreSQL local, cujo Docker está sem espaço para expandir a imagem. O novo diagnóstico e as suítes PG/HTTP foram preparados para exercitar as sete migrações no CI e registrar o hash da sétima. O teste histórico de cinco migrações exclui somente os dois arquivos isolados explicitamente nomeados, cada um coberto pelas suítes do Radar.
+
+O rollback de fechamento em sql/rollback-sec01.sql preserva dados e endurecimento, desativa a comunidade e fecha as operações mutáveis; não restaura automaticamente privilégios excessivos. Contribuição/moderação, quatro papéis, exposição PostgREST indevida e rollback precisam de testes específicos antes de encerrar SEC-01.

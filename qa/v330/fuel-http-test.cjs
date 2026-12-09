@@ -172,6 +172,7 @@ async function start() {
   sql(fs.readFileSync(path.join(ROOT, 'supabase/schema.sql'), 'utf8'));
   sql(fs.readFileSync(path.join(ROOT, 'supabase/enterprise.sql'), 'utf8'));
   sql(fs.readFileSync(path.join(ROOT, 'supabase/fuel.sql'), 'utf8'));
+  sql(fs.readFileSync(path.join(ROOT, 'supabase/migrations/20261209091232_fuel_private_boundary_hardening.sql'), 'utf8'));
   runContainer(PREFIX + '-rest', IMAGES.rest, {
     PGRST_DB_URI: `postgres://authenticator:${databasePassword}@127.0.0.1:5432/postgres`,
     PGRST_DB_SCHEMAS: 'public', PGRST_DB_ANON_ROLE: 'anon', PGRST_JWT_SECRET: secret,
@@ -367,7 +368,7 @@ async function main(){
  });
  const report={classification:'local-real-GoTrue-PostgREST-SDK-HTTP-synthetic-Radar',passed:results.length,failed:0,results,http:httpEvidence,
   externalGoogleOIDC:false,physicalDevice:false,productionChanged:false,realFinancialData:false,externalProvidersDisabled:true,images:IMAGES,
-  sourceSha256:Object.fromEntries(['supabase/fuel.sql','supabase/migrations/20261127081415_fuel_radar_isolated.sql','cloud-client.js','qa/v330/fuel-http-test.cjs'].map(n=>[n,createHash('sha256').update(fs.readFileSync(path.join(ROOT,n))).digest('hex')]))};
+  sourceSha256:Object.fromEntries(['supabase/fuel.sql','supabase/migrations/20261209091232_fuel_private_boundary_hardening.sql','supabase/migrations/20261127081415_fuel_radar_isolated.sql','cloud-client.js','qa/v330/fuel-http-test.cjs'].map(n=>[n,createHash('sha256').update(fs.readFileSync(path.join(ROOT,n))).digest('hex')]))};
  fs.writeFileSync(path.join(ROOT,'qa/v330/fuel-http-report.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({passed:results.length,failed:0,httpEvents:httpEvidence.length,realAuthHTTP:true,syntheticOnly:true}));
 }
