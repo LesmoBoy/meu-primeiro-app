@@ -1,0 +1,73 @@
+{
+  "classification": "local-real-PostgreSQL-coordinated-authorization-races-synthetic-only",
+  "productionChanged": false,
+  "physicalDevice": false,
+  "externalGoogleOIDC": false,
+  "passed": 14,
+  "failed": 0,
+  "results": [
+    {
+      "test": "missing configuration denies submit, denunciation and moderation without mutating history",
+      "passed": true
+    },
+    {
+      "test": "disabling community during the submit advisory wait denies the queued report",
+      "passed": true
+    },
+    {
+      "test": "disabling community while moderation waits denies publication and preserves revision",
+      "passed": true
+    },
+    {
+      "test": "revoking a moderator while its report lock waits denies publication",
+      "passed": true
+    },
+    {
+      "test": "revoking a moderator during the shared-station advisory wait denies publication",
+      "passed": true
+    },
+    {
+      "test": "disabling community during the denunciation advisory wait preserves the audit trail",
+      "passed": true
+    },
+    {
+      "test": "a future community observation is rejected before it can produce an unreadable public page",
+      "passed": true
+    },
+    {
+      "test": "equal-date conflicting official sources retain alternatives and sort after known prices",
+      "passed": true
+    },
+    {
+      "test": "manual municipality and address search accepts Portuguese diacritics without geocoding",
+      "passed": true
+    },
+    {
+      "test": "application roles cannot invoke the identity-redaction operation",
+      "passed": true
+    },
+    {
+      "test": "manual retention redacts only expired identities/reasons, preserves public history and is idempotent",
+      "passed": true
+    },
+    {
+      "test": "deleting a synthetic non-owner account unlinks identity without deleting reports or public observations",
+      "passed": true
+    },
+    {
+      "test": "shared approvals survive one withdrawal, the last withdrawal closes publication, and later approval reuses history",
+      "passed": true
+    },
+    {
+      "test": "two coordinated withdrawals of shared approved reports leave no published orphan observation",
+      "passed": true
+    }
+  ],
+  "image": "postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
+  "locksObservedBeforeRevocation": true,
+  "sourceSha256": {
+    "supabase/fuel.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "supabase/migrations/20261127081415_fuel_radar_isolated.sql": "ce188e1e39eb8692aa0cf0df10755e18ce8163803c0620bf36ecbe1253ff5526",
+    "qa/v330/fuel-security-races-test.py": "795761db608ea93ead23d939ed0606d2affa5c8661caa28f5a5c2da6ab0b73f1"
+  }
+}

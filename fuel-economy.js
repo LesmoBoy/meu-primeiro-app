@@ -19,6 +19,7 @@
     INVALID_OPERATING_COST:'Confira os custos por quilômetro e os custos adicionais.',
     AMBIGUOUS_OPERATING_COST:'Use manutenção/desgaste ou custo operacional por km; não some os dois sem separar sua composição.',
     OPERATING_COST_SCOPE_REQUIRED:'Informe se o custo operacional por km já inclui combustível.',
+    INCONSISTENT_INCLUSIVE_COST:'O custo operacional informado como inclusivo de combustível é inferior ao custo estimado do próprio combustível por km. Confira o custo, o consumo e o preço antes de recomendar.',
     INVALID_TIME_COST:'Tempo e valor da hora só entram no custo quando ambos forem informados.',
     RESULT_OUT_OF_RANGE:'O resultado excede os limites seguros da estimativa.'
   });
@@ -92,6 +93,8 @@
       const operating=operatingGiven?decimal(v.operatingCostPerKm,{code:'INVALID_OPERATING_COST',max:1000000n}):zero();
       const others=provided(v.additionalCosts)?decimal(v.additionalCosts,{code:'INVALID_OPERATING_COST'}):zero();
       const travelPrice=provided(v.travelFuelPriceMicros)?price(v.travelFuelPriceMicros):reference;
+      // FIN-03: compare exact per-km rationals before rounding, including zero detour.
+      if(operatingGiven&&v.operatingCostIncludesFuel===true&&sub(operating,div(travelPrice,consumption)).n<0n)invalid('INCONSISTENT_INCLUSIVE_COST');
       const additionalFuel=mul(div(distance,consumption),travelPrice);
       const maintenanceCost=mul(distance,maintenance),operatingCost=mul(distance,operating);
       const gross=mul(sub(reference,candidate),quantity);

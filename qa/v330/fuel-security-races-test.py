@@ -160,7 +160,7 @@ try:
         assert value("select count(*) from fuel_private.report_events where report_id in('"+left+"','"+right+"') and action='rejected'")=='2'
     check('two coordinated withdrawals of shared approved reports leave no published orphan observation',concurrent_shared_withdrawal)
     report.update({'passed':len(results),'failed':0,'results':results,'image':env['IMAGE'],'locksObservedBeforeRevocation':True,
-      'sourceSha256':{name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['supabase/fuel.sql','supabase/migrations/20261127081415_fuel_radar_isolated.sql','qa/v330/fuel-security-races-test.py']}})
+      'sourceSha256':{name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['supabase/fuel.sql','supabase/migrations/20261209091232_fuel_private_boundary_hardening.sql','supabase/migrations/20261127081415_fuel_radar_isolated.sql','qa/v330/fuel-security-races-test.py']}})
 except Exception as failure:
     report.update({'passed':len(results),'failed':1,'results':results,'error':str(failure)[:800]});raise
 finally:

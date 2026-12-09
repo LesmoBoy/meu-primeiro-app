@@ -1,0 +1,30 @@
+{
+  "run": 48269048977,
+  "sha": "81abceea8a6c001ba5e53c303829035ae57d7e4e",
+  "conclusion": "success",
+  "artifacts": [
+    {
+      "id": 16266553626,
+      "name": "minha-rodagem-postgres",
+      "digest": "sha256:b10c4a525f1e8269e823c40499ae35939aa0a8a5f9fe9a02f57ccbb6d1da58eb",
+      "localCopy": "/workspace/Minha-Rodagem-v331-CI48269048977/minha-rodagem-postgres.zip",
+      "sha256Verified": true
+    },
+    {
+      "id": 16266037967,
+      "name": "minha-rodagem-chromium",
+      "digest": "sha256:9c00113f3e316de5fc8e69e784e28ce87b649d6bc1b9f0d94b5bfb5a7cb92b5e",
+      "localCopy": "/workspace/Minha-Rodagem-v331-CI48269048977/minha-rodagem-chromium.zip",
+      "sha256Verified": true
+    },
+    {
+      "id": 16265979488,
+      "name": "minha-rodagem-auth-http",
+      "digest": "sha256:c842f6baca866423dbe762fc74a4026279ddf495ac86bd6cd287513e2c7bd9d8",
+      "localCopy": "/workspace/Minha-Rodagem-v331-CI48269048977/minha-rodagem-auth-http.zip",
+      "sha256Verified": true
+    }
+  ],
+  "commercialApproval": false,
+  "sec01Closed": false
+}

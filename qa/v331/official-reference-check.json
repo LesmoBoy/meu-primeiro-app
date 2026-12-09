@@ -1,0 +1,25 @@
+{
+  "checkedAtUTC": "2026-12-03T14:27:58.658084+00:00",
+  "sources": [
+    {
+      "source": "supabase-changelog",
+      "url": "https://supabase.com/changelog.md",
+      "httpStatus": 200,
+      "sha256": "86d130cc23e4561f215cfd931713452e83495d7d9dc19d2c74b64cb151566328",
+      "interpretation": "retrieved; applicability review pending"
+    },
+    {
+      "source": "supabase-sessions",
+      "url": "https://supabase.com/docs/guides/auth/sessions.md",
+      "httpStatus": 200,
+      "sha256": "05335a2a0b8895e9f5204ced9a03ebf8fb83775d83cf5290f4436d1e05794efd",
+      "interpretation": "retrieved; applicability review pending"
+    },
+    {
+      "source": "asvs",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "status": "NOT_VERIFIED",
+      "errorType": "HTTPError"
+    }
+  ]
+}

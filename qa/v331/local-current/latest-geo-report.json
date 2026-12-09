@@ -1,0 +1,46 @@
+{
+  "classification": "automated-local-pure-geography-and-disabled-routing-contract",
+  "timestampUTC": "2026-12-03T17:52:10.761Z",
+  "syntheticDataOnly": true,
+  "physicalGPS": false,
+  "liveRouting": false,
+  "networkRequests": 0,
+  "productionChanges": false,
+  "passed": [
+    "Haversine distances use metres on a mean-radius sphere, never driving distance",
+    "the same poles and equivalent antimeridian positions have zero distance",
+    "unknown, unsupported or invalid coordinates are unavailable instead of invented",
+    "bounds enforce a finite zero-to-50km search with explicit antimeridian ranges",
+    "bounding boxes enclose independently generated destinations near poles and the dateline",
+    "radius results exclude unknown/far positions and have a stable order with straight-line labels",
+    "invalid, duplicate, sparse or excessive station collections fail explicitly",
+    "clusters preserve every known station exactly once within the marker budget",
+    "antimeridian aggregation is labelled as an aggregate rather than a fictitious station",
+    "marker and zoom options are bounded instead of silently increasing work",
+    "geographic operations preserve frozen source data and never mutate station history",
+    "route increments use matching external totals and preserve zero-cost exact ties",
+    "route context, invalid totals and inconsistent increments cannot claim a detour",
+    "the public routing adapter remains disabled and performs no request",
+    "the module initializes and works without browser, location, storage, network or timers",
+    "the explicit 10000-station workload keeps 200 or fewer markers without dropping members"
+  ],
+  "failed": 0,
+  "measurements": {
+    "independentBoundingDestinations": 288,
+    "cluster10000Ms": 50.813
+  },
+  "performanceCriterion": {
+    "workload": 10000,
+    "maxMarkers": 200,
+    "localMaximumMs": 1000
+  },
+  "sourceSha256": {
+    "fuel-geo.js": "2698b3768b026f9ef2ae3495e8c4cacbe8dbecbff63a81e0b689fad66820d153",
+    "qa/v330/geo-test.cjs": "e6c2eaff2e65bbb236fa2732d359b6b30b0949abdb2f7ac6be07a0837ae3fb2a"
+  },
+  "limits": [
+    "Haversine and bounding boxes are spherical approximations, not road distances.",
+    "Synthetic fixtures do not measure station coordinate accuracy, GPS or Android battery.",
+    "Route totals supplied to compareRoutes are not verified with an external provider."
+  ]
+}

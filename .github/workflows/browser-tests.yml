@@ -6,6 +6,7 @@ on:
       - 'codex/testes-navegador-*'
       - 'codex/desenvolvimento-v3.2.3'
       - 'codex/radar-combustivel-v3.3.0'
+      - 'codex/security-compliance-v3.3.1'
   workflow_dispatch:
 
 permissions:
@@ -26,6 +27,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Limpar relatórios copiados do checkout antes dos testes
+        run: find qa qa/v323 qa/v330 qa/v331 -maxdepth 1 -type f \( -name '*-report.json' -o -name 'report.json' -o -name 'local-summary.json' \) -delete
       - name: Preparar Node.js
         uses: actions/setup-node@v4
         with:
@@ -35,7 +38,7 @@ jobs:
       - name: Instalar Chromium e bibliotecas
         run: npx playwright install --with-deps chromium
       - name: Testar todas as suítes locais e regressões com dados fictícios
-        run: node qa/v330/run-local-tests.mjs
+        run: node qa/v330/run-local-tests.mjs && node qa/v331/fin03-test.cjs && node qa/v331/privacy-test.mjs
       - name: Ensaiar rollback local e cache sem publicar
         run: python qa/v323/rollback-dry-run.py
       - name: Testar os fluxos principais com dados fictícios
@@ -73,6 +76,8 @@ jobs:
             }
           }
           NODE
+      - name: Vincular relatórios produzidos pelo job ao checkout
+        run: python qa/v331/sec01_receipt.py
       - name: Guardar relatório e capturas
         if: always()
         uses: actions/upload-artifact@v4
@@ -93,6 +98,8 @@ jobs:
             qa/v330/local-summary.json
             qa/v330/evidence/*.log
             qa/v330/*.png
+            qa/v331/*-report.json
+            qa/v331/receipt-chromium.json
             qa/*.png
           if-no-files-found: warn
           retention-days: 3
@@ -104,9 +111,13 @@ jobs:
     steps:
       - name: Obter os arquivos do teste
         uses: actions/checkout@v4
+      - name: Limpar relatórios copiados do checkout antes dos testes
+        run: find qa qa/v323 qa/v330 qa/v331 -maxdepth 1 -type f \( -name '*-report.json' -o -name 'report.json' -o -name 'local-summary.json' \) -delete
       - name: Testar sincronização pessoal em banco descartável
+        shell: bash
         run: bash supabase/test-postgres.sh 2>&1 | tee qa/postgres-personal-ci.log
       - name: Testar empresas, concorrência e cobrança desativada
+        shell: bash
         run: bash supabase/test-enterprise.sh 2>&1 | tee qa/postgres-enterprise-ci.log
       - name: Conferir migrações e definições finais do banco
         run: python qa/migrations-chain-test.py
@@ -116,6 +127,10 @@ jobs:
         run: python qa/v330/fuel-postgres-test.py
       - name: Provar o SQL preparado pelo importador e corridas de autorização do Radar
         run: python qa/v330/import-sql-test.py && python qa/v330/fuel-security-races-test.py
+      - name: Diagnosticar privilégios privados SEC-01 em banco descartável
+        run: python qa/v331/sec01-preflight.py
+      - name: Vincular relatórios produzidos pelo job ao checkout
+        run: python qa/v331/sec01_receipt.py
       - name: Guardar evidências PostgreSQL
         if: always()
         uses: actions/upload-artifact@v4
@@ -125,6 +140,8 @@ jobs:
             qa/postgres-*-ci.log
             qa/migrations-chain-report.json
             qa/v330/fuel-postgres-report.json
+            qa/v331/sec01-preflight-report.json
+            qa/v331/receipt-postgres.json
             qa/v330/*-report.json
             qa/v330/backend/*.log
           retention-days: 3
@@ -136,16 +153,41 @@ jobs:
     steps:
       - name: Obter arquivos
         uses: actions/checkout@v4
+      - name: Limpar relatórios copiados do checkout antes dos testes
+        run: find qa qa/v323 qa/v330 qa/v331 -maxdepth 1 -type f \( -name '*-report.json' -o -name 'report.json' -o -name 'local-summary.json' \) -delete
       - name: Preparar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '24'
       - name: Instalar dependências fixas
         run: npm ci --no-audit --no-fund
+      - name: Disponibilizar imagens fixadas da rede isolada
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          import re
+          import subprocess
+          import time
+          harness = Path('qa/v323/auth-http-hml.cjs').read_text()
+          images = re.findall(r"'([^'\s]+@sha256:[0-9a-f]{64})'", harness)
+          assert len(images) == len(set(images)) == 4
+          for image in images:
+              for attempt in range(3):
+                  if subprocess.run(['docker', 'pull', image]).returncode == 0:
+                      break
+                  if attempt == 2:
+                      raise SystemExit('Image unavailable: ' + image.split('@')[0])
+                  time.sleep(3 * (attempt + 1))
+          PYTHON
       - name: Homologar HTTP autenticado local sem provedores externos
         run: node qa/v323/auth-http-hml.cjs
       - name: Homologar consulta e contribuições do Radar em HTTP local real
         run: node qa/v330/fuel-http-test.cjs
+      - name: Repetir a matriz em PostgREST descartável com dois schemas
+        run: node qa/v330/fuel-http-test.cjs --sec01-private-profile
+      - name: Vincular relatórios produzidos pelo job ao checkout
+        run: python qa/v331/sec01_receipt.py
       - name: Guardar evidência sanitizada
         if: always()
         uses: actions/upload-artifact@v4
@@ -154,4 +196,6 @@ jobs:
           path: |
             qa/v323/auth-http-report.json
             qa/v330/fuel-http-report.json
+            qa/v331/sec01-private-http-report.json
+            qa/v331/receipt-authenticated-http.json
           retention-days: 3

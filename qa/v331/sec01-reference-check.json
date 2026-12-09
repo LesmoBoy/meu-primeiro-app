@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Supabase changelog",
+    "url": "https://supabase.com/changelog.md",
+    "httpStatus": 200,
+    "sha256": "d288c1198efcba47dec75aaef9cb48af15d338cc54ef2a2754a04131bdea97c7",
+    "checkedAtUTC": "2026-12-09T09:18:02.980055+00:00"
+  },
+  {
+    "name": "Supabase Data API security",
+    "url": "https://supabase.com/docs/guides/api/securing-your-api.md",
+    "httpStatus": 200,
+    "sha256": "5a0f27e88ec0f59f797aa05ef691ee178c533315a669790dd45831088711021e",
+    "checkedAtUTC": "2026-12-09T09:18:03.266529+00:00"
+  },
+  {
+    "name": "PostgreSQL default privileges",
+    "url": "https://www.postgresql.org/docs/17/sql-alterdefaultprivileges.html",
+    "httpStatus": 200,
+    "sha256": "6c781e21c2836adc0d4d2937585de274cf7a98bfd1b2918f67e46b7afcfb0769",
+    "checkedAtUTC": "2026-12-09T09:18:05.516053+00:00"
+  }
+]
