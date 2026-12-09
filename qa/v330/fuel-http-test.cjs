@@ -19,6 +19,8 @@ const IMAGES = Object.freeze({
   rest: 'postgrest/postgrest:v14.18@sha256:c7cd7e265a85b05248abf53f4473fcec7e327c282d0bd0cf60f1551996d09fcf',
   transport: 'python:3.13-alpine@sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e'
 });
+const privateProfileTest = process.argv.includes('--sec01-private-profile');
+const boundaryEvents = [];
 const PREFIX = 'rodagem-fuel-http-' + randomBytes(6).toString('hex');
 const TEMP = fs.mkdtempSync(path.join(os.tmpdir(), 'rodagem-auth-http-'));
 fs.chmodSync(TEMP, 0o700);
@@ -175,7 +177,7 @@ async function start() {
   sql(fs.readFileSync(path.join(ROOT, 'supabase/migrations/20261209091232_fuel_private_boundary_hardening.sql'), 'utf8'));
   runContainer(PREFIX + '-rest', IMAGES.rest, {
     PGRST_DB_URI: `postgres://authenticator:${databasePassword}@127.0.0.1:5432/postgres`,
-    PGRST_DB_SCHEMAS: 'public', PGRST_DB_ANON_ROLE: 'anon', PGRST_JWT_SECRET: secret,
+    PGRST_DB_SCHEMAS: privateProfileTest ? 'public,fuel_private' : 'public', PGRST_DB_ANON_ROLE: 'anon', PGRST_JWT_SECRET: secret,
     PGRST_JWT_AUD: 'authenticated', PGRST_SERVER_PORT: 3000, PGRST_LOG_LEVEL: 'crit'
   });
   restBase = 'http://127.0.0.1:3000';
@@ -269,8 +271,8 @@ async function bootSync(session, rows) {
 }
 const STATION = '10000000-0000-4000-8000-000000000001';
 const OFFICIAL_OBSERVATION = '20000000-0000-4000-8000-000000000001';
-async function request(method,route,body,session=null){
-  const headers={'Content-Type':'application/json'};if(session)headers.Authorization='Bearer '+session.access_token;
+async function request(method,route,body,session=null,profileHeaders={}){
+  const headers={'Content-Type':'application/json',...profileHeaders};if(session)headers.Authorization='Bearer '+session.access_token;
   const response=await localHttpFetch(restBase+route,{method,headers,body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
   const data=await response.json();const event={route,method,status:response.status,code:response.ok?null:data.code||null};
   httpEvidence.push(event);return {status:response.status,data};
@@ -342,6 +344,8 @@ async function main(){
   const reply=await request('POST','/rpc/fuel_moderate_report',{expected_user_id:A,p_report_id:reportId,p_expected_revision:1,p_decision:'approved',p_reason:'Verificação sintética'},sessionA);requireTrue(reply.status===403,'COMPANY_OWNER_BECAME_MODERATOR');
  });
  sql(`insert into fuel_private.moderators(user_id)values('${B}')`);
+ await require('../v331/sec01-http.cjs')({sql,request,fixture,uuid:randomUUID,check,requireTrue,
+   author:{id:A,session:sessionA},moderator:{id:B,session:sessionB},reportId,exposed:privateProfileTest,events:boundaryEvents});
  const moderate=(revision,decision)=>request('POST','/rpc/fuel_moderate_report',{expected_user_id:B,p_report_id:reportId,p_expected_revision:revision,p_decision:decision,p_reason:'Verificação de homologação sintética'},sessionB);
  const approved=await moderate(1,'approved');const observationId=approved.data.observationId;
  await check('private-moderator-can-publish-a-community-observation-without-overwriting-official-price',async()=>{
@@ -366,10 +370,10 @@ async function main(){
   requireTrue((await search()).data.stations.length===0,'WITHDRAWN_SOURCE_VISIBLE');
   requireTrue(sql('select count(*) from public.fuel_stations')==='1'&&sql('select count(*) from fuel_private.price_reports')==='3','WITHDRAWAL_DELETED_ROWS');
  });
- const report={classification:'local-real-GoTrue-PostgREST-SDK-HTTP-synthetic-Radar',passed:results.length,failed:0,results,http:httpEvidence,
+ const report={boundaryEvents,privateProfileTest,head:process.env.GITHUB_SHA||null,run:process.env.GITHUB_RUN_ID||null,classification:'local-real-GoTrue-PostgREST-SDK-HTTP-synthetic-Radar',passed:results.length,failed:0,results,http:httpEvidence,
   externalGoogleOIDC:false,physicalDevice:false,productionChanged:false,realFinancialData:false,externalProvidersDisabled:true,images:IMAGES,
   sourceSha256:Object.fromEntries(['supabase/fuel.sql','supabase/migrations/20261209091232_fuel_private_boundary_hardening.sql','supabase/migrations/20261127081415_fuel_radar_isolated.sql','cloud-client.js','qa/v330/fuel-http-test.cjs'].map(n=>[n,createHash('sha256').update(fs.readFileSync(path.join(ROOT,n))).digest('hex')]))};
- fs.writeFileSync(path.join(ROOT,'qa/v330/fuel-http-report.json'),JSON.stringify(report,null,2)+'\n');
+ fs.writeFileSync(path.join(ROOT,privateProfileTest?'qa/v331/sec01-private-http-report.json':'qa/v330/fuel-http-report.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({passed:results.length,failed:0,httpEvents:httpEvidence.length,realAuthHTTP:true,syntheticOnly:true}));
 }
 main().catch(error=>{process.stderr.write(JSON.stringify({failed:1,test:currentTest,code:error.safeCode||'CHECK_FAILED',passed:results.length})+'\n');process.exitCode=1;}).finally(cleanup);

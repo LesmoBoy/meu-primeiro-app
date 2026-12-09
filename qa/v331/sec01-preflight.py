@@ -1,5 +1,6 @@
 """Disposable PostgreSQL catalog diagnosis, not security approval or production access."""
 import pathlib,subprocess,uuid,time,json,hashlib,re
+from sec01_focal import verify_executor, defaults, closure
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 NAME='rodagem-sec01-'+uuid.uuid4().hex[:10]
 IMAGE=re.search(r"IMAGE='([^']+)'",(ROOT/'qa/v330/fuel-postgres-test.py').read_text()).group(1)
@@ -27,6 +28,7 @@ try:
     report['observations']['internalAuthenticatedCallableCount']=sum(f['authenticatedExecute'] for f in inventory)
     report['findings']=['Authenticated schema usage and direct EXECUTE on internal wrappers need hardening against accidental API exposure.','Future-function default privileges must be restricted for the actual migration owner.','PostgREST production schema configuration and moderator/business-role HTTP tests are not verified by this catalog diagnostic.']
     report['sourceSha256']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in migrations}
+    report['nonSuperExecutor']=verify_executor(sql,migrations[6].read_text())
     sql(migrations[6].read_text());sql(migrations[6].read_text())
     after=json.loads(sql("select json_build_object('schemaUsage',has_schema_privilege('authenticated','fuel_private','usage'),'directExecute',(select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='fuel_private' and has_function_privilege('authenticated',p.oid,'execute')),'rpcCreate',has_schema_privilege('rodagem_fuel_rpc','public','create'),'wrapperCount',(select count(*) from pg_proc p join pg_roles r on r.oid=p.proowner where r.rolname='rodagem_fuel_rpc' and p.prosecdef and p.proconfig @> ARRAY['search_path=\"\"']))"))
     assert after=={'schemaUsage':False,'directExecute':0,'rpcCreate':False,'wrapperCount':3},after
@@ -34,6 +36,8 @@ try:
     probe=sql("begin; create function fuel_private.sec01_future_probe() returns integer language sql security invoker set search_path='' as $$ select 1 $$; select has_function_privilege('authenticated','fuel_private.sec01_future_probe()','execute'); rollback;")
     assert probe=='f';report['observations']['futureFunctionExecuteAfterHardening']=False
     report['findings']=['Private direct privileges removed in isolated candidate; live PostgREST exposure, four company roles, moderation and production ownership still need dedicated verification.']
+    report['defaultProbe']=defaults(sql)
+    report['closure']=closure(sql)
     report['executionCompleted']=True
     print(json.dumps({'executionCompleted':True,'privateFunctions':len(inventory),'directAuthenticatedFunctions':report['observations']['internalAuthenticatedCallableCount'],'futureFunctionExecute':report['observations']['futureFunctionDefaultsAllowAuthenticatedExecute'],'findingClosed':False}))
 except Exception as e:

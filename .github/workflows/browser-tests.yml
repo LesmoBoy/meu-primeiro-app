@@ -27,6 +27,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Limpar relatórios copiados do checkout antes dos testes
+        run: find qa qa/v323 qa/v330 qa/v331 -maxdepth 1 -type f \( -name '*-report.json' -o -name 'report.json' -o -name 'local-summary.json' \) -delete
       - name: Preparar Node.js
         uses: actions/setup-node@v4
         with:
@@ -106,9 +108,13 @@ jobs:
     steps:
       - name: Obter os arquivos do teste
         uses: actions/checkout@v4
+      - name: Limpar relatórios copiados do checkout antes dos testes
+        run: find qa qa/v323 qa/v330 qa/v331 -maxdepth 1 -type f \( -name '*-report.json' -o -name 'report.json' -o -name 'local-summary.json' \) -delete
       - name: Testar sincronização pessoal em banco descartável
+        shell: bash
         run: bash supabase/test-postgres.sh 2>&1 | tee qa/postgres-personal-ci.log
       - name: Testar empresas, concorrência e cobrança desativada
+        shell: bash
         run: bash supabase/test-enterprise.sh 2>&1 | tee qa/postgres-enterprise-ci.log
       - name: Conferir migrações e definições finais do banco
         run: python qa/migrations-chain-test.py
@@ -141,6 +147,8 @@ jobs:
     steps:
       - name: Obter arquivos
         uses: actions/checkout@v4
+      - name: Limpar relatórios copiados do checkout antes dos testes
+        run: find qa qa/v323 qa/v330 qa/v331 -maxdepth 1 -type f \( -name '*-report.json' -o -name 'report.json' -o -name 'local-summary.json' \) -delete
       - name: Preparar Node.js
         uses: actions/setup-node@v4
         with:
@@ -151,6 +159,8 @@ jobs:
         run: node qa/v323/auth-http-hml.cjs
       - name: Homologar consulta e contribuições do Radar em HTTP local real
         run: node qa/v330/fuel-http-test.cjs
+      - name: Repetir a matriz em PostgREST descartável com dois schemas
+        run: node qa/v330/fuel-http-test.cjs --sec01-private-profile
       - name: Guardar evidência sanitizada
         if: always()
         uses: actions/upload-artifact@v4
@@ -159,4 +169,5 @@ jobs:
           path: |
             qa/v323/auth-http-report.json
             qa/v330/fuel-http-report.json
+            qa/v331/sec01-private-http-report.json
           retention-days: 3
